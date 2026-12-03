@@ -101,7 +101,7 @@ settings". Close the panel instead and the run carries on where it left off.
 | Auto Launch Tsum App | Start the game as soon as the script starts. |
 | Auto Play Game | Play rounds when nothing else is due. Mail and hearts have priority, so very frequent chores can starve it. |
 | Delay between rounds (min) | Rest after a round before the next (0–120, default 0). Only auto-play waits; the chores keep their clocks. The **Now** button ends a rest already running without changing the setting. |
-| Max round duration (min) | How long one round may last before the script gives up on it (0–60, default 0 = no limit). Timed from the board coming up. |
+| Max round duration (min) | How long one round may last before the script gives up on it (0–1440, default 0 = no limit). Timed from the board coming up. |
 | When a round runs long | What happens at that limit. `Stop playing, let the clock run out` (default) stops playing and lets the round finish on its own, so the score screen, the stats and the next round follow as normal. `Stop the script` stops where it stands; the round is not recorded. The game's Pause is never pressed — it would stop the very clock the round has to run down. |
 | Record round stats | One CSV row per played round in `stats/stats_<YYYYMMDD>.csv`: a unique round id, UTC time, skill, duration, score, coins, medals, and the gameplay settings it was played under. Figures that could not be read are left empty and the screen saved beside the CSV. |
 | Share round stats | Alpha, off by default. Sends new rows of those CSVs to the stats server about once a minute; needs Record round stats, and a stats server set with environment variables and network access allowed on this script's access screen in GAP (`ROUND_STATS_URL`). |
