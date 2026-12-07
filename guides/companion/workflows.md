@@ -232,9 +232,12 @@ the restart step. That works only when GAP can start again by itself after the r
 and tap **⋮** › **Restart device** to see which way your device comes back:
 
 - **GAP starts again by itself after the restart.**
-- **The PC's watch mode starts GAP again.** Keep the starter page running on that PC.
+- **The PC's watch mode starts GAP again.** Keep the starter page running on that PC (on MuMu Player 12 its
+  restart help does this with no setup).
 - **It stays offline until you start GAP from a PC.** Restart steps aren't for this device: the editor warns
   "… can't start GAP again after a restart".
+
+[Restart a device](restarts.md) says what each kind of device needs.
 
 The device also keeps its own limits: a cooldown between restarts, a most-per-day and a minimum uptime. A restart step
 that would break one is skipped with a banner on the device, and the workflow moves on. Set them, and what counts as

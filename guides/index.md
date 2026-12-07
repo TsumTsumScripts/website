@@ -24,5 +24,7 @@ GAP Companion is the phone app and web dashboard for the devices running the scr
   on alerts. Start here.
 - **[Workflows, step by step](companion/workflows.md)**: build a plan each device follows on its own (hearts, rounds,
   Tsum swaps, presets, restarts), with four complete examples.
+- **[Restart a device](companion/restarts.md)**: what each phone or emulator needs so a restart from Companion brings
+  the script back by itself.
 
 Stuck on something a guide doesn't cover? Ask in the Discord: the link is at the top of every page.

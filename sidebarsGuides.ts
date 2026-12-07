@@ -19,7 +19,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'GAP Companion',
       collapsed: false,
-      items: ['companion/connect', 'companion/workflows'],
+      items: ['companion/connect', 'companion/workflows', 'companion/restarts'],
     },
   ],
 };
