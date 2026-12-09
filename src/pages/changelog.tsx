@@ -74,6 +74,10 @@ export default function Changelog(): React.JSX.Element {
     <FeltPage wide title="Changelog" description="What changed in each version of the Tsum Tsum script.">
       <PageHead tone="periwinkle" kicker="Changelog" title="What's new," accent="version by version.">
         <p>One line per feature. Follow a link to read how that part of the script works.</p>
+        <p style={{marginTop: 12}}>
+          For the big picture of 6.0, the stats site, the starter, GAP and GAP Companion, see{' '}
+          <Link to="/whats-new">What's new in 6.0</Link>.
+        </p>
       </PageHead>
       <div style={{display: 'flex', flexDirection: 'column', gap: 26, maxWidth: 900}}>
         {list.map((r, i) => (
