@@ -348,10 +348,18 @@ export default function Starter(): React.JSX.Element {
             phone starts the service from inside the app, so it needs none of this.
           </p>
           {os === 'windows' && (
+            <>
+            <p className="st-note">
+              To have it start by itself whenever you sign in to Windows, open <b>Start with Windows</b> on the page and
+              press <b>Start at sign-in</b>. It then starts minimized, without opening the browser; the page is at{' '}
+              <code>{pageUrl}</code> as usual. <b>Turn off</b> on the same card undoes it. Moved the folder? Turn it on
+              again from the new place.
+            </p>
             <p className="st-note">
               For a desktop shortcut, right-click Start-Windows and choose <b>Show more options › Send to › Desktop (create
               shortcut)</b>.
             </p>
+            </>
           )}
           <p className="st-note">
             The tool updates itself: the page's <b>Updates</b> section checks every few hours, and <b>Update the starter</b>{' '}
