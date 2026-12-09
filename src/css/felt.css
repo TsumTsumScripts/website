@@ -424,3 +424,13 @@ dialog.lightbox::backdrop { background: rgba(12, 11, 20, .94); }
 .addon-steps li::before { content: counter(step); flex: none; width: 32px; height: 32px; margin-top: -3px; border-radius: 50%; display: inline-flex;
   align-items: center; justify-content: center; font-weight: 800; background: var(--chip); color: #1c1b2b; }
 .felt .addon-kicker { background: #1c1b2b; color: #f4efe6; }
+
+/* What's new page (src/pages/whats-new.tsx). */
+.felt .wn-grid { display: block; columns: 2 400px; column-gap: 30px; }
+.wn-grid > * { break-inside: avoid; margin-bottom: 30px; }
+.wn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; }
+.wn-list li { display: flex; gap: 10px; align-items: baseline; }
+.wn-list li:not(:has(.wn-id))::before { content: "•"; flex: none; font-weight: 800; }
+.wn-id { flex: none; display: inline-block; min-width: 2.6em; margin-right: 8px; padding: 0 6px; border-radius: 6px; text-align: center;
+  font: 700 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: #1c1b2b; color: #f4efe6; }
+.wn-list .wn-id { margin-right: 0; }
