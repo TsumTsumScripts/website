@@ -13,7 +13,7 @@ import DiscordMark from '@site/src/components/felt/DiscordMark';
 /** Review ids (1, 1.1, 1.2 ...) beside each section and item. Turn off before publishing. */
 const SHOW_IDS = true;
 
-type Item = {text: React.ReactNode; tag?: 'Beta' | 'Alpha' | 'Add-on' | 'Companion'};
+type Item = {text: React.ReactNode; tag?: 'Add-on' | 'Companion'};
 type Group = {title: string; tone: Tone; intro?: React.ReactNode; items: Item[]};
 
 const script: Group[] = [
@@ -35,12 +35,11 @@ const script: Group[] = [
     items: [
       {text: <><b>Auto Set Skill Level</b> reads the skill level from your Tsum List for whichever Tsum is selected. If the list is missing or more than a week old, you're told before the run starts. Change Tsums during a pause and it follows.</>},
       {text: <><b>Coronation Day Elsa</b> now plays as Burst and earns about 2.6 times the coins she used to.</>},
-      {text: <><b>Sorcerer Mickey+</b>: while his hats are up, each magic bubble comes from the longest chain and gets dragged apart, biggest first, to cover as much of the board as it can. Drop spots are set for each skill level.</>, tag: 'Beta'},
-      {text: <><b>Alice &amp; Cheshire</b> plays as Pair Tsum and taps the Cheshire faces the moment they show up.</>, tag: 'Beta'},
+      {text: <><b>Sorcerer Mickey+</b>: while his hats are up, each magic bubble comes from the longest chain and gets dragged apart, biggest first, to cover as much of the board as it can. Drop spots are set for each skill level.</>},
+      {text: <><b>Alice &amp; Cheshire</b> plays as Pair Tsum and taps the Cheshire faces the moment they show up.</>},
       {text: <><b>KH2 Cloud</b> holds out for the stronger second charge of his gauge, and uses the first one if the round is about to end.</>},
       {text: <><b>Magic Wand Change</b> Tsums play as Burst. The locket is tapped as soon as it appears, and the heart bubble is popped right away.</>},
-      {text: <><b>Colorful Mickey (Set)</b> has its own skill.</>, tag: 'Beta'},
-      {text: <><b>Rapunzel+</b> draws faster and no longer runs her chain into dead ends or tsums that are still clearing. She starts from a lantern when there is one, and a stall no longer cuts her chain short.</>},
+      {text: <><b>Colorful Mickey (Set)</b> has its own skill.</>},
       {text: <><b>Cinderella</b> clears far more. Her strokes are drawn slowly enough for the game to keep up, and they steer around tsums still clearing from the last one.</>},
       {text: <><b>Villains Set</b> fires as soon as the gauge fills, and <b>Tiara Minnie+</b> no longer stands still for several seconds on a false trigger.</>},
       {text: <>Dapper Hat Mickey and Chernabog play through their skills instead of ending the round early.</>},
@@ -64,11 +63,9 @@ const script: Group[] = [
       {text: <><b>Game Region</b> picks which game to launch, International or Japanese, when both are installed.</>},
       {text: <><b>Maximum Chain Number</b> can be set to 0 for no limit, and the script links the longest chain it can find.</>},
       {text: <><b>Max round duration</b> now goes up to 1440 minutes (24 hours).</>},
-      {text: <><b>Coin target</b> plays each round to an exact number of coins, for bingo missions. These rounds stay out of your round stats.</>, tag: 'Alpha'},
       {text: <>Presets can be renamed from the Save panel, and workflows that use them keep working.</>},
       {text: <><b>No preset</b> at the top of the preset list brings back your own settings.</>},
       {text: <>Applying a preset sets every setting in it, using the defaults for anything it leaves out, so nothing from before gets mixed in.</>},
-      {text: <>Picking a skill sets <b>Record round stats</b> for you: off for an Alpha skill, on for the rest.</>},
     ],
   },
   {
@@ -77,7 +74,7 @@ const script: Group[] = [
     items: [
       {text: <><b>Buy open capsule</b>: open a capsule in the store yourself, press Now, and it's bought one at a time until it sells out.</>},
       {text: <><b>Buy open box</b>: the same for boxes with a 10-Time purchase. They're bought 10 at a time, then one at a time for the last few.</>},
-      {text: <><b>Buy 5▸4 Tickets</b> buys as many as you ask for from the Item Store with Medals, wherever the ticket sits in the list.</>, tag: 'Beta'},
+      {text: <><b>Buy 5▸4 Tickets</b> buys as many as you ask for from the Item Store with Medals, wherever the ticket sits in the list.</>},
       {text: <>Box Buying finds the Select Box on the Japanese game, where it can be the third of three boxes.</>},
       {text: <>Buy Open Capsule and Export Tsum List are out of beta.</>},
       {text: <>Sending hearts no longer stops partway down the friend list, including at a run of look-alike friends or low scores, and waits out a slow connection instead of skipping the rest.</>},
