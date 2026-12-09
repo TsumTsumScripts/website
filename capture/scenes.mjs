@@ -72,7 +72,8 @@ function starterApi() {
   };
 }
 
-const page = {page: 'settings', theme: 'light', presets, settings};
+// The site's shots are in the felt style; since 6.0 the page opens in Accessible unless told.
+const page = {page: 'settings', theme: 'light', presets, settings, storage: {tsumtsumstyle: 'felt'}};
 const strip = {
   page: 'quickbar', backdrop: 'board-midround.png', presets,
   // The backdrop capture has the host's floating bar (an older version) in its top
