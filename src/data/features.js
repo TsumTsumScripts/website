@@ -44,7 +44,7 @@ const features = [
       },
       {
         title: 'Choose how long chains get',
-        body: 'Maximum Chain Number caps a chain (3 to 15). Short caps play more, smaller chains, which suits Tsums that score on chain count.',
+        body: 'Maximum Chain Number caps a chain (3 to 15, or 0 for no limit). Short caps play more, smaller chains, which suits Tsums that score on chain count.',
         shot: { id: 'shot-autoplay-max-chain', alt: 'Maximum Chain Number and Chains per board scan rows', capture: 'Close-up of the Maximum Chain Number and Chains per board scan rows.' },
       },
       {
@@ -66,7 +66,7 @@ const features = [
     settings: [
       { name: 'Auto Play Game', def: 'On', desc: 'Plays rounds whenever no other chore is due. Hearts and mailbox chores go first, so very frequent chores can leave no time for rounds. Turn it off to run chores only.' },
       { name: 'Chains per board scan', def: '3', desc: 'How many chains are drawn before the board is read again (1 to 12). Fewer keeps each chain fresh; more plays faster.' },
-      { name: 'Maximum Chain Number', def: '5', desc: 'Caps how many Tsums are linked in one chain (3 to 15). A low cap plays more, shorter chains, which suits Tsums that score on chain count. It also makes each board scan cheaper.' },
+      { name: 'Maximum Chain Number', def: '5', desc: 'Caps how many Tsums are linked in one chain (3 to 15). A low cap plays more, shorter chains, which suits Tsums that score on chain count, and makes each board scan cheaper. Set it to 0 for no limit and the script links the longest chain it finds: stepping down from 3 goes to 0, and up from 0 goes back to 3.' },
       { name: 'Link reach (% of a tsum)', def: '190', desc: 'The largest gap allowed between two linked Tsums, as a share of one Tsum\'s width (150 to 350). Too low and chains come out short; too high and the game refuses the drag.' },
       { name: 'Link MyTsum first', def: 'On', desc: 'Prefers chains of your own Tsum, so the skill gauge fills faster.' },
       { name: 'Use Fan?', def: 'Off', desc: 'Shakes the board with the fan every few scans. Opinions differ on whether it helps, so try it and compare your results.' },
@@ -89,7 +89,7 @@ const features = [
     category: 'Gameplay',
     card: 'Fires your Tsum\'s skill the moment the gauge fills, with choreography for the tricky ones.',
     summary:
-      'Fires the skill when the gauge is full, waits for the board to settle, and has hand-tuned play for skills that need more than a tap: bubble-makers, Gaston, Elsa, Lorcana Aurora and more.',
+      'Fires the skill when the gauge is full, waits for the board to settle, and has hand-tuned play for skills that need more than a tap: bubble-makers, Gaston, Sorcerer Mickey+, Lorcana Aurora and more. The skill level comes from your Tsum List.',
     hero: {
       id: 'shot-skills-hero',
       alt: 'The skill gauge full and the skill button lit',
@@ -102,8 +102,8 @@ const features = [
         shot: { id: 'shot-skills-type', alt: 'The Skill Type dropdown open, showing its Burst, Bubble and Unique groups', capture: 'Skill Type dropdown open on the Skills tab, three groups visible.' },
       },
       {
-        title: 'Set the skill level if asked',
-        body: 'Cinderella, Cpt. Lightyear and Coronation Day Elsa read Skill Level. Every other skill ignores it.',
+        title: 'Let it set the skill level',
+        body: 'Auto Set Skill Level is on by default: it reads your MyTsum\'s skill level from your Tsum List, so export the list once from the Chores tab. If the list is missing or more than a week old, you are told before the run starts.',
       },
       {
         title: 'Tune the timing',
@@ -118,35 +118,36 @@ const features = [
         desc: 'Which skill the script performs. Grouped by what the skill leaves behind. Pick the entry named after your Tsum if there is one, otherwise Burst or Burst + clear bubbles.',
         options: [
           { group: 'Burst', name: 'Burst', desc: 'The general-purpose entry. Fires, waits for the board to settle (up to Skill Waiting time), then plays on.' },
+          { group: 'Burst', name: 'Alice & Cheshire', desc: 'Plays as Pair Tsum, and taps each Cheshire face the moment it appears while Cheshire\'s skill lasts.' },
           { group: 'Burst', name: 'Cabbage Mickey', desc: 'Searches the cabbages for Mickey and taps him. If he is never found, it sweeps the bubbles instead.' },
+          { group: 'Burst', name: 'Colorful Mickey (Set)', desc: 'Fires like Burst. While the set\'s timer bar is up, it links tsums from across the board with no chain limit.' },
+          { group: 'Burst', name: 'Coronation Day Elsa', desc: 'Plays as Burst, which earns about 2.6 times the coins of her old freeze choreography.' },
           { group: 'Burst', name: 'Cpt. Lightyear', desc: 'Randomises, lands timed aiming taps (more at a higher Skill Level), then sweeps the bubbles.' },
           { group: 'Burst', name: 'Cpt. Lightyear 120', desc: 'The same as Cpt. Lightyear, timed for an emulator running at 120 fps.' },
           { group: 'Burst', name: 'Donald', desc: 'Taps the whole play area on a grid, three times over, to hit the targets the skill scatters.' },
           { group: 'Burst', name: 'Holiday Donald', desc: 'The same choreography as Donald.' },
           { group: 'Burst', name: 'Jedi Luke', desc: 'Taps four spots before and after the skill, and flies it with five upward drags.' },
           { group: 'Burst', name: 'Lightning McQueen+', desc: 'Waits for the car to reach top speed before the follow-up tap, so it clears the most.' },
+          { group: 'Burst', name: 'Magic Wand Change', desc: 'For Magic Wand Minnie, Daisy and Clarice (Change). Fires like Burst, pops the heart bubble as soon as it appears, and taps the locket so the round carries on.' },
           { group: 'Burst', name: 'Nightmare Before Christmas (Set)', desc: 'Plays through each character\'s cut-in, and keeps reading the board as Oogie Boogie\'s rolls shrink the tsums. Holds still while his dice roll, and rerolls only a first roll under 7.' },
-          { group: 'Burst', name: 'Disney Villains (Set)', desc: 'Fires like Burst, and reads the neon villain tsums by colour so more of them can be chained.' },
+          { group: 'Burst', name: 'Disney Villains (Set)', desc: 'Fires as soon as the gauge is full, and reads the neon villain tsums by colour so more of them can be chained.' },
           { group: 'Burst', name: 'Pair Tsum', desc: 'Like Burst, but watches both skill buttons and fires whichever is ready the moment it is.' },
           { group: 'Burst', name: 'Sheriff Woody', desc: 'Swings the lasso with three left-and-right drags across the board.' },
-          { group: 'Bubble', name: 'Burst + clear bubbles', desc: 'Burst, then a sweep of the whole play area for a skill that leaves the board covered in bubbles. The rest of the round still follows Bubble Strategy.' },
-          { group: 'Bubble', name: 'Cinderella', desc: 'Draws serpentine passes over the whole board, then clears the bubbles left behind.' },
-          { group: 'Bubble', name: 'Horn Hat Mickey', desc: 'Sweeps the bubbles the skill makes, after the shortest intro of the bubble skills.' },
-          { group: 'Bubble', name: 'Marie', desc: 'Sweeps the bubbles the skill turns tsums into.' },
-          { group: 'Bubble', name: 'Miss Bunny', desc: 'The same sweep as Marie.' },
-          { group: 'Bubble', name: 'Moana', desc: 'Sweeps the bubbles, after a slightly longer intro than Marie\'s.' },
-          { group: 'Bubble', name: 'Rabbit', desc: 'The same sweep as Marie.' },
+          { group: 'Bubble', name: 'Burst + clear bubbles', desc: 'Burst, then a sweep of the whole play area for a skill that leaves the board covered in bubbles, such as Marie, Miss Bunny, Rabbit, Moana and Horn Hat Mickey. The rest of the round still follows Bubble Strategy.' },
+          { group: 'Bubble', name: 'Cinderella', desc: 'Draws serpentine passes over the whole board, slowly enough for the game to follow and steering round tsums still clearing, then clears the bubbles left behind.' },
           { group: 'Bubble', name: 'Snow White', desc: 'Sweeps once the animation ends, then again from halfway down for bubbles that drifted.' },
-          { group: 'Unique', name: 'Coronation Day Elsa', desc: 'Freezes parallel bands from the bottom of the board up while her window is open, then breaks the pile before it closes. Skill Level sets the window\'s length.' },
           { group: 'Unique', name: 'Formal Beast', desc: 'Fires like Burst, then picks chains by colour so the Beast and Belle halves of the gauge fill evenly.' },
           { group: 'Unique', name: 'Gaston', desc: 'Chains the Gaston tsums through his window, cancels with bubbles, and times the closing chain off his antlers.' },
+          { group: 'Unique', name: 'KH2 Cloud', desc: 'Waits for the stronger second charge of his gauge before firing, and uses the first if the round is about to end.' },
           { group: 'Unique', name: 'Lorcana Aurora', desc: 'Plays as Burst + clear bubbles until she transforms, then chains every bubble on the board the long way round. Turns Lorcana Card on.' },
           { group: 'Unique', name: 'Rapunzel+', desc: 'Draws one chain through tsums of any colour while the board is colour-blind. Skill Level sets how many it may take (9 to 24).' },
+          { group: 'Unique', name: 'Sorcerer Mickey+', desc: 'While his hats last, links the longest chain for each magic bubble and drags the bubbles apart, biggest first, so the blasts cover as much of the board as possible.' },
           { group: 'Unique', name: 'Tiara Minnie+', desc: 'Finds the present shown in Minnie\'s thought bubble and taps its match.' },
           { name: 'No Skill', desc: 'Never fires the skill, so you can tap it yourself.' },
         ],
       },
-      { name: 'Skill Level', def: '6', desc: 'Read only by Cinderella, Cpt. Lightyear, Coronation Day Elsa (her freeze window is 5s at level 1, 10s at level 6) and Rapunzel+. Every other skill ignores it.' },
+      { name: 'Skill Level', def: '6', desc: 'Read by Cinderella, Cpt. Lightyear, Gaston, Rapunzel+ and Sorcerer Mickey+; every other skill ignores it. With Auto Set Skill Level on, it is only used for a Tsum your Tsum List does not hold.' },
+      { name: 'Auto Set Skill Level', def: 'On', desc: 'Uses your selected MyTsum\'s skill level from the Tsum List, and records that level in your round stats. Pressing Play with no list, or one over a week old, opens the settings page with a warning: run Export Tsum List, or start anyway. Change Tsums during a pause and the level follows when you resume.' },
       { name: 'Lorcana Card', def: 'Off', desc: 'For Lorcana Tsums: pops the ink-stone bubble after each skill and taps the transformation card when it appears. Works with any Skill Type.' },
       { name: 'Auto Tap Skill', def: 'On', desc: 'Fires the skill the moment the gauge fills, even in the middle of a chain.' },
       { name: 'Wait for Settle (s)', def: '0.0', desc: 'Holds the tap until the board settles (0.0 to 3.0 s). A generous value costs nothing on a board that has already refilled.' },
@@ -156,7 +157,6 @@ const features = [
     ],
     tip: 'If a skill leaves bubbles behind, set Skill Waiting time long enough to cover its effect.',
     shots: [
-      { id: 'shot-skills-elsa', alt: 'Coronation Day Elsa\'s freeze bands across the board', capture: 'Coronation Day Elsa mid-window with two or three parallel ice bands visible.' },
       { id: 'shot-skills-gaston', alt: 'Gaston\'s antlers and a long chain', capture: 'Gaston window open, antlers in the chrome, a chain being drawn.' },
     ],
     video: {
@@ -211,7 +211,7 @@ const features = [
       },
       { name: 'Hold bubbles last fever seconds', def: '0 (never hold)', desc: 'Leaves every bubble alone while a fever has at most this many seconds left (0 to 10), so they start the next fever fastest.' },
     ],
-    tip: 'Skills that turn Tsums into bubbles (Marie, Moana, Snow White and others) clear up after themselves whatever this is set to.',
+    tip: 'Skills that turn Tsums into bubbles (Snow White, Cinderella and anything played as Burst + clear bubbles) clear up after themselves whatever this is set to.',
     shots: [],
   },
   {
@@ -326,7 +326,7 @@ const features = [
     title: 'Box buying',
     category: 'Rewards',
     card: 'Buys the box you picked on a schedule, and never spends rubies.',
-    summary: 'Goes to the store on a timer and buys one kind of box until it sells out or the coins run out. Limits keep it from spending more than you meant.',
+    summary: 'Goes to the store on a timer and buys one kind of box until it sells out or the coins run out, empties a box you opened yourself, and buys 5▸4 Tickets with Medals. Limits keep it from spending more than you meant.',
     hero: {
       id: 'shot-boxes-hero',
       alt: 'The Tsum Tsum store with a box selected',
@@ -373,6 +373,8 @@ const features = [
       },
       { name: 'Purchases per sweep', def: '10', desc: 'Safety limit, 1 to 50. A 10-Time purchase counts as one.' },
       { name: 'Buy open capsule box until sold out (Now)', desc: 'Open the capsule in the store first. Now buys it one at a time until it sells out or the Coins run out, then stops the run. It never buys from any other box.' },
+      { name: 'Buy open box 10 at a time until sold out (Now)', desc: 'The same for a box with a 10-Time purchase: open it in the store first, and Now buys it 10 at a time, then one at a time for the last few, until it sells out or the Coins run out. At most 50 purchases.' },
+      { name: 'Buy 5▸4 Tickets (Now)', def: '50', desc: 'In the Item Store group. How many 5▸4 Ticket ×1 (600 Medals each) Now buys, 1 to 500. It finds the ticket wherever it sits in the Item Store list, and stops early if it sells out or the Medals run out.' },
     ],
     tip: 'Rubies are never spent: if the game offers to trade them for coins, the script cancels and ends the sweep.',
     shots: [],
@@ -449,7 +451,7 @@ const features = [
     settings: [
       { name: 'Export Tsum list (Now)', desc: 'Exports every owned Tsum: position, id, name, level and cap, skill level, month acquired, favourite, game build and device name.' },
     ],
-    tip: 'With a run going, the export waits for the current round and the run carries on after it.',
+    tip: 'With a run going, the export waits for the current round and the run carries on after it. Auto Set Skill Level reads your skill levels from the latest export, so run it again after levelling up.',
     see: {to: '/stats-site', label: 'Tsum Tsum Stats', text: 'shows the export as a catalog of every Tsum, with what it costs to max the rest.'},
     shots: [],
   },
@@ -475,7 +477,7 @@ const features = [
       },
     ],
     settings: [
-      { name: 'Record round stats', def: 'On', desc: 'Appends a row per round: id, UTC time, skill, seconds, score, coins, medals and the gameplay settings used.' },
+      { name: 'Record round stats', def: 'On', desc: 'Appends a row per round: id, UTC time, skill, seconds, score, coins, medals and the gameplay settings used. When the selected Tsum is not recognised, its pre-round screen is saved so those rounds can be filled in later. Each day\'s screenshots are zipped into one file (GAP 4.15 or later).' },
       { name: 'Share round stats', def: 'Off', desc: 'Sends new rows to the global Tsum Tsum Stats site every 15 minutes. Needs Record round stats, and Use environment variables and Allow network requests turned on in GAP (Library > this script > settings). Not needed if the starter already uploads your stats.' },
     ],
     tip: 'Each round has a unique id, so files from different devices can be merged without double counting.',
@@ -503,7 +505,7 @@ const features = [
       },
       {
         title: 'Pause to edit',
-        body: 'The controls work only while the script is paused, so a live strip never swallows the script\'s own taps. Pausing also presses the game\'s Pause.',
+        body: 'The settings work only while the script is paused, so a live strip never swallows the script\'s own taps. Pausing also presses the game\'s Pause. Time out, Last round, Copy code, Screenshot and Which tsum? also work while it plays.',
       },
       {
         title: 'Read the bars',
@@ -512,7 +514,7 @@ const features = [
       },
       {
         title: 'Use page two',
-        body: 'The page dots switch to page two: hearts, Unlock Level, Copy code, Last round, Games and Then. The play-on-repeat button under the dots turns Auto Play on or off.',
+        body: 'The page dots switch to page two: hearts, Unlock Level, Copy code, Screenshot, Games and Then, with Time out and Last round at the end. The play-on-repeat button under the dots turns Auto Play on or off.',
         shot: { id: 'shot-quickbar-page2', alt: 'Quick Bar page two', capture: 'Quick Bar page two, readout showing times.' },
       },
     ],
@@ -523,10 +525,14 @@ const features = [
       { name: 'Auto Play (⟳▶)', desc: 'Under the page dots, solid when on. Off lets the round in progress finish and plays no more; on starts playing again. Takes effect at once.' },
       { name: '♥ Send, ♥ 1-by-1', desc: 'Page two. Auto Send Hearts and Receive Hearts One By One. The chore is added or dropped straight away.' },
       { name: 'Lvl (padlock)', desc: 'Page two. Raises level caps once the current round is over, like the Now button beside Unlock Level.' },
-      { name: 'Copy code', desc: 'Page two. Copies your settings code to the clipboard.' },
-      { name: 'Last round', desc: 'Stops the script once the round in progress is over. This run only.' },
+      { name: 'Copy code', desc: 'Page two. Copies your settings code to the clipboard. Works while the script is running.' },
+      { name: 'Screenshot (camera)', desc: 'Page two. Saves a clean screenshot of the game with GAP\'s bar hidden, whether the script is running, paused or stopped. Needs GAP 4.17.' },
+      { name: 'Time out', desc: 'Page two. Stops playing the round in progress and lets its clock run out. The round is still recorded, but its time stops at the tap, so coins per second stay fair. Works while the script is playing.' },
+      { name: 'Last round', desc: 'Page two. Stops the script once the round in progress is over. Works while it plays. This run only; tap again to cancel.' },
       { name: 'Games, Then', desc: 'Stop after games and what happens afterwards.' },
       { name: 'Readout', desc: 'Average base coins, final coins and medals per round; on page two, round and run times. Tap it to copy the run\'s figures.' },
+      { name: 'Which tsum?', desc: 'Covers the strip when the selected Tsum is not recognised. Pick it from the closest matches, or None of these, and its rounds are recorded under it for the rest of the run.' },
+      { name: 'Notices', desc: 'A short notice above the Quick Bar says what the script or an add-on just did by itself, such as switching the skill. Tap it to dismiss it.' },
       {
         name: 'Appearance (Aa)',
         def: 'Accessible, Device, Small',
@@ -557,7 +563,7 @@ const features = [
     steps: [
       {
         title: 'Save a preset',
-        body: 'Tune your setup, tap the save button beside the dropdown, name it and choose Save as new.',
+        body: 'Tune your setup, tap the save button beside the dropdown, name it and choose Save as new. The same panel updates, renames or deletes a preset; workflows that use a renamed preset keep working.',
         shot: { id: 'shot-presets-save', alt: 'The save preset panel', capture: 'Save panel open with a name typed, Save as new / Update / Delete visible.' },
       },
       {
@@ -571,7 +577,7 @@ const features = [
       },
     ],
     settings: [
-      { name: 'Preset dropdown', desc: 'Names the preset your settings currently match, or No preset.' },
+      { name: 'Preset dropdown', desc: 'Names the preset your settings currently match. Pick No preset to bring back your own settings from before you loaded one.' },
       { name: 'Code button', desc: 'At the top of the settings page, beside the preset dropdown. Copies your settings code in one tap.' },
       { name: 'Copy with settings list', def: 'On', desc: 'Adds the skill type and every setting changed from its default under the code, so whoever gets it can read what it does.' },
       { name: 'Share settings', desc: 'Copy, Paste and a QR. A code carries how a round is played and nothing about your account.' },
@@ -582,6 +588,7 @@ const features = [
         options: [
           { group: 'Skills tab', name: 'Skill Type', desc: 'A skill your version does not list is skipped.' },
           { group: 'Skills tab', name: 'Skill Level', desc: '' },
+          { group: 'Skills tab', name: 'Auto Set Skill Level', desc: '' },
           { group: 'Skills tab', name: 'Lorcana Card', desc: '' },
           { group: 'Skills tab', name: 'Auto Tap Skill', desc: '' },
           { group: 'Skills tab', name: 'Wait for Settle (s)', desc: '' },
@@ -610,6 +617,7 @@ const features = [
       },
     ],
     tip: 'A code is a whole round configuration, not a patch: a round setting it does not mention returns to its default. Settings outside that list are never touched.',
+    see: {to: '/companion', label: 'GAP Companion', text: 'keeps your presets in step on every device and your phone, and can give each Tsum its own.'},
     shots: [],
   },
   {
@@ -635,13 +643,12 @@ const features = [
       },
       {
         title: 'Stop after this one',
-        body: 'The Quick Bar\'s Last round button ends the run after the round in progress.',
+        body: 'The Quick Bar\'s Last round button ends the run after the round in progress. Time out gives up on just the round being played.',
       },
     ],
     settings: [
-      { name: 'Special Screen Ratio (Long Screen)', def: 'Off', desc: 'For long screens with uneven black bars above and below the game. Try it if hearts or the mailbox misbehave. Start the game yourself first: it does not work with Auto Launch.' },
       { name: 'Tsum app restart frequency (min)', def: '0 (off)', desc: 'Restarts the game this often on long runs (0 to 7200). Needs Auto Launch Tsum App.' },
-      { name: 'Auto Launch Tsum App', def: 'On', desc: 'Starts the game when the script starts. Leave it off with Special Screen Ratio.' },
+      { name: 'Auto Launch Tsum App', def: 'On', desc: 'Starts the game when the script starts, and opens it again if it crashes or gets stuck during a run. Tall screens and camera cutouts are handled for you.' },
       {
         name: 'Game Region',
         def: 'Automatic',
@@ -653,7 +660,7 @@ const features = [
         ],
       },
       { name: 'Delay between rounds (min)', def: '0', desc: 'How long to rest after a round (0 to 120). Chores keep their own clocks. Now ends a rest.' },
-      { name: 'Max round duration (min)', def: '0 (no limit)', desc: 'Gives up on a round that never ends (0 to 60).' },
+      { name: 'Max round duration (min)', def: '0 (no limit)', desc: 'Gives up on a round that never ends (0 to 1440).' },
       {
         name: 'When a round runs long',
         def: 'Stop playing, let the clock run out',
@@ -703,6 +710,7 @@ const features = [
       { name: 'Copy debug info', desc: 'Copies your device details and every setting, to paste when asking for help.' },
       { name: 'Report a problem', desc: 'Writes the report folder, including debug records the normal log never gets.' },
       { name: 'Detect MyTsum', desc: 'Checks which Tsum the script reads off the pre-round screen. Open that screen, stop the script, then press Detect.' },
+      { name: 'Direct from phone', desc: 'Closes the settings page and pauses the script so you can tap and drag on the device from GAP Companion. Needs the add-on that gets the script unstuck.' },
       { name: 'Debug logs', def: 'Off', desc: 'Adds more detail to the log file. A report carries those lines either way.' },
       { name: 'Debug game', def: 'Off', desc: 'Saves working screenshots while playing, and a picture of every screen visited, which a report then includes. For development.' },
       { name: 'Walkthrough recorder', def: 'Off', desc: 'Records instead of playing: you drive the game by hand and each screen and tap is written to walkthrough/. Nothing else runs. Turn it off again to play.' },
