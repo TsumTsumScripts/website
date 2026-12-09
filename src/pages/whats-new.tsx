@@ -265,29 +265,6 @@ const stats: Group[] = [
   },
 ];
 
-const gap: Group[] = [
-  {
-    title: 'A new Library',
-    tone: 'grape',
-    items: [
-      {text: <>One card per game, with Production, Beta and Alpha side by side, and a count of waiting updates.</>},
-      {text: <>You can always see which version of the script is running, and whether it's a Beta or Alpha.</>},
-      {text: <>After an update, GAP offers to switch over to the new version for you.</>},
-    ],
-  },
-  {
-    title: 'Runs longer, recovers more',
-    tone: 'marigold',
-    items: [
-      {text: <>Reads the screen faster, so the script reacts sooner.</>},
-      {text: <>If Android closes GAP in the background, it comes back and carries on with the run.</>},
-      {text: <>If the game crashes, GAP reopens it and the run continues.</>},
-      {text: <>GAP's bar steps aside when the script needs a clear view, then comes straight back.</>},
-      {text: <>Works with GAP Companion, so you can restart, update and manage a device from your phone.</>, tag: 'Companion'},
-    ],
-  },
-];
-
 /** The page's parts, in order. Card numbers run on from one part to the next. */
 const parts: {id: string; tone: Tone; kicker: string; title: string; groups: Group[]; children: React.ReactNode}[] = [
   {id: 'script', tone: 'marigold', kicker: 'Tsum Tsum script', title: 'In the script', groups: script,
@@ -296,8 +273,6 @@ const parts: {id: string; tone: Tone; kicker: string; title: string; groups: Gro
     children: <p>The charts on your own computer, and the global site that adds up everyone's shared rounds. See <Link to="/stats-site">Tsum Tsum Stats</Link>.</p>},
   {id: 'starter', tone: 'rose', kicker: 'Starter tool', title: 'The starter tool', groups: starter,
     children: <p>The <Link to="/starter">starter tool</Link> starts GAP's service from your computer after every device restart.</p>},
-  {id: 'gap', tone: 'grape', kicker: 'GAP', title: 'GAP, the app the script runs in', groups: gap,
-    children: <p>6.0 needs GAP 4.0 or newer. These came in the 4.x updates, up to 4.20.</p>},
   {id: 'companion', tone: 'jade', kicker: 'GAP Companion', title: 'Introducing GAP Companion', groups: companion,
     children: <p>GAP Companion 1.0 comes out alongside 6.0: a phone app and web dashboard for every device running the script. Here's what's in it. Items marked Add-on come with Companion. More on the <Link to="/companion">Companion page</Link>.</p>},
 ];
