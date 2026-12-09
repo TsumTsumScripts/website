@@ -1,10 +1,12 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import FeltPage from '@site/src/components/felt/FeltPage';
 import PageHead from '@site/src/components/felt/PageHead';
 import Patch, {Kicker, type Tone} from '@site/src/components/felt/Patch';
 import DiscordMark from '@site/src/components/felt/DiscordMark';
+import CompanionGet from '@site/src/components/felt/CompanionGet';
 import Media from '@site/src/components/felt/Media';
 import landing from '@site/src/data/landing';
 
@@ -139,11 +141,12 @@ function Howto({video, tone}: {video: {id: string; note: string; brief: string; 
 export default function Companion(): React.JSX.Element {
   const {siteConfig} = useDocusaurusContext();
   const discord = siteConfig.customFields!.discordUrl as string;
+  useBrokenLinks().collectAnchor('start');
   return (
     <FeltPage
       title="GAP Companion"
       description="Watch and steer every device running the Tsum Tsum script from your phone or browser: fleet controls, live stats, currency, presets and workflows.">
-      <PageHead tone="jade" kicker="GAP Companion · Coming soon" title="Run every device from" accent="your pocket.">
+      <PageHead tone="jade" kicker="GAP Companion" title="Run every device from" accent="your pocket.">
         <p>
           GAP Companion is a phone app and web dashboard for every device running the Tsum Tsum script. See which ones
           are playing and how many coins each round earned, and change settings without walking over to the device. Make
@@ -154,14 +157,14 @@ export default function Companion(): React.JSX.Element {
           keep track of your coins and rubies, and get a stuck device going again from your phone.
         </p>
         <p style={{marginTop: 12}}>
-          <b>Coming soon.</b> GAP Companion isn't available to everyone yet. The script and GAP will stay free;
-          Companion will be <b>$10 a month</b> for up to 3 linked devices, add-ons included, after a 7-day free trial
-          (no card needed).
+          Get it for Android, for iPhone through TestFlight, or use it in any browser. The script and GAP stay free;
+          Companion is <b>$10 a month</b> for up to 3 linked devices, add-ons included, after a 7-day free trial (no
+          card needed).
         </p>
-        <div style={{display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 8}}>
-          <Patch as="a" href={discord} tone="grape" className="fbtn"><DiscordMark />Hear when it launches</Patch>
-          <Patch as={Link} to="/guides/companion/connect" tone="jade" className="fbtn">How to connect</Patch>
-        </div>
+        <CompanionGet style={{marginTop: 8}} />
+        <p style={{marginTop: 4}}>
+          <Link to="/guides/companion/connect">How to connect a device</Link>
+        </p>
       </PageHead>
 
       <section id="addons" style={{display: 'flex', flexDirection: 'column', gap: 36}}>
@@ -403,8 +406,8 @@ export default function Companion(): React.JSX.Element {
             them; it doesn't play the game itself.
           </li>
           <li>
-            Once Companion opens, sign in with Google, Discord or your email. Use the Android app or the web dashboard:
-            they show the same devices.
+            Install the Android app, the iPhone app through TestFlight, or open the web dashboard. Sign in with Google,
+            Apple, Discord or your email. Every version shows the same devices.
           </li>
           <li>
             On each device, open GAP's <b>Settings › GAP Companion › Link to GAP Companion</b>. It shows a QR code and a
@@ -421,13 +424,10 @@ export default function Companion(): React.JSX.Element {
           <Link to="/guides/companion/connect">Connect GAP to GAP Companion</Link>.
         </p>
         <p style={{marginTop: 18, color: 'var(--ground-ink-soft)'}}>
-          GAP Companion is coming soon as an Android app and a web dashboard, with iOS to follow. It's $10 a
-          month for up to 3 linked devices, after a 7-day free trial. For launch news or questions, join the <a href={discord}><DiscordMark />Discord</a>.
+          GAP Companion is an Android app, an iPhone app (through TestFlight) and a web dashboard. It's $10 a month
+          for up to 3 linked devices, after a 7-day free trial. Questions? Ask on the <a href={discord}><DiscordMark />Discord</a>.
         </p>
-        <div style={{display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 20}}>
-          <Patch as="a" href={discord} tone="grape" className="fbtn"><DiscordMark />Hear when it launches</Patch>
-          <Patch as={Link} to="/features" tone="jade" className="fbtn">What the script does</Patch>
-        </div>
+        <CompanionGet style={{marginTop: 20}} />
       </Patch>
     </FeltPage>
   );

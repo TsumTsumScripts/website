@@ -186,10 +186,11 @@ export default function Home(): React.JSX.Element {
       </section>
 
       <section id="companion" style={section}>
-        <Heading tone="jade" kicker="GAP Companion · Coming soon" title="Run every device from your phone" />
+        <Heading tone="jade" kicker="GAP Companion · New" title="Run every device from your phone" />
         <p style={{fontSize: 18, lineHeight: 1.6, maxWidth: '40em', marginTop: -12}}>
-          GAP Companion is a phone app and web dashboard for every device running the script: live stats, settings,
-          presets and workflows. It also comes with add-ons that give the script new things to do in the game.
+          GAP Companion is a phone app (Android and iPhone) and web dashboard for every device running the script: live
+          stats, settings, presets and workflows. It also comes with add-ons that give the script new things to do in
+          the game.
         </p>
         <ul className="felt-grid" style={{listStyle: 'none', margin: 0, padding: 0, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 26}}>
           {companionAddons.map((a, i) => (
@@ -223,7 +224,7 @@ export default function Home(): React.JSX.Element {
         <div style={{display: 'flex', gap: 16, flexWrap: 'wrap'}}>
           <Patch as="a" href={discord} tone="grape" className="fbtn"><DiscordMark />Join the Discord</Patch>
           <Patch as={Link} to="/features" tone="jade" className="fbtn">Explore all features</Patch>
-          <Patch as={Link} to="/changelog" tone="surface" className="fbtn">What's new</Patch>
+          <Patch as={Link} to="/whats-new" tone="surface" className="fbtn">What's new in 6.0</Patch>
         </div>
       </Patch>
     </FeltPage>

@@ -1,11 +1,9 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import FeltPage from '@site/src/components/felt/FeltPage';
 import PageHead from '@site/src/components/felt/PageHead';
 import Patch, {Kicker, type Tone} from '@site/src/components/felt/Patch';
-import DiscordMark from '@site/src/components/felt/DiscordMark';
 import Media from '@site/src/components/felt/Media';
 import landing from '@site/src/data/landing';
 
@@ -108,8 +106,6 @@ const conflicts: {title: string; says: string; warn: boolean; fix: string; tone:
 ];
 
 export default function TsumSelect(): React.JSX.Element {
-  const {siteConfig} = useDocusaurusContext();
-  const discord = siteConfig.customFields!.discordUrl as string;
   // The setup section is linked from the top of the page; Docusaurus only knows anchors it is told about.
   useBrokenLinks().collectAnchor('setup');
   return (
@@ -122,7 +118,7 @@ export default function TsumSelect(): React.JSX.Element {
           script then switches to the right skill for whichever Tsum you're playing.
         </p>
         <p style={{marginTop: 12}}>
-          It's an add-on that comes with <Link to="/companion">GAP Companion</Link> (coming soon): it reaches your linked
+          It's an add-on that comes with <Link to="/companion">GAP Companion</Link>: it reaches your linked
           devices on its own and works the same in the phone app and on the web dashboard.
         </p>
         <div style={{display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 8}}>
@@ -279,15 +275,14 @@ export default function TsumSelect(): React.JSX.Element {
           <li><b>Play.</b> Change Tsums however you like. The skill switches before the next round, and a notice lets you know.</li>
         </ol>
         <p style={{marginTop: 18, color: 'var(--ground-ink-soft)'}}>
-          Tsum Select needs GAP Companion and the Tsum Tsum script 6.0. Auto skill and the Quick Bar notices come with
-          an upcoming 6.0 update.
+          Tsum Select needs GAP Companion and the Tsum Tsum script 6.0.
         </p>
         <p style={{marginTop: 12, color: 'var(--ground-ink-soft)'}}>
           Screenshots are from the GAP Companion app and the web dashboard with example Tsums and presets. The Quick Bar
           pictures are renders of the script's own Quick Bar.
         </p>
         <div style={{display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 20}}>
-          <Patch as="a" href={discord} tone="grape" className="fbtn"><DiscordMark />Hear when it launches</Patch>
+          <Patch as={Link} to="/companion#start" tone="grape" className="fbtn">Get GAP Companion</Patch>
           <Patch as={Link} to="/companion" tone="jade" className="fbtn">Back to GAP Companion</Patch>
         </div>
       </Patch>
