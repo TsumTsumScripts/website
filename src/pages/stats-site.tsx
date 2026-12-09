@@ -13,12 +13,13 @@ const statsRepo = 'https://github.com/TsumTsumScripts/tsum-stats';
 /** What the site does, one patch each. */
 const parts: {title: string; tone: Tone; body: React.ReactNode}[] = [
   {
-    title: 'Coin efficiency',
+    title: 'Coins an hour, luck taken out',
     tone: 'marigold',
     body: (
       <>
-        Coins per second of play, per Tsum and overall, with averages, medians and the spread. Count base coins, final
-        coins or medals, and tick <b>Less item costs</b> to take what each round's boost items cost off its coins.
+        <b>Expected coins an hour</b> leads: what an hour of play earns once the luck of the +Coin bonus is evened out,
+        less what the items cost, with a ± that says how sure it is. Medals an hour counts the time between rounds as
+        well.
       </>
     ),
   },
@@ -27,9 +28,19 @@ const parts: {title: string; tone: Tone; body: React.ReactNode}[] = [
     tone: 'jade',
     body: (
       <>
-        Coins per day, where the coins come from, results by hour and by items used, and a histogram of coins per round.
-        A Tsums table with every figure per Tsum, and a table of every round. Filter by Tsum, device, dates, game build
-        and outliers.
+        Coins per day, where the coins come from, results by items, chain settings and skill type, and how often each
+        +Coin multiplier really comes up. A Tsums table and a table of every round. Filter by Tsum, device, any number
+        of days, game build and outliers.
+      </>
+    ),
+  },
+  {
+    title: 'A page for every Tsum',
+    tone: 'periwinkle',
+    body: (
+      <>
+        Your best coin and medal earners, how often you played each Tsum month by month, and for one Tsum, its results
+        by setting, script version and device. <b>Best settings</b> ranks what did best at its skill level.
       </>
     ),
   },
@@ -45,31 +56,44 @@ const parts: {title: string; tone: Tone; body: React.ReactNode}[] = [
   },
   {
     title: 'Catalog and cost to max',
-    tone: 'periwinkle',
+    tone: 'marigold',
     body: (
       <>
         Every Tsum in the game, INTL or JP, with what your latest Tsum List says: owned, level, skill level and
-        favourites. <b>Cost to max</b> totals the boxes still to buy and, at your recent pace, how many days that takes.
+        favourites, plus the newest Tsums. <b>Cost to max</b> totals the boxes still to buy and, at your recent pace,
+        how many days that takes.
       </>
     ),
   },
   {
-    title: 'Share a page',
+    title: 'Global stats and presets',
+    tone: 'jade',
+    body: (
+      <>
+        Optional. <b>Contribute</b> adds your rounds to <a href="https://tsumstats.page">tsumstats.page</a>, where
+        everyone's shared rounds are added up, and device names are never sent. Its preset gallery has share codes
+        other players posted, and you can share yours.
+      </>
+    ),
+  },
+  {
+    title: 'Share it',
     tone: 'grape',
     body: (
       <>
-        Optional. <b>Share</b> publishes a read-only copy to your own GitHub Pages site. Device names are hidden by
-        default, and you choose whether your collection goes on it. Nothing leaves your computer unless you do this.
+        Copy any panel as a picture to paste into Discord. Publish a read-only copy to your own GitHub Pages site, or
+        link this computer to <Link to="/companion">GAP Companion</Link> and open your stats on your phone. Nothing
+        leaves your computer unless you do one of these.
       </>
     ),
   },
   {
-    title: 'Themes',
+    title: 'Looks and language',
     tone: 'surface',
     body: (
       <>
-        Midnight and Daylight Felt in this site's look, plus Halloween, Ember and Tsum Night. You can add your own as a
-        small CSS file.
+        Winter Village, Frosted Hearth, Halloween, Ember, and Midnight and Daylight Felt in this site's look. Show Tsum
+        names in English or Japanese. It works on a phone too.
       </>
     ),
   },
