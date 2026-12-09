@@ -298,8 +298,8 @@ const parts: {id: string; tone: Tone; kicker: string; title: string; groups: Gro
     children: <p>The <Link to="/starter">starter tool</Link> starts GAP's service from your computer after every device restart.</p>},
   {id: 'gap', tone: 'grape', kicker: 'GAP', title: 'GAP, the app the script runs in', groups: gap,
     children: <p>6.0 needs GAP 4.0 or newer. These came in the 4.x updates, up to 4.20.</p>},
-  {id: 'companion', tone: 'jade', kicker: 'GAP Companion', title: 'GAP Companion so far', groups: companion,
-    children: <p>Companion isn't open to everyone yet, so all of it is new. This is what it can do today. Items marked Add-on come with Companion. More on the <Link to="/companion">Companion page</Link>.</p>},
+  {id: 'companion', tone: 'jade', kicker: 'GAP Companion', title: 'Introducing GAP Companion', groups: companion,
+    children: <p>GAP Companion 1.0 comes out alongside 6.0: a phone app and web dashboard for every device running the script. Here's what's in it. Items marked Add-on come with Companion. More on the <Link to="/companion">Companion page</Link>.</p>},
 ];
 
 /** A review id, shown only while SHOW_IDS is on. */
@@ -357,7 +357,7 @@ export default function WhatsNew(): React.JSX.Element {
     <FeltPage
       wide
       title="What's new in 6.0"
-      description="The biggest changes in the Tsum Tsum script 6.0, and what GAP Companion can do so far.">
+      description="The biggest changes in the Tsum Tsum script 6.0, and what comes in GAP Companion 1.0.">
       <PageHead tone="marigold" kicker="What's new" title="What's new in" accent="6.0">
         <p>
           6.0 plays faster, picks its own skill level, and gets itself out of trouble far more often than 5.0 did. It
