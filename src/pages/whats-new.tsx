@@ -270,35 +270,23 @@ const stats: Group[] = [
 
 const gap: Group[] = [
   {
-    title: 'The Library',
+    title: 'A new Library',
     tone: 'grape',
     items: [
-      {text: <>A new Library: one card per game, a row for each of Production, Beta and Alpha, and a count of waiting updates on the bottom bar.</>},
-      {text: <>The menu button shows which script build is running. Beta and Alpha builds show their tag, such as b34, in colour.</>},
-      {text: <>After an update, GAP offers to restart its service if it's still running the older build. An open script page reloads by itself.</>},
-      {text: <>The update banner's Update button works again.</>},
+      {text: <>One card per game, with Production, Beta and Alpha side by side, and a count of waiting updates.</>},
+      {text: <>You can always see which version of the script is running, and whether it's a Beta or Alpha.</>},
+      {text: <>After an update, GAP offers to switch over to the new version for you.</>},
     ],
   },
   {
-    title: 'Faster and steadier',
+    title: 'Runs longer, recovers more',
     tone: 'marigold',
     items: [
-      {text: <>Screen capture is faster and uses less memory, and commands are picked up almost at once instead of every 50 ms.</>},
-      {text: <>When Android kills GAP in the background, GAP resumes the run it was in.</>},
-      {text: <>A slow storage folder no longer freezes the script or the bar, and stopping and restarting are more reliable.</>},
-      {text: <>A game that crashes while restarting is opened again instead of the run ending. The log says why the game closed, and Send logs includes Android's crash records.</>},
-      {text: <>Several MuMu instances sharing one folder no longer lock each other out, and a MuMu update no longer loses the device folder.</>},
-      {text: <>An optional Start on boot switch, on rooted devices.</>},
-    ],
-  },
-  {
-    title: 'The bar, Companion and safety',
-    tone: 'jade',
-    items: [
-      {text: <>Scripts can hide GAP's bar for a moment: to find the game on tall phones, and for the Quick Bar's clean screenshot (GAP 4.17). It always comes back within 3 seconds.</>},
-      {text: <>GAP is what GAP Companion talks to: screenshots, restarts, GAP updates, Library changes and the run picking up again afterwards.</>, tag: 'Companion'},
-      {text: <>Only GAP, adb and root can reach GAP's engine. Other apps can no longer drive it or watch the screen.</>},
-      {text: <>Signed scripts and add-ons have to match their signature before they run.</>},
+      {text: <>Reads the screen faster, so the script reacts sooner.</>},
+      {text: <>If Android closes GAP in the background, it comes back and carries on with the run.</>},
+      {text: <>If the game crashes, GAP reopens it and the run continues.</>},
+      {text: <>GAP's bar steps aside when the script needs a clear view, then comes straight back.</>},
+      {text: <>Works with GAP Companion, so you can restart, update and manage a device from your phone.</>, tag: 'Companion'},
     ],
   },
 ];
