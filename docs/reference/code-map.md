@@ -46,8 +46,9 @@ In bundle order.
 | `hearts.ts` | The send-hearts sweep and the sent/received tally. |
 | `levelCap.ts` | The level-cap sweep. `awaitPage` is shared with `boxes.ts`. |
 | `boxes.ts` | The Box Buying chore. |
+| `itemStore.ts` | Buy 5▸4 Tickets: the Item Store tab, finding the single ticket wherever it sits, and buying it with Medals. |
 | `tsumList.ts` | The Tsum List export: walk the collection by Date acquired and write `stats/tsum_list_<stamp>.csv`. |
-| `myTsumSelect.ts` | Select My Tsum for the workflow's Select Tsum node, and the phone's Change My Tsum. Shares the page turn and card tap with `tsumList.ts`. |
+| `addons.ts` | The add-on hook API: what a script add-on may register, such as handlers for unknown screens and checks before a run starts. |
 | `tsumNames.dat`, `tsumsCollection.dat` | Generated, not part of the bundle: the collection screen's name and portrait libraries, deployed beside it. |
 | `fever.ts` | Fever time: one look with no memory, plus `gFever`, the debounced state and its start/end broadcast. |
 | `lorcana.ts` | The Lorcana transformation: the medallion reader, the state with hysteresis, the ink-stone bubbles. |
@@ -82,27 +83,28 @@ In bundle order.
 | File | `SkillType` | What makes it unlike the others |
 |:--|:--|:--|
 | `skillCore.ts` | — | The registry and everything shared: gauge read, fever hold-off, activation taps, `useSkill`, auto-tap, and the declarations a skill makes about the play loop. |
-| `burst.ts` | `Burst`, `BurstBubbles` | A bare tap activates, so the play loop may fire these blind between chains. |
+| `burst.ts` | `Burst`, `BurstBubbles`, `CoronationElsa` | A bare tap activates, so the play loop may fire these blind between chains. Coronation Day Elsa plays as a burst since 6.0. |
 | `pairTsum.ts` | `PairTsum` | Two-button activation. |
+| `aliceCheshire.ts` | `AliceCheshire` | Pair Tsum, plus tapping the Cheshire faces while his window (read off the background) is open. |
 | `donald.ts` | `Donald`, `HolidayDonald` | |
 | `lukeJ.ts` | `JediLuke` | Aimed taps. |
-| `marie.ts` | `Marie`, `MissBunny`, `Rabbit` | |
-| `moana.ts` | `Moana` | The smallest. |
-| `mickeyH2015.ts` | `HornHatMickey` | |
 | `snowWhite.ts` | `SnowWhite` | |
 | `cinderella.ts` | `Cinderella` | Its own `useCinderellaSkill`. |
 | `woody2.ts` | `SheriffWoody` | A drag choreography. |
 | `cabbageMickey.ts` | `CabbageMickey` | Face-colour probe. |
 | `cptLy.ts` | `CptLightyear`, `CptLightyear120` | Timing tables, one per frame rate. |
 | `lightningMcQueenPlus.ts` | `LightningMcQueenPlus` | |
+| `colorfulMickeySet.ts` | `ColorfulMickeySet` | Reads the set's timer bar each scan and, while it is up, links at long reach with no chain cap. |
+| `magicWandChange.ts` | `MagicWandChange` | A burst that pops its own heart bubble at once and taps the locket, watched on every scan and every game-over poll. |
+| `kh2Cloud.ts` | `KH2Cloud` | Reads its own two-charge gauge and answers ready only on the second charge. |
 | `formalBeast.ts` | `FormalBeast` | Steers the play loop: reads his twin gauge and picks chains by colour. |
 | `tiaraMinniePlus.ts` | `TiaraMinniePlus` | The largest: board signature, cloud sampling, candidate scoring. |
-| `coronationElsa.ts` | `CoronationElsa` | The only choreography that plays: a timed freeze window swept a row at a time, one capture per chain, then one break. |
 | `nbcSet.ts` | `NightmareSet` | Watches every scan for Oogie Boogie's cut-in, rerolls a low dice roll, and scales the board for the shrinking tsums. |
 | `villainsSet.ts` | `VillainsSet` | A burst that turns the board into big neon villains; narrows the colour blur and caps chroma. |
 | `lorcanaAurora.ts` | `LorcanaAurora` | Two skills with one gauge; after the card, the bubbles become a standing claim. |
 | `gaston.ts` | `Gaston` | The longest chain over the Gastons, from wherever it starts; ignores the chain settings. |
 | `rapunzelPlus.ts` | `RapunzelPlus` | The one chain that ignores colour, with its own paced drag. |
+| `sorcererMickeyPlus.ts` | `SorcererMickeyPlus` | Arms his hats for the round, then links one longest chain a scan and drags each magic bubble to a spread of drop spots. |
 
 ## Tooling — `tools/`
 
@@ -142,7 +144,7 @@ A prefix usually settles it; `map:check` enforces every row.
 | `roundShare*` | `roundShare.ts` |
 | `chain*` (the counter's reader, `ChainDigits`) | `chainCounter.ts` |
 | `tsumList*` | `tsumList.ts`, `data.ts` |
-| `selectMyTsum*` | `myTsumSelect.ts` |
+| `gapAddon*`, `GapAddon*` | `addons.ts` |
 | `stopAfter*`, `wrapUp*` | `play.ts`, `index.ts`, `stopAfterOptions.ts` |
 | `Trace`, `trace*` | `trace.ts` |
 | `gapWorkflow*` / `workflow*`, `startWorkflow` | `gapWorkflow.ts` / `workflow.ts` |

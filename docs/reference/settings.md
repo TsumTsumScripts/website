@@ -25,7 +25,8 @@ settings". Close the panel instead and the run carries on where it left off.
 | Setting | What it does |
 |:--|:--|
 | Skill Type | Which skill the play loop plays, grouped by what the skill leaves behind: **Burst** (fires and clears), **Bubble** (turns tsums into bubbles the script sweeps), **Unique** (changes how the script plays while it is up). `Burst` is the general-purpose entry; `Burst + clear bubbles` adds a sweep after the wait; `Pair Tsum` activates either half as soon as it is ready; `No Skill` never activates one. Skills named after a tsum are tuned for it — [Add a skill](../guides/add-a-skill) explains what a tuned one can do. |
-| Skill Level | Only read by skills whose choreography changes with it: Cinderella, Cpt. Lightyear (how many aiming taps) and Coronation Day Elsa (how long the freeze window stays open). |
+| Skill Level | Only read by skills whose choreography changes with it: Cinderella, Cpt. Lightyear (how many aiming taps), Gaston, Rapunzel+ (how long her chain may be) and Sorcerer Mickey+ (how many hats). With Auto Set Skill Level on, it is the fallback for a tsum the Tsum List does not hold. |
+| Auto Set Skill Level | On by default. Takes the selected MyTsum's skill level from the latest Tsum List export, for every skill type, and records that level in the round stats. Pressing Play with no list, or one over a week old, opens the settings page with a warning: run Export Tsum List, or start anyway. Changing tsums during a pause updates the level when the run resumes. |
 | Lorcana Card | For the Lorcana tsums, which play in two halves: pop the ink-stone bubble after each skill and tap the card when it appears. Works with any skill type; picking *Lorcana Aurora* switches it on. |
 | Auto Tap Skill | Tap the skill the moment the gauge fills, even mid-batch, for skills that can take it. |
 | Wait for Settle (s) | Once the gauge is full, wait up to this long for the board to refill before firing, so the skill lands on a full board. 0 fires at once. |
@@ -38,7 +39,7 @@ settings". Close the panel instead and the run carries on where it left off.
 | Setting | What it does |
 |:--|:--|
 | Chains per board scan | How many chains are linked before the board is looked at again. Fewer keeps targets fresh; more spends less time scanning. |
-| Maximum Chain Number | Caps how many tsums one chain links (3–15, default 4). A low cap plays more, shorter chains, which suits tsums that score off chain count and gets more out of a high-FPS setup; it also makes each scan cheaper. |
+| Maximum Chain Number | Caps how many tsums one chain links (3–15, or 0 for no limit; default 5). Stepping down from 3 goes to 0, and up from 0 back to 3. A low cap plays more, shorter chains, which suits tsums that score off chain count and gets more out of a high-FPS setup; it also makes each scan cheaper. |
 | +Score, +Coin, +Exp, +Time, +Bubble, 5>4, +Combo | Play with that bonus item on. Bought on the pre-round screen, so each spends coins every round. |
 
 ## Hearts
@@ -90,21 +91,24 @@ settings". Close the panel instead and the run carries on where it left off.
 | Box to buy | Premium Box+, Premium Box, Select Box, Pick-Up Capsule or Happiness Box. Only ever this one. Select Box and Pick-Up Capsule share the limited-time slot. |
 | Boxes per purchase | One at a time; ten at a time, ending the sweep once the store refuses ten because the box is almost sold out; or ten, then one until the box sells out. A box that only sells single ones is bought singly whichever is picked. |
 | Purchases per sweep | The safety limit (1–50) on a chore that spends coins. |
-| Export Tsum list | Taps through the collection sorted by Date acquired and writes each tsum's name, level, skill, acquisition month and favourite star to `stats/tsum_list_<stamp>.csv`, a few seconds per tsum. **Now** starts it; started from here the run stops when it is done. The workflow's Select Tsum node needs this file — see `WORKFLOWS.md`. |
+| Buy open capsule box until sold out | Open the capsule in the store yourself first. **Now** buys it one at a time until it is sold out or the coins run out, then stops the run. Never buys from any other box. |
+| Buy open box 10 at a time until sold out | The same for a box with a 10-Time purchase: 10 at a time, then one at a time once fewer than 10 are left. At most 50 purchases. |
+| Buy 5▸4 Tickets | In the Item Store group. How many 5▸4 Ticket ×1 (600 Medals each) **Now** buys, 1–500 (default 50). Finds the ticket wherever it sits in the Item Store list, and stops early when it is sold out or the Medals run out. |
+| Export Tsum list | Taps through the collection sorted by Date acquired and writes each tsum's name, level, skill, acquisition month and favourite star to `stats/tsum_list_<stamp>.csv`, a few seconds per tsum. **Now** starts it; started from here the run stops when it is done. Auto Set Skill Level and the workflow's Select Tsum node read this file — see `WORKFLOWS.md`. |
 
 ## General
 
 | Setting | What it does |
 |:--|:--|
 | Language | The language of the settings page and the log's sentences. |
-| Special Screen Ratio (Long Screen) | For phones that render black bands above and below the game of different heights. Does not work together with *Auto Launch* — the game must already be running. |
-| Auto Launch Tsum App | Start the game as soon as the script starts. |
+| Auto Launch Tsum App | Start the game as soon as the script starts, and open it again if it crashes or sticks during a run. Long screens with uneven black bars are found by themselves. |
+| Game Region | Which game to open and play when both the International and Japanese ones are installed. **Automatic** uses the one already open, else the one installed. Takes effect on the next start. |
 | Auto Play Game | Play rounds when nothing else is due. Mail and hearts have priority, so very frequent chores can starve it. |
 | Delay between rounds (min) | Rest after a round before the next (0–120, default 0). Only auto-play waits; the chores keep their clocks. The **Now** button ends a rest already running without changing the setting. |
 | Max round duration (min) | How long one round may last before the script gives up on it (0–1440, default 0 = no limit). Timed from the board coming up. |
 | When a round runs long | What happens at that limit. `Stop playing, let the clock run out` (default) stops playing and lets the round finish on its own, so the score screen, the stats and the next round follow as normal. `Stop the script` stops where it stands; the round is not recorded. The game's Pause is never pressed — it would stop the very clock the round has to run down. |
-| Record round stats | One CSV row per played round in `stats/stats_<YYYYMMDD>.csv`: a unique round id, UTC time, skill, duration, score, coins, medals, and the gameplay settings it was played under. Figures that could not be read are left empty and the screen saved beside the CSV. |
-| Share round stats | Alpha, off by default. Sends new rows of those CSVs to the stats server about once a minute; needs Record round stats, and a stats server set with environment variables and network access allowed on this script's access screen in GAP (`ROUND_STATS_URL`). |
+| Record round stats | One CSV row per played round in `stats/stats_<YYYYMMDD>.csv`: a unique round id, UTC time, skill, duration, score, coins, medals, and the gameplay settings it was played under. Figures that could not be read are left empty and the screen saved beside the CSV. An unrecognised tsum's pre-round screen is saved once so its rows can be filled in later, and each finished day's screenshots are zipped (GAP 4.15 or later). |
+| Share round stats | Off by default. Sends new rows of those CSVs to the global Tsum Tsum Stats site, at most every 15 minutes, for players who do not use the starter. Needs Record round stats, and **Use environment variables** and **Allow network requests** on for this script in GAP (Library › this script › settings); the server is the `ROUND_STATS_URL` variable there. |
 | Stop after games | Rounds to play before the action below (0–999, default 0 = never). Counted at each round's end; never shared in a code. |
 | When the games are played | What happens at that count: `Auto Play off`, `Pause` or `Stop`. |
 | Tsum app restart frequency (min) | Close and reopen the game this often to clear out a long run, in 30-minute steps. 0 is off; needs Auto Launch. |
@@ -115,6 +119,8 @@ settings". Close the panel instead and the run carries on where it left off.
 
 | Setting | What it does |
 |:--|:--|
+| Detect MyTsum | Checks which tsum the script reads off the pre-round screen. Open that screen, stop the script, then press **Detect**. |
+| Direct from phone | Closes the settings page and pauses the script so you can tap and drag on the device from GAP Companion. Needs the direction add-on. |
 | Report a problem | Save what is on screen, the screens before it, the settings and this run's recent log to `reports/` in the device's folder. The one row here meant for everybody — see [Reporting a problem](#reporting-a-problem). |
 | Debug logs | Write `debug` records to the log file. A report carries them whether or not this is on. |
 | Debug game | Save annotated screenshots while playing, keep a frame of *every* screen visited in `history/`, and log the recent screens with how long each was up. |
@@ -142,8 +148,9 @@ the floating bar opens it.
 
 - **The controls work while the script is paused or stopped.** Press ⏸ and
   they come alive; press ▶ and they grey out. A live strip would swallow the
-  taps the script aims at the game underneath. The two exceptions are the
-  side column's page toggle and Auto Play toggle, live for the whole run.
+  taps the script aims at the game underneath. The exceptions are the side
+  column's page toggle and Auto Play toggle, and page two's Copy code,
+  Screenshot, Time out and Last round, which all work while it plays.
 - **Pausing pauses the round too**: the script presses the game's Pause on
   the way out and Continue on the way back.
 - **Most changes wait for the next round, and the strip says which.** A
@@ -152,9 +159,12 @@ the floating bar opens it.
 - **Page two** (the dots in the side column) holds: ♥ Send and ♥ 1-by-1 (the
   two hearts chores, added or dropped at once), 🔓 Lvl (raise level caps after
   the current round, like Unlock Level's **Now**), Copy code (your settings
-  code, as on the settings page), **Last round** (stop once the round in
-  progress is over; this run only, never saved, tap again to cancel) and
-  Games / Then (Stop after games and its action). Its readout swaps the coin
+  code, as on the settings page), the camera (a clean screenshot of the game
+  with GAP's bar hidden, in any run state; GAP 4.17), Games / Then (Stop after
+  games and its action), **Time out** (stop playing the round in progress and
+  let its clock run out; its time stops at the tap, so coins per second stay
+  fair) and **Last round** (stop once the round in progress is over; this run
+  only, never saved, tap again to cancel). Its readout swaps the coin
   figures for **Avg**, **Played** and **Run** times, and tapping the readout
   copies the run's figures to the clipboard.
 - The **Auto Play** toggle under the dots is Auto Play Game, live at once: off
@@ -163,6 +173,11 @@ the floating bar opens it.
   so the settings page shows it and the next Play starts with it.
 - On the right: this run's average base and final coins per round, and how
   many rounds those are over. Both reset at every Play.
+- **Which tsum?** covers the strip when the script cannot recognise the tsum
+  on the pre-round screen: pick it from the closest matches (or *None of
+  these*) and its rounds are recorded under it for the rest of the run.
+- A short **notice** above the strip says what the script or an add-on just
+  did by itself, such as switching the skill. Tap it to dismiss it.
 
 <ImagePlaceholder id="quick-bar-strip" alt="The Quick Bar while a round is paused: the chips live with teal along the strip's top edge, and the coin averages on the right" />
 
@@ -176,13 +191,17 @@ settings on General, mailbox, hearts, chores — stays as you have it.
 
 The dropdown at the top of the settings page names the preset your settings
 currently are, or *No preset* when they are not any of them. The save button
-opens a box with **Save as new**, **Update** and **Delete**; whichever the
-typed name allows is live. Loading a preset changes everything it carries — a
+opens a box with **Save as new**, **Update**, **Rename** and **Delete**;
+whichever the typed name allows is live. Workflows that use a renamed preset
+keep working. Pick *No preset* in the dropdown to bring back your own settings
+from before a preset was loaded. Loading a preset changes everything it carries — a
 row it does not mention goes back to its default, like pasting a code.
 
 The same dropdown is on the Quick Bar. **Export presets** writes one line per
 preset (name and settings code) to the clipboard or to `presets.txt` beside
 the round statistics; a line pasted into the share box is the way back in.
+With GAP Companion, presets sync both ways: one saved, renamed or deleted on
+any device or on the phone reaches every device.
 
 <ImagePlaceholder id="preset-menu" alt="The preset dropdown open on the Quick Bar, listing the saved presets with the current one marked" />
 

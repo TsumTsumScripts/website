@@ -39,11 +39,12 @@ https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/s
 
 ## 2. The handler
 
-The smallest complete skill in the tree is Moana: bubbles again, behind a
-slightly longer intro than Marie's.
+The smallest complete skill in the tree is Snow White: a bubble sweep once
+her animation is over, then a second one from halfway down for the bubbles
+that drifted.
 
-```ts reference title="app.gap.Tsum/src/skills/moana.ts"
-https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/skills/moana.ts
+```ts reference title="app.gap.Tsum/src/skills/snowWhite.ts"
+https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/skills/snowWhite.ts
 ```
 
 `registerSkill` files the handler under each id in `types`, so one handler can
@@ -72,7 +73,7 @@ field in `skillCore.ts`; the short version:
 | `overloadProbe` | Experimental: the choreography is anchored to the activation instant, so it can be fired mid-chain by the auto-tap. |
 
 ```ts reference title="app.gap.Tsum/src/skills/skillCore.ts"
-https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/skills/skillCore.ts#L19-L142
+https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/skills/skillCore.ts#L30-L206
 ```
 
 A skill with no `afterActivate` falls back to `skillRandomizeAndWait`: tap the
