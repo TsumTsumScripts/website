@@ -364,7 +364,7 @@ export default function WhatsNew(): React.JSX.Element {
           also adds new skills, more Quick Bar buttons, and a few chores that used to be done by hand.
         </p>
         <p style={{marginTop: 12}}>
-          6.0 is in beta and needs GAP 4.0 or newer. This page covers the big picture. For every change, version by
+          6.0 needs GAP 4.0 or newer. This page covers the big picture. For every change, version by
           version, see the <Link to="/changelog">changelog</Link>.
         </p>
       </PageHead>
