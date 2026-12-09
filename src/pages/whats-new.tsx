@@ -147,6 +147,16 @@ const starter: Group[] = [
 
 const companion: Group[] = [
   {
+    title: 'New: Maintenance',
+    tone: 'marigold',
+    intro: <>One button that freshens up your devices, one at a time, without you babysitting them.</>,
+    items: [
+      {text: <>Pick a device, or several, and press Run. Each one stops after its round, updates GAP if a newer build is out, checks for script and add-on updates, and restarts.</>, tag: 'Add-on'},
+      {text: <>Tick <b>Start again afterwards</b> and the run picks back up when the device is back. A workflow starts again from its first step.</>},
+      {text: <>Each device card shows how far along it is, such as "Maintenance: updating GAP". Cancel at any point, and the steps already done stay done.</>},
+    ],
+  },
+  {
     title: 'Every device in one place',
     tone: 'jade',
     items: [

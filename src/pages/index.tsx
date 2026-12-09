@@ -43,6 +43,7 @@ const companionAddons: {title: string; body: string; tone: Tone}[] = [
   {title: 'Tsum Select', tone: 'rose', body: 'Change My Tsum from your phone, and the script puts on the right skill for each Tsum.'},
   {title: 'Currency', tone: 'marigold', body: 'Your medals, coins, rubies and hearts, checked after every round.'},
   {title: 'Get unstuck', tone: 'grape', body: 'On a screen the script doesn\'t know, show it what to tap from your phone.'},
+  {title: 'Maintenance', tone: 'jade', body: 'Stop, update GAP and scripts, and restart your devices in one go, then carry on playing.'},
 ];
 
 const tilts = ['felt-tilt-a', 'felt-tilt-b', 'felt-tilt-c', 'felt-tilt-d', 'felt-tilt-e', 'felt-tilt-f'];
@@ -194,7 +195,7 @@ export default function Home(): React.JSX.Element {
         </p>
         <ul className="felt-grid" style={{listStyle: 'none', margin: 0, padding: 0, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 26}}>
           {companionAddons.map((a, i) => (
-            <Patch as="li" key={a.title} tone={a.tone} radius="32px" inset={9} tilt={[-1.2, 0.9, -0.6][i]} style={{padding: '26px 26px', display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start'}}>
+            <Patch as="li" key={a.title} tone={a.tone} radius="32px" inset={9} tilt={[-1.2, 0.9, -0.6, 0.7][i]} style={{padding: '26px 26px', display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start'}}>
               <span className="kicker addon-kicker">Add-on</span>
               <h3 style={{fontSize: 23}}>{a.title}</h3>
               <p style={{fontSize: 16, lineHeight: 1.6}}>{a.body}</p>

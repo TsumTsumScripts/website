@@ -46,6 +46,7 @@ const compare: {what: string; free: string; companion: string; addon?: boolean}[
   {what: 'Workflows', free: 'No', companion: 'Yes'},
   {what: 'Alerts on your phone', free: 'No', companion: 'Yes'},
   {what: 'Get the script unstuck from your phone', free: 'No', companion: 'Yes', addon: true},
+  {what: 'Stop, update and restart devices in one go', free: 'No', companion: 'Maintenance, on one device or all of them', addon: true},
 ];
 
 function Heading({tone, kicker, title, only}: {tone: Tone; kicker: string; title: string; only?: boolean}) {
@@ -153,8 +154,9 @@ export default function Companion(): React.JSX.Element {
           a preset once and apply it everywhere, and leave a workflow running overnight.
         </p>
         <p style={{marginTop: 12}}>
-          It also comes with <a href="#addons">add-ons</a> that do things in the game for you: switch Tsums and skills,
-          keep track of your coins and rubies, and get a stuck device going again from your phone.
+          It also comes with <a href="#addons">add-ons</a> that do things for you: switch Tsums and skills, keep track
+          of your coins and rubies, get a stuck device going again from your phone, and stop, update and restart every
+          device in one go.
         </p>
         <p style={{marginTop: 12}}>
           Get it for Android, for iPhone through TestFlight, or use it in any browser. The script and GAP stay free;
@@ -225,6 +227,21 @@ export default function Companion(): React.JSX.Element {
             </ol>
             <p style={{fontSize: 16, lineHeight: 1.6}}>If nobody answers within 10 minutes, the script handles the screen as usual.</p>
             <Phone shot={shots.direct} tone="surface" tilt={1} />
+          </AddonCard>
+          <AddonCard tone="jade" title="Maintenance in one tap" tilt={-0.4}>
+            <p style={{fontSize: 17, lineHeight: 1.65}}>
+              Pick one device or all of them and press <b>Run</b>. Each one, in turn:
+            </p>
+            <ol className="addon-steps">
+              <li><span><b>Stops the script</b> once its round is over.</span></li>
+              <li><span><b>Updates GAP</b> when a newer build is out.</span></li>
+              <li><span><b>Checks for script and add-on updates.</b></span></li>
+              <li><span><b>Restarts the device.</b></span></li>
+            </ol>
+            <p style={{fontSize: 16, lineHeight: 1.6}}>
+              Tick <b>Start again afterwards</b> and the run picks back up; a workflow starts from its first step. Each
+              device card shows how far along it is, and you can cancel at any point.
+            </p>
           </AddonCard>
         </div>
       </section>
