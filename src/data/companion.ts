@@ -10,20 +10,20 @@ import type {Tone} from '@site/src/components/felt/Patch';
  */
 const entries = [
   // Add-ons
-  {id: 'resume', kind: 'addon', released: '2026-12-11', tone: 'periwinkle', title: 'Resume', short: 'Stop and start again without redoing every chore first.'},
-  {id: 'maintenance', kind: 'addon', released: '2026-12-09', tone: 'jade', title: 'Maintenance', short: 'Stop, update and restart your devices in one go.'},
-  {id: 'logs', kind: 'addon', released: '2026-12-04', tone: 'marigold', title: 'Logs', short: "Get a device's logs on your phone, to keep or share."},
-  {id: 'events', kind: 'addon', released: '2026-12-04', tone: 'rose', title: 'Monthly events', short: "Gets through the event's own screens for you."},
-  {id: 'user-direction', kind: 'addon', released: '2026-10-16', tone: 'grape', title: 'Get unstuck', short: "Show the script what to tap on a screen it doesn't know."},
-  {id: 'currency-stats', kind: 'addon', released: '2026-10-15', tone: 'marigold', title: 'Currency', short: 'Medals, coins, rubies and hearts, checked after every round.'},
-  {id: 'select', kind: 'addon', released: '2026-10-12', tone: 'rose', title: 'Tsum Select', short: 'Change My Tsum from your phone, with the right skill for each Tsum.'},
+  {id: 'resume', kind: 'addon', released: '2026-12-11', tone: 'periwinkle', title: 'Resume', short: 'Skips chores that just ran when you restart the script.'},
+  {id: 'maintenance', kind: 'addon', released: '2026-12-09', tone: 'jade', title: 'Maintenance', short: 'Updates and restarts your devices for you.'},
+  {id: 'logs', kind: 'addon', released: '2026-12-04', tone: 'marigold', title: 'Logs', short: "Downloads a device's logs to your phone."},
+  {id: 'events', kind: 'addon', released: '2026-12-04', tone: 'rose', title: 'Monthly events', short: "Taps through the extra screens some events add."},
+  {id: 'user-direction', kind: 'addon', released: '2026-10-16', tone: 'grape', title: 'Get unstuck', short: "Lets you show the script what to tap when it's stuck."},
+  {id: 'currency-stats', kind: 'addon', released: '2026-10-15', tone: 'marigold', title: 'Currency', short: 'Shows how many medals, coins, rubies and hearts you have.'},
+  {id: 'select', kind: 'addon', released: '2026-10-12', tone: 'rose', title: 'Tsum Select', short: 'Changes My Tsum from your phone and sets the skill to match.'},
   // In the app and the web dashboard
-  {id: 'alerts', kind: 'app', released: '2026-10-06', tone: 'periwinkle', title: 'Alerts', short: 'Know when a run stops or a device goes offline.'},
-  {id: 'workflows', kind: 'app', released: '2026-10-04', tone: 'grape', title: 'Workflows', short: 'Routines each device runs on its own, even with your phone off.'},
-  {id: 'presets', kind: 'app', released: '2026-10-04', tone: 'marigold', title: 'Presets', short: 'Save settings once and apply them to every device.'},
-  {id: 'settings', kind: 'app', released: '2026-10-02', tone: 'rose', title: 'Settings', short: 'Change any script setting from your phone or browser.'},
-  {id: 'stats', kind: 'app', released: '2026-10-02', tone: 'periwinkle', title: 'Live stats', short: 'Coins, totals and recent rounds as each round ends.'},
-  {id: 'fleet', kind: 'app', released: '2026-10-02', tone: 'jade', title: 'All your devices', short: 'See, pause, stop and restart them all from one list.'},
+  {id: 'alerts', kind: 'app', released: '2026-10-06', tone: 'periwinkle', title: 'Alerts', short: 'Notifies you when a run stops or a device goes offline.'},
+  {id: 'workflows', kind: 'app', released: '2026-10-04', tone: 'grape', title: 'Workflows', short: 'Runs a list of steps on each device.'},
+  {id: 'presets', kind: 'app', released: '2026-10-04', tone: 'marigold', title: 'Presets', short: 'Applies saved settings to as many devices as you like.'},
+  {id: 'settings', kind: 'app', released: '2026-10-02', tone: 'rose', title: 'Settings', short: 'Changes any script setting from your phone or browser.'},
+  {id: 'stats', kind: 'app', released: '2026-10-02', tone: 'periwinkle', title: 'Live stats', short: 'Shows your coins and recent rounds as you play.'},
+  {id: 'fleet', kind: 'app', released: '2026-10-02', tone: 'jade', title: 'All your devices', short: 'Lists every device and lets you control them together.'},
 ] as const satisfies readonly {
   id: string;
   kind: 'addon' | 'app';
