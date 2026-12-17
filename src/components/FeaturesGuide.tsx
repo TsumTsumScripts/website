@@ -126,8 +126,8 @@ export default function FeaturesGuide(): React.JSX.Element {
       wide
       title={`${f.title} · Features`}
       description={f.summary}>
-      <PageHead tone="jade" kicker="Feature guide" title="Every feature," accent="stitch by stitch.">
-        <p>Pick a feature to see what it does, how to set it up, and what it looks like in the app.</p>
+      <PageHead tone="jade" kicker="Feature guide" title="What the script" accent="can do">
+        <p>Pick a feature to see what it does and how to set it up.</p>
       </PageHead>
 
       <div style={{display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'flex-start'}}>
@@ -181,7 +181,7 @@ export default function FeaturesGuide(): React.JSX.Element {
             <Patch as={Link} to="/stats-site" tone="periwinkle" radius="22px" inset={4} lift={5} className="fg-item" style={{marginTop: 18}}>
               <span style={{display: 'flex', flexDirection: 'column'}}>
                 <b style={{fontSize: 16}}>Tsum Tsum Stats →</b>
-                <small style={{fontSize: 14}}>Your rounds and collection, charted</small>
+                <small style={{fontSize: 14}}>Charts of your rounds and collection</small>
               </span>
             </Patch>
           </div>

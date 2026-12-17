@@ -20,40 +20,40 @@ const script: Group[] = [
   {
     title: 'Faster play',
     tone: 'marigold',
-    intro: <>Most of 6.0's speed comes from waiting less. You'll see it most on long runs.</>,
+    intro: <>6.0 is faster mostly because the script spends less time waiting. You'll notice it most on long runs.</>,
     items: [
-      {text: <>Taps are shorter and large Tsums are found sooner, so each round packs in more chains.</>},
-      {text: <>Less waiting between chains, between rounds, and while sending hearts and opening mail.</>},
-      {text: <>Long runs used to earn a little less each hour until the script was restarted. They now keep their pace.</>},
+      {text: <>Taps are shorter and large Tsums are found sooner, which leaves time for more chains in each round.</>},
+      {text: <>The script waits less between chains and rounds, and when it sends hearts or opens mail.</>},
+      {text: <>Long runs used to earn a little less each hour until the script was restarted. That no longer happens.</>},
       {text: <>Sending hearts through the ranking is about 15% faster, and the Japanese game no longer pauses for about 5 seconds after every heart.</>},
-      {text: <>A ready skill goes off right away, even while effects cover the Pause and Fan buttons.</>},
+      {text: <>Skills are used as soon as they're ready, even if effects are covering the Pause and Fan buttons.</>},
     ],
   },
   {
     title: 'Skills',
     tone: 'rose',
     items: [
-      {text: <><b>Auto Set Skill Level</b> reads the skill level from your Tsum List for whichever Tsum is selected. If the list is missing or more than a week old, you're told before the run starts. Change Tsums during a pause and it follows.</>},
+      {text: <><b>Auto Set Skill Level</b> reads the skill level from your Tsum List for whichever Tsum is selected. If the list is missing or more than a week old, you'll see a warning before the run starts. It also updates if you change Tsums while the script is paused.</>},
       {text: <><b>Coronation Day Elsa</b> now plays as Burst and earns about 2.6 times the coins she used to.</>},
-      {text: <><b>Sorcerer Mickey+</b>: while his hats are up, each magic bubble comes from the longest chain and gets dragged apart, biggest first, to cover as much of the board as it can. Drop spots are set for each skill level.</>},
-      {text: <><b>Alice &amp; Cheshire</b> plays as Pair Tsum and taps the Cheshire faces the moment they show up.</>},
-      {text: <><b>KH2 Cloud</b> holds out for the stronger second charge of his gauge, and uses the first one if the round is about to end.</>},
-      {text: <><b>Magic Wand Change</b> Tsums play as Burst. The locket is tapped as soon as it appears, and the heart bubble is popped right away.</>},
-      {text: <><b>Colorful Mickey (Set)</b> has its own skill.</>},
-      {text: <><b>Cinderella</b> clears far more. Her strokes are drawn slowly enough for the game to keep up, and they steer around tsums still clearing from the last one.</>},
-      {text: <><b>Villains Set</b> fires as soon as the gauge fills, and <b>Tiara Minnie+</b> no longer stands still for several seconds on a false trigger.</>},
-      {text: <>Dapper Hat Mickey and Chernabog play through their skills instead of ending the round early.</>},
+      {text: <><b>Sorcerer Mickey+</b> makes each magic bubble from the longest chain while his hats are up. The script then spreads the bubbles out to cover more of the board, depending on your skill level.</>},
+      {text: <><b>Alice &amp; Cheshire</b> plays as Pair Tsum and taps the Cheshire faces when they show up.</>},
+      {text: <><b>KH2 Cloud</b> waits for the stronger second charge of his gauge unless the round is about to end.</>},
+      {text: <><b>Magic Wand Change</b> Tsums play as Burst. The script taps the locket and pops the heart bubble as soon as they appear.</>},
+      {text: <><b>Colorful Mickey (Set)</b> now has its own skill type.</>},
+      {text: <><b>Cinderella</b> clears far more tsums. The script now draws slowly enough for the game to keep up and avoids tsums that are still clearing.</>},
+      {text: <><b>Villains Set</b> uses its skill as soon as the gauge fills. <b>Tiara Minnie+</b> no longer stops for several seconds when the script thinks her skill went off and it didn't.</>},
+      {text: <>Rounds with Dapper Hat Mickey and Chernabog no longer end early because of their skills.</>},
     ],
   },
   {
     title: 'Quick Bar',
     tone: 'periwinkle',
     items: [
-      {text: <><b>Time out</b> stops playing the current round and lets the clock run down. The round's time stops counting when you tap it, so your coins per second stay fair.</>},
-      {text: <><b>Last round</b> and <b>Copy code</b> work while the script is running, not only when it's paused.</>},
-      {text: <><b>Screenshot</b> saves a clean picture of the game with GAP's bar out of the way, whether the script is running, paused or stopped. Needs GAP 4.17.</>},
-      {text: <>When the script or an add-on changes something on its own, a short notice above the Quick Bar tells you what it did. Tap it to make it go away.</>},
-      {text: <><b>Which tsum?</b> appears when the selected Tsum isn't recognised. Pick it from the closest matches and its rounds are recorded under the right name.</>},
+      {text: <><b>Time out</b> stops playing the current round and lets the clock run down. The extra time isn't counted in your coins per second.</>},
+      {text: <><b>Last round</b> and <b>Copy code</b> now work while the script is running. Before, you had to pause it first.</>},
+      {text: <><b>Screenshot</b> saves a picture of the game without GAP's bar in it. You can use it at any time. It needs GAP 4.17.</>},
+      {text: <>When the script or an add-on changes something on its own, a short notice above the Quick Bar tells you what it did. Tap the notice to close it.</>},
+      {text: <><b>Which tsum?</b> appears when the selected Tsum isn't recognised. Pick the right one from the list so its rounds are recorded under the correct name.</>},
     ],
   },
   {
@@ -61,49 +61,49 @@ const script: Group[] = [
     tone: 'jade',
     items: [
       {text: <><b>Game Region</b> picks which game to launch, International or Japanese, when both are installed.</>},
-      {text: <><b>Maximum Chain Number</b> can be set to 0 for no limit, and the script links the longest chain it can find.</>},
+      {text: <><b>Maximum Chain Number</b> can be set to 0 for no limit. The script then links the longest chain it can find.</>},
       {text: <><b>Max round duration</b> now goes up to 1440 minutes (24 hours).</>},
-      {text: <>Presets can be renamed from the Save panel, and workflows that use them keep working.</>},
+      {text: <>You can rename presets from the Save panel. Workflows that use them will keep working.</>},
       {text: <><b>No preset</b> at the top of the preset list brings back your own settings.</>},
-      {text: <>Applying a preset sets every setting in it, using the defaults for anything it leaves out, so nothing from before gets mixed in.</>},
+      {text: <>When you apply a preset, any setting it leaves out goes back to its default. Your previous settings no longer get mixed in.</>},
     ],
   },
   {
     title: 'Chores and boxes',
     tone: 'grape',
     items: [
-      {text: <><b>Buy open capsule</b>: open a capsule in the store yourself, press Now, and it's bought one at a time until it sells out.</>},
-      {text: <><b>Buy open box</b>: the same for boxes with a 10-Time purchase. They're bought 10 at a time, then one at a time for the last few.</>},
-      {text: <><b>Buy 5▸4 Tickets</b> buys as many as you ask for from the Item Store with Medals, wherever the ticket sits in the list.</>},
-      {text: <>Box Buying finds the Select Box on the Japanese game, where it can be the third of three boxes.</>},
+      {text: <><b>Buy open capsule</b> buys the capsule you have open in the store, one at a time, until it sells out.</>},
+      {text: <><b>Buy open box</b> does the same for boxes with a 10-Time purchase. It buys 10 at a time and then singles for the last few.</>},
+      {text: <><b>Buy 5▸4 Tickets</b> buys as many tickets as you ask for from the Item Store, using Medals.</>},
+      {text: <>Box Buying can now find the Select Box in the Japanese game when three boxes are on sale.</>},
       {text: <>Buy Open Capsule and Export Tsum List are out of beta.</>},
-      {text: <>Sending hearts no longer stops partway down the friend list, including at a run of look-alike friends or low scores, and waits out a slow connection instead of skipping the rest.</>},
-      {text: <>Receiving mail one by one no longer gets stuck on a new-tsum card, or crashes the game after a long run of gifts.</>},
+      {text: <>Sending hearts no longer stops partway down the friend list. If your connection is slow, the script waits instead of skipping the rest.</>},
+      {text: <>Receiving mail one by one no longer gets stuck on a new-tsum card. It also no longer crashes the game after a lot of gifts.</>},
     ],
   },
   {
     title: 'Round stats',
     tone: 'marigold',
     items: [
-      {text: <><b>Share round stats</b> sends your rounds to the global Tsum Tsum Stats site on its own. The starter doesn't need to be running.</>},
-      {text: <>Base coins are recorded for the Change and Magic Wand Tsums, Hero Style Stitch, Daisy and Minnie, and more reliably on emulators.</>},
+      {text: <><b>Share round stats</b> sends your rounds to the global Tsum Tsum Stats site without the starter running.</>},
+      {text: <>Base coins are recorded for the Change and Magic Wand Tsums, Hero Style Stitch, Daisy and Minnie. They're also more reliable on emulators.</>},
       {text: <>When a Tsum isn't recognised, its pre-round screen is saved once so those rounds can be filled in later.</>},
       {text: <>Stats screenshots are zipped into one file a day. Needs GAP 4.15.</>},
-      {text: <>JP-only Tsums have English names, shown on the international game until it names them itself.</>},
+      {text: <>JP-only Tsums now have English names. These are ours until the international game gives them official ones.</>},
     ],
   },
   {
-    title: 'Keeps itself going',
+    title: 'Recovering from problems',
     tone: 'rose',
-    intro: <>A lot of 6.0 went into runs that carry on through the night without you.</>,
+    intro: <>A lot of the work in 6.0 went into keeping overnight runs going.</>,
     items: [
-      {text: <>If the game crashes mid-round, Auto launch reopens it, and tries again if it crashes a second time while relaunching.</>},
-      {text: <>A game that sits on its startup screen, or on a screen nobody answered, gets restarted instead of waiting for hours.</>},
-      {text: <>Startup taps straight through the opening video and TAP TO START, whatever the month's title art looks like.</>},
-      {text: <>If another app interrupts a round, the script presses Continue on the pause menu and picks up where it was.</>},
-      {text: <>When the game shows an error and drops back to its title screen, the script closes the error and carries on.</>},
-      {text: <>Tall phones with a letterboxed game, and screens with a camera cutout, are recognised by themselves. The Special Screen Ratio setting is gone.</>},
-      {text: <>Pressing Play twice no longer starts two copies of the script fighting over the board.</>},
+      {text: <>If the game crashes mid-round, Auto launch reopens it. It tries again if the game crashes while reopening.</>},
+      {text: <>If the game gets stuck on its startup screen or another screen, the script restarts it instead of waiting for hours.</>},
+      {text: <>The script gets past the opening video and TAP TO START even when the title art changes for the month.</>},
+      {text: <>If another app interrupts a round, the script presses Continue on the pause menu and keeps playing.</>},
+      {text: <>When the game shows an error and drops back to its title screen, the script closes the error and starts again.</>},
+      {text: <>The script now detects tall phones and screens with a camera cutout, so the Special Screen Ratio setting is gone.</>},
+      {text: <>Pressing Play twice no longer starts two copies of the script.</>},
     ],
   },
   {
@@ -111,108 +111,108 @@ const script: Group[] = [
     tone: 'surface',
     items: [
       {text: <>6.0 needs General Automation Platform 4.0 or newer.</>},
-      {text: <>The Marie, Miss Bunny, Rabbit, Moana and Horn Hat Mickey skills are gone. Burst+Bubbles plays them the same way, and saved settings that picked one switch to it.</>},
+      {text: <>The Marie, Miss Bunny, Rabbit, Moana and Horn Hat Mickey skills are gone. Burst+Bubbles plays them the same way. If your saved settings used one of them, they switch to it.</>},
     ],
   },
 ];
 
 const starter: Group[] = [
   {
-    title: 'A page instead of a menu',
+    title: 'New browser page',
     tone: 'periwinkle',
     items: [
-      {text: <>The starter opens a page in your browser. Pick your device and press Start service; the old terminal menu is gone.</>},
-      {text: <>No GAP yet? The page downloads the latest release, installs it, and adds the Tsum Tsum library to GAP for you.</>},
+      {text: <>The starter now opens a page in your browser instead of a terminal menu. Pick your device there and press Start service.</>},
+      {text: <>If you don't have GAP, the page can install the latest version and add the Tsum Tsum library to it.</>},
       {text: <>A Stop button on the page closes the tool, so you no longer need Ctrl+C or to close the window.</>},
     ],
   },
   {
-    title: 'Looks after itself',
+    title: 'Updates and startup',
     tone: 'jade',
     items: [
-      {text: <>The starter updates itself while it runs, and keeps Tsum Tsum Stats up to date too. You never need to download it again.</>},
+      {text: <>The starter updates itself and Tsum Tsum Stats while it's running, so you don't need to download it again.</>},
       {text: <>On Windows it can open by itself when you sign in. Turn on <b>Start with Windows</b> on its page.</>},
-      {text: <>On Windows each run is logged to <code>starter-log.txt</code>, and the window stays open on an error so you can see what went wrong.</>},
+      {text: <>On Windows it keeps a log in <code>starter-log.txt</code>. If there's an error, the window stays open so you can read it.</>},
     ],
   },
   {
     title: 'More devices',
     tone: 'marigold',
     items: [
-      {text: <>Emulators on another computer on your network can show up in the device list too. It takes a little setup, which the starter's README walks through.</>},
-      {text: <>Left running, it restarts MuMu Player 12 for you when GAP Companion asks, and with watch mode on, other emulators as well. See <Link to="/guides/companion/restarts">Restart a device</Link>.</>},
+      {text: <>Emulators on another computer on your network can show up in the device list too. The starter's README explains how to set this up.</>},
+      {text: <>If you leave it running, GAP Companion can restart MuMu Player 12 through it. With watch mode on, this works for other emulators too. See <Link to="/guides/companion/restarts">Restart a device</Link>.</>},
     ],
   },
 ];
 
 const companion: Group[] = [
   {
-    title: 'New: Maintenance',
+    title: 'Maintenance',
     tone: 'marigold',
-    intro: <>One button that freshens up your devices, one at a time, without you babysitting them.</>,
+    intro: <>This add-on updates and restarts your devices for you.</>,
     items: [
-      {text: <>Pick a device, or several, and press Run. Each one stops after its round, updates GAP if a newer build is out, checks for script and add-on updates, and restarts.</>, tag: 'Add-on'},
-      {text: <>Tick <b>Start again afterwards</b> and the run picks back up when the device is back. A workflow starts again from its first step.</>},
-      {text: <>Each device card shows how far along it is, such as "Maintenance: updating GAP". Cancel at any point, and the steps already done stay done.</>},
+      {text: <>Choose one or more devices and press Run. Each device finishes its round, installs any updates for GAP, scripts and add-ons, and then restarts.</>, tag: 'Add-on'},
+      {text: <>If you tick <b>Start again afterwards</b>, the script starts again when the device is back. Workflows start from their first step.</>},
+      {text: <>Each device card shows its progress, such as "Maintenance: updating GAP". You can cancel at any time, but steps that are already done aren't undone.</>},
     ],
   },
   {
-    title: 'Every device in one place',
+    title: 'Device list',
     tone: 'jade',
     items: [
-      {text: <>One list of all your phones, tablets and emulators, each saying what it's doing right now, on the Android app and the web dashboard.</>},
-      {text: <>Pause, resume or stop any device, or all of them at once. <b>Stop after round</b> and <b>Time out</b> are in the run bar too.</>},
-      {text: <>Each device's speed is tracked, with a warning when it has slowed down since its last restart.</>},
-      {text: <>Restart a device from your phone, or let <b>Restart when slow</b> do it for you, with a cooldown and a daily limit.</>},
-      {text: <>Update GAP, and install or update scripts from a device's Library, without going over to it.</>},
-      {text: <>Chore <b>Now</b> buttons work while the script is stopped: it starts, does the chore, and stops again.</>},
+      {text: <>The app and the web dashboard list all your phones, tablets and emulators and show what each one is doing.</>},
+      {text: <>You can pause, resume or stop one device or all of them. The run bar also has <b>Stop after round</b> and <b>Time out</b>.</>},
+      {text: <>You'll get a warning if a device has slowed down since its last restart.</>},
+      {text: <>Restart a device from your phone, or let <b>Restart when slow</b> do it for you. It has a cooldown and a daily limit.</>},
+      {text: <>You can update GAP on a device remotely, and install or update scripts from its Library.</>},
+      {text: <>The <b>Now</b> buttons for chores also work while the script is stopped. It starts, does the chore and stops again.</>},
     ],
   },
   {
-    title: 'Stats as rounds finish',
+    title: 'Live stats',
     tone: 'periwinkle',
     items: [
-      {text: <>Totals, this run, a coins-per-round chart and your last 10 rounds, updated the moment a round ends.</>},
-      {text: <>This run shows coins and medals per second, and Recent rounds shows each round's medals.</>},
+      {text: <>Each device has totals, a coins-per-round chart and a list of its last 10 rounds. They update when a round ends.</>},
+      {text: <>You can also see coins and medals per second for the current run.</>},
     ],
   },
   {
     title: 'Settings and presets',
     tone: 'rose',
     items: [
-      {text: <>Every script setting, in the same groups, changed from your phone or browser.</>},
-      {text: <>Presets sync both ways. Save, rename or delete one on any device or on your phone and every device gets it.</>},
-      {text: <>Assign presets to Tsums, with one default for each, for add-ons that use them.</>},
-      {text: <>Export and import presets as a file or a link, and turn them into share codes for the settings page.</>},
-      {text: <>Tsum pickers show each Tsum's level and skill level, and on the Japanese game its English name as well. You can search by either.</>},
+      {text: <>You can change any of the script's settings from your phone or browser.</>},
+      {text: <>Presets sync both ways. If you save, rename or delete one on a device or on your phone, it changes everywhere.</>},
+      {text: <>You can assign presets to a Tsum and choose its default. Add-ons like Tsum Select use these.</>},
+      {text: <>Presets can be exported and imported as a file or a link. You can also turn them into share codes for the settings page.</>},
+      {text: <>When you pick a Tsum, you'll see its level and skill level. Tsums from the Japanese game also show an English name, and you can search by either name.</>},
     ],
   },
   {
     title: 'Workflows',
     tone: 'grape',
     items: [
-      {text: <>Chain rounds, hearts, Tsum changes, skills and restarts into a routine each device runs on its own, even with your phone off.</>},
-      {text: <><b>Restart device</b> and <b>Restart if slow</b> steps, so a long workflow can freshen up a device and carry on at the next step.</>},
-      {text: <>Duplicate a workflow, or export one and import it somewhere else along with its presets.</>},
+      {text: <>A workflow is a list of steps, such as playing rounds, sending hearts or changing Tsums. Devices keep running it while your phone is off.</>},
+      {text: <>The <b>Restart device</b> and <b>Restart if slow</b> steps restart the device partway through a long workflow. It continues at the next step.</>},
+      {text: <>You can duplicate a workflow, or export it with its presets and import it somewhere else.</>},
     ],
   },
   {
-    title: 'Alerts and taking over',
+    title: 'Alerts and remote control',
     tone: 'marigold',
     items: [
-      {text: <>Your phone hears about it when a run stops after its round (with that round's score and coins), when a chore finishes, and when a device goes idle or offline.</>},
-      {text: <>When the script meets a screen it doesn't know, it can wait for you. A screenshot comes to your phone, you tap or drag to show what to do, and it carries on.</>, tag: 'Add-on'},
-      {text: <><b>Take over</b> pauses the script wherever it is, even mid-round or while stopped, so you can drive the game from your phone until you press Continue.</>},
+      {text: <>You can get a notification when a run stops, a chore finishes or a device goes idle or offline. If a run stops after its round, the notification includes the score and coins.</>},
+      {text: <>When the script doesn't know what to do on a screen, it can send a screenshot to your phone. You tap or drag on it to show the script what to do.</>, tag: 'Add-on'},
+      {text: <><b>Take over</b> pauses the script so you can control the game from your phone. Press Continue when you're done.</>},
     ],
   },
   {
     title: 'Add-ons',
     tone: 'jade',
-    intro: <>Add-ons come with Companion and reach your devices by themselves.</>,
+    intro: <>Add-ons are included with Companion and install themselves on your devices.</>,
     items: [
-      {text: <><Link to="/companion/tsum-select">Tsum Select</Link> changes My Tsum from your phone and puts on the right skill when the Tsum changes.</>, tag: 'Add-on'},
-      {text: <>Your medals, coins, rubies and hearts are checked after every round and shown on the Stats tab.</>, tag: 'Add-on'},
-      {text: <>Monthly event screens are handled for you: a mission is picked and Play pressed. If a mission needs a different My Tsum, your phone asks you.</>, tag: 'Add-on'},
+      {text: <><Link to="/companion/tsum-select">Tsum Select</Link> lets you change My Tsum from your phone. It also sets the skill for you when the Tsum changes.</>, tag: 'Add-on'},
+      {text: <>The Stats tab shows how many medals, coins, rubies and hearts you have.</>, tag: 'Add-on'},
+      {text: <>Some monthly events add extra screens. The script now picks a mission and presses Play on those. If the mission needs a different My Tsum, you'll get a request on your phone.</>, tag: 'Add-on'},
     ],
   },
   {
@@ -221,7 +221,7 @@ const companion: Group[] = [
     items: [
       {text: <>Sign in with Google, Apple, Discord or your email.</>},
       {text: <>Link your Discord to get the subscriber role and its channels.</>},
-      {text: <>An Android app, an iPhone app through TestFlight, and a web dashboard, with notifications in the browser too.</>},
+      {text: <>Companion is available as an Android app, an iPhone app through TestFlight and a web dashboard. Notifications work in the browser too.</>},
     ],
   },
 ];
@@ -230,23 +230,23 @@ const stats: Group[] = [
   {
     title: 'The Tsum page',
     tone: 'periwinkle',
-    intro: <>Tsums now come first in the menu, and each one has a page of its own.</>,
+    intro: <>Each Tsum now has its own page.</>,
     items: [
-      {text: <>Every Tsum broken down by setting, script version and device.</>},
-      {text: <><b>Best settings</b> ranks the combinations of settings that did best for a Tsum at one skill level, once it has 50 rounds to go on.</>},
-      {text: <>The Tsum list shows your best coin and medal earners, and how often you played each Tsum month by month.</>},
+      {text: <>The page shows how the Tsum did by setting, script version and device.</>},
+      {text: <><b>Best settings</b> shows which settings worked best for a Tsum at its skill level. It needs at least 50 rounds.</>},
+      {text: <>The Tsum list shows which Tsums earn you the most and how often you played them each month.</>},
       {text: <>Coin-bonus jackpots are left out of final coins, so one lucky round doesn't skew a Tsum.</>},
-      {text: <>The Catalog stars your favourite Tsums, shows the day each one came out, and keeps a list of new Tsums.</>},
+      {text: <>The Catalog marks your favourite Tsums and shows when each one was released. It also has a list of new Tsums.</>},
     ],
   },
   {
     title: 'New numbers',
     tone: 'marigold',
     items: [
-      {text: <><b>Medals an hour</b>, counting the time between rounds as well. The medal charts and Head to head use it.</>},
-      {text: <><b>Coin bonus</b>: how often each +Coin multiplier came up next to its stated odds, over time and by Tsum.</>},
-      {text: <>Skill types, chains per scan, max chain length and bubble strategy, with a By chain settings view.</>},
-      {text: <><b>Less item costs</b> takes what you spent on boost items off a round's coins.</>},
+      {text: <><b>Medals an hour</b> includes the time between rounds. The medal charts and Head to head use it.</>},
+      {text: <><b>Coin bonus</b> compares how often you got each +Coin multiplier with the game's stated odds.</>},
+      {text: <>You can compare results by skill type, chains per scan, max chain length and bubble strategy.</>},
+      {text: <><b>Less item costs</b> subtracts what you spent on items from a round's coins.</>},
       {text: <>Rounds recorded at the wrong skill level are counted at the right one, using your Tsum Lists. <b>Show as recorded</b> turns that off.</>},
     ],
   },
@@ -254,12 +254,12 @@ const stats: Group[] = [
     title: 'Easier to use',
     tone: 'rose',
     items: [
-      {text: <>Copy any panel, or the whole overview, to the clipboard as a picture ready to paste into Discord. <b>Copy all</b> on a Tsum page puts every panel in one image.</>},
-      {text: <>Works on a phone: filters you can reach, and nothing running off the edge of the screen.</>},
-      {text: <>An EN/JP switch for Tsum names, with English names for the JP-only Tsums.</>},
-      {text: <>Pick any number of days for the time range, not only 7 or 30.</>},
-      {text: <>New felt themes, with Winter Village as the default. Maxed Tsums get a gold patch.</>},
-      {text: <>Install is one step, and adb is downloaded for you if your computer doesn't have it. After that the site updates itself, waiting until no round would be cut short.</>},
+      {text: <>You can copy any panel as a picture and paste it into Discord. <b>Copy all</b> on a Tsum page puts every panel in one image.</>},
+      {text: <>The site now fits on a phone screen.</>},
+      {text: <>You can switch Tsum names between English and Japanese. JP-only Tsums have English names too.</>},
+      {text: <>The time range can be any number of days.</>},
+      {text: <>There are new felt themes, and Winter Village is the default. Maxed Tsums get a gold patch.</>},
+      {text: <>It installs in one step and downloads adb if your computer doesn't have it. After that it updates itself between rounds.</>},
     ],
   },
   {
@@ -267,10 +267,10 @@ const stats: Group[] = [
     tone: 'jade',
     items: [
       {text: <>The global site at <a href="https://tsumstats.page">tsumstats.page</a> combines everyone's shared rounds and refreshes every hour. Only players who press Contribute are included, and device names are never sent.</>},
-      {text: <>It opens on the Tsums overview, with the Tsum page, new Tsums and each Tsum's player count. Tsums with fewer than 3 players are marked.</>},
-      {text: <>A preset gallery: browse and search the presets players have shared, by Tsum or skill, and copy a share code or open it in GAP Companion.</>},
-      {text: <>The Presets page on your own site turns share codes into GAP Companion links and back, and shares a preset to the gallery.</>},
-      {text: <>Link your computer to GAP Companion and your stats come with you, to open on your phone.</>, tag: 'Companion'},
+      {text: <>You can see each Tsum's stats and how many players use it. Tsums with fewer than 3 players are marked.</>},
+      {text: <>The preset gallery has presets that players have shared. You can search it by Tsum or skill, then copy a share code or open the preset in GAP Companion.</>},
+      {text: <>The Presets page on your own site converts between share codes and GAP Companion links. You can also share a preset to the gallery from there.</>},
+      {text: <>If you link your computer to GAP Companion, you can open your stats on your phone.</>, tag: 'Companion'},
     ],
   },
 ];
@@ -280,11 +280,11 @@ const parts: {id: string; tone: Tone; kicker: string; title: string; groups: Gro
   {id: 'script', tone: 'marigold', kicker: 'Tsum Tsum script', title: 'In the script', groups: script,
     children: <p>Everything here comes with the free script.</p>},
   {id: 'stats', tone: 'periwinkle', kicker: 'Tsum Tsum Stats', title: 'Tsum Tsum Stats', groups: stats,
-    children: <p>The charts on your own computer, and the global site that adds up everyone's shared rounds. See <Link to="/stats-site">Tsum Tsum Stats</Link>.</p>},
+    children: <p>Tsum Tsum Stats makes charts from your rounds on your own computer. There's also a global site for everyone's shared rounds. <Link to="/stats-site">Read more about it here</Link>.</p>},
   {id: 'starter', tone: 'rose', kicker: 'Starter tool', title: 'The starter tool', groups: starter,
     children: <p>The <Link to="/starter">starter tool</Link> starts GAP's service from your computer after every device restart.</p>},
   {id: 'companion', tone: 'jade', kicker: 'GAP Companion', title: 'Introducing GAP Companion', groups: companion,
-    children: <p>GAP Companion 1.0 comes out alongside 6.0: a phone app and web dashboard for every device running the script. Here's what's in it. Items marked Add-on come with Companion. More on the <Link to="/companion">Companion page</Link>.</p>},
+    children: <p>GAP Companion 1.0 is coming out with 6.0. It's a phone app and web dashboard for the devices running the script. Items marked Add-on are included with it. You can read more on the <Link to="/companion">Companion page</Link>.</p>},
 ];
 
 /** A review id, shown only while SHOW_IDS is on. */
@@ -342,15 +342,13 @@ export default function WhatsNew(): React.JSX.Element {
     <FeltPage
       wide
       title="What's new in 6.0"
-      description="The biggest changes in the Tsum Tsum script 6.0, and what comes in GAP Companion 1.0.">
+      description="The main changes in version 6.0 of the Tsum Tsum script, plus an introduction to GAP Companion 1.0.">
       <PageHead tone="marigold" kicker="What's new" title="What's new in" accent="6.0">
         <p>
-          6.0 plays faster, picks its own skill level, and gets itself out of trouble far more often than 5.0 did. It
-          also adds new skills, more Quick Bar buttons, and a few chores that used to be done by hand.
+          6.0 plays faster than 5.0 and is much better at recovering when something goes wrong. It can also set the skill level for you, and it has new skills and Quick Bar buttons.
         </p>
         <p style={{marginTop: 12}}>
-          6.0 needs GAP 4.0 or newer. This page covers the big picture. For every change, version by
-          version, see the <Link to="/changelog">changelog</Link>.
+          6.0 needs GAP 4.0 or newer. This page covers the main changes. The <Link to="/changelog">changelog</Link> lists everything by version.
         </p>
       </PageHead>
 
@@ -361,8 +359,7 @@ export default function WhatsNew(): React.JSX.Element {
       <Patch tone="surface" radius="34px" inset={8} style={{padding: '28px 32px', maxWidth: 820, ['--thread' as string]: '#6c6890'}}>
         <h2 style={{fontSize: 30, marginBottom: 12}}>Try it</h2>
         <p style={{fontSize: 17, lineHeight: 1.6}}>
-          The <Link to="/starter">starter tool</Link> sets up GAP and the script. Questions, or something not working
-          the way this page says? Ask on Discord.
+          The <Link to="/starter">starter tool</Link> sets up GAP and the script. If you have questions or something isn't working, ask on Discord.
         </p>
         <div style={{display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 20}}>
           <Patch as={Link} to="/features" tone="jade" className="fbtn">What the script does</Patch>

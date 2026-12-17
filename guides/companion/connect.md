@@ -1,25 +1,22 @@
 ---
 title: Connect GAP to GAP Companion
 sidebar_label: Connect GAP to Companion
-description: Link a device running GAP and the Tsum Tsum script to GAP Companion, start the script from your phone, and turn on alerts.
+description: How to link a device running GAP to GAP Companion and start the Tsum Tsum script from your phone.
 ---
 
 # Connect GAP to GAP Companion
 
-Linking a device to GAP Companion takes about two minutes: GAP shows a code, you type or scan it in Companion, and the
-device joins your list. From then on you can watch it, start and stop it, and change its settings from your phone or
-browser.
+Linking a device to GAP Companion takes about two minutes. GAP shows a code, and you scan it or type it into Companion. After that you can control the device from your phone or browser.
 
 ## What you need
 
 - **A device already running the script.** A phone, tablet or emulator with GAP and the Tsum Tsum script set up the
-  usual way, with the [starter tool](/starter). Companion connects to GAP; it doesn't play on its own.
+  usual way, with the [starter tool](/starter). Companion connects to GAP and can't play by itself.
 - **A GAP Companion account.** Sign in at [companion.gapapp.app](https://companion.gapapp.app/) with Google, Apple,
-  Discord or your email. Every account starts with a 7-day free trial of everything, no card needed. After that it's $10 a month
+  Discord or your email. New accounts get a 7-day free trial and you don't need a card. After that it's $10 a month
   for up to 3 linked devices.
 - **The app or the browser.** Use the [Android app](https://app-assets.gapapp.app/companion/beta/gap-companion.apk), the
-  iPhone app (through Apple's TestFlight) or the web dashboard. They all show the same devices, so you can switch
-  between them at any time.
+  iPhone app (through Apple's TestFlight) or the web dashboard. They all show the same devices.
 
 ## 1. Show the link code on the device
 
@@ -47,7 +44,7 @@ page.
 Then either:
 
 - **Scan the QR code**: tap **Scan QR code** and point your phone at GAP's screen. You can also scan it with the phone's
-  own camera: it opens GAP Companion if it's installed, or the dashboard in your browser, with the code filled in.
+  own camera. It opens GAP Companion, or the dashboard in your browser if you don't have the app, with the code filled in.
 - **Type the code**: enter it under **Link code**, with or without the dash, and tap **Link**.
 
 On the web you can also paste the link GAP's QR code holds. **Scan QR code** shows up only in browsers that can read QR
@@ -78,14 +75,14 @@ The script starts with the settings it last ran with on that device. To change t
 and tap **Load settings**, then Start. Once it runs, the bar at the bottom has **Pause**, **Stop after this round** (the
 run ends on a finished score screen) and **Stop**.
 
-You can still start the script on the device as you always have. Companion shows the run either way.
+You can still start the script on the device itself, and Companion will show that run too.
 
 The device page has three tabs:
 
 - **Stats**: run time, speed, My Tsum with **Change My Tsum**, totals, a coins chart and the last rounds.
 - **Settings**: the script's own settings, grouped as on the device. Changes reach the device straight away, and round
   settings apply from the next round.
-- **Events**: what the script has been doing: rounds, chores, warnings.
+- **Events**: a list of what the script has been doing, including rounds, chores and warnings.
 
 ## 5. Turn on notifications
 
@@ -123,7 +120,7 @@ forgets the link by itself, at once if it's online or the next time it connects.
 You can also tap **Forget link on this device** in GAP's **Settings › GAP Companion**, but that only unlinks the
 device's side: it stays in your Companion list as Offline until you remove it there too.
 
-Signing out of Companion doesn't unlink anything: your devices keep running GAP as before.
+Signing out of Companion doesn't unlink your devices.
 
 ## If something goes wrong
 
@@ -138,5 +135,5 @@ Signing out of Companion doesn't unlink anything: your devices keep running GAP 
 
 ## Next
 
-- [Workflows, step by step](workflows.md): have each device follow a plan of its own.
-- [Presets](/companion): on the Companion page, settings you save once and apply to every device.
+- [Workflows, step by step](workflows.md): give your devices a list of steps to follow.
+- [Presets](/companion): read about presets on the Companion page.

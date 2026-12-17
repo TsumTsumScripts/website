@@ -10,17 +10,16 @@ GAP Companion can restart a device for you: **⋮** › **Restart device** on a 
 slow…**, and the **Restart device** and **Restart if slow** steps in [workflows](workflows.md). GAP stops the run, the
 device restarts, and the run or workflow carries on where it left off.
 
-After the restart, something has to start GAP again. What that is depends on the device. This guide says what each kind
-needs.
+After the restart, something has to start GAP again. This guide explains what you need for each kind of device.
 
 ## What each device needs
 
 | Your device | What you need to do |
 |:--|:--|
 | **Rooted phone or emulator** | Nothing. GAP starts itself after the restart and carries on. GAP's **Start on boot** setting isn't needed for this. |
-| **MuMu Player 12** | Keep the [starter tool](/starter) running on that PC. That's all: see [MuMu Player 12](#mumu-player-12). |
+| **MuMu Player 12** | Keep the [starter tool](/starter) running on that PC. See [MuMu Player 12](#mumu-player-12). |
 | **Other emulators without root** (LDPlayer, BlueStacks and others) | Keep the starter tool running on that PC and turn on **watch mode** for the device on the starter page. |
-| **Phone without root** | A restart can't bring GAP back by itself. Companion warns you before it restarts; afterwards, start GAP again from a PC. |
+| **Phone without root** | A restart can't bring GAP back by itself. Companion warns you before it restarts. Afterwards you need to start GAP again from a PC. |
 
 To see which way your device comes back, open it in Companion and tap **⋮** › **Restart device**. The window says one
 of:
@@ -32,8 +31,7 @@ of:
 
 ## MuMu Player 12
 
-MuMu can only be restarted from its PC: a restart from inside the emulator hangs or freezes it. The starter tool does it
-for you.
+MuMu freezes if you restart it from inside the emulator, so it has to be restarted from the PC. The starter tool does this for you.
 
 You need:
 
@@ -41,11 +39,10 @@ You need:
 2. **The starter tool running on the PC**, with its terminal window open. It updates itself while it runs.
 3. **The MuMu instance running.** The starter never opens an instance you closed.
 
-**Restart help is on by default.** Every running MuMu instance with GAP installed gets it, with nothing to turn on. On
+**Restart help is on by default.** It works for every running MuMu instance that has GAP installed. On
 the starter page, the device shows **Restart help (automatic)**.
 
-Restart help only answers Companion's restarts. It doesn't keep GAP running or recover a stuck emulator. For that, turn
-on **watch mode** for the device.
+Restart help only works when Companion asks for a restart. If you want the starter to keep GAP running or recover a stuck emulator, turn on **watch mode** for the device.
 
 - To stop it for one emulator, press **Turn off restart help** on the starter page. **Use restart help again** turns it
   back on.
@@ -56,7 +53,7 @@ on **watch mode** for the device.
 
 1. Companion tells you the device is restarting (with **Devices** notifications on).
 2. The device goes offline for a minute or two. On MuMu it usually takes about a minute.
-3. GAP starts again and carries on: a workflow at the step after the restart, or the run you had going.
+3. GAP starts again and continues your run. A workflow continues at the step after the restart.
 4. Companion tells you the device is back. If it didn't come back, you get an alert instead.
 
 ## If something goes wrong
@@ -77,5 +74,5 @@ and the workflow editor warns "… can't start GAP again after a restart".
 
 ## Next
 
-- [Workflows, step by step](workflows.md): restart steps in a plan of their own.
+- [Workflows, step by step](workflows.md): how to use restart steps in a workflow.
 - [Set up with the starter tool](/starter): install and run the starter on your PC.

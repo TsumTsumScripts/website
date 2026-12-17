@@ -13,13 +13,11 @@ const statsRepo = 'https://github.com/TsumTsumScripts/tsum-stats';
 /** What the site does, one patch each. */
 const parts: {title: string; tone: Tone; body: React.ReactNode}[] = [
   {
-    title: 'Coins an hour, luck taken out',
+    title: 'Expected coins an hour',
     tone: 'marigold',
     body: (
       <>
-        <b>Expected coins an hour</b> leads: what an hour of play earns once the luck of the +Coin bonus is evened out,
-        less what the items cost, with a ± that says how sure it is. Medals an hour counts the time between rounds as
-        well.
+        This is how much a Tsum earns in an hour after taking off the cost of items and evening out the luck of the +Coin bonus. The ± next to it shows how accurate the number is. You can see medals an hour too, including the time between rounds.
       </>
     ),
   },
@@ -28,9 +26,7 @@ const parts: {title: string; tone: Tone; body: React.ReactNode}[] = [
     tone: 'jade',
     body: (
       <>
-        Coins per day, where the coins come from, results by items, chain settings and skill type, and how often each
-        +Coin multiplier really comes up. A Tsums table and a table of every round. Filter by Tsum, device, any number
-        of days, game build and outliers.
+        The charts show your coins per day, where they came from and how your items, chain settings and skill type affect them. There's also a table of every round. You can filter everything by Tsum, device, date range or game version.
       </>
     ),
   },
@@ -39,8 +35,7 @@ const parts: {title: string; tone: Tone; body: React.ReactNode}[] = [
     tone: 'periwinkle',
     body: (
       <>
-        Your best coin and medal earners, how often you played each Tsum month by month, and for one Tsum, its results
-        by setting, script version and device. <b>Best settings</b> ranks what did best at its skill level.
+        See which Tsums earn you the most and how often you played them each month. Each Tsum has its own page with results by setting, script version and device, and <b>Best settings</b> shows what worked best at its skill level.
       </>
     ),
   },
@@ -49,8 +44,7 @@ const parts: {title: string; tone: Tone; body: React.ReactNode}[] = [
     tone: 'rose',
     body: (
       <>
-        Pick two or more Tsums to get a scorecard that marks the best in each row, and a line per Tsum per day. A quick
-        way to settle which Tsum earns more for you.
+        Pick two or more Tsums to compare them side by side. The best number in each row is marked, and a chart shows how each one did per day.
       </>
     ),
   },
@@ -59,9 +53,7 @@ const parts: {title: string; tone: Tone; body: React.ReactNode}[] = [
     tone: 'marigold',
     body: (
       <>
-        Every Tsum in the game, INTL or JP, with what your latest Tsum List says: owned, level, skill level and
-        favourites, plus the newest Tsums. <b>Cost to max</b> totals the boxes still to buy and, at your recent pace,
-        how many days that takes.
+        The catalog has every Tsum in the international and Japanese games. It uses your latest Tsum List to show which ones you own and their levels. <b>Cost to max</b> adds up the boxes you still need to buy and estimates how many days that will take.
       </>
     ),
   },
@@ -70,30 +62,25 @@ const parts: {title: string; tone: Tone; body: React.ReactNode}[] = [
     tone: 'jade',
     body: (
       <>
-        Optional. <b>Contribute</b> adds your rounds to <a href="https://tsumstats.page">tsumstats.page</a>, where
-        everyone's shared rounds are added up, and device names are never sent. Its preset gallery has share codes
-        other players posted, and you can share yours.
+        If you press <b>Contribute</b>, your rounds are added to the global stats at <a href="https://tsumstats.page">tsumstats.page</a>. Device names are never sent. The site also has a gallery where players share their presets.
       </>
     ),
   },
   {
-    title: 'Share it',
+    title: 'Sharing your stats',
     tone: 'grape',
     body: (
       <>
-        Copy any panel as a picture to paste into Discord. Publish a read-only copy to your own GitHub Pages site, or
-        link this computer to <Link to="/companion">GAP Companion</Link> and open your stats on your phone. Nothing
-        leaves your computer unless you do one of these.
+        You can copy any panel as a picture to paste into Discord, or publish a read-only copy of your stats to GitHub Pages. If you link your computer to <Link to="/companion">GAP Companion</Link>, you can open them on your phone. Your stats stay on your computer unless you choose to share them.
       </>
     ),
   },
   {
-    title: 'Looks and language',
+    title: 'Themes and language',
     tone: 'surface',
     body: (
       <>
-        Winter Village, Frosted Hearth, Halloween, Ember, and Midnight and Daylight Felt in this site's look. Show Tsum
-        names in English or Japanese. It works on a phone too.
+        Themes include Winter Village, Frosted Hearth, Halloween and Ember, plus Midnight and Daylight Felt, which look like this site. Tsum names can be in English or Japanese.
       </>
     ),
   },
@@ -104,14 +91,12 @@ export default function StatsSite(): React.JSX.Element {
   const discord = siteConfig.customFields!.discordUrl as string;
   const repo = siteConfig.customFields!.repoUrl as string;
   return (
-    <FeltPage title="Tsum Tsum Stats" description="A website on your own computer for your Tsum Tsum rounds and collection: coin efficiency, charts and a catalog of every Tsum.">
-      <PageHead tone="periwinkle" kicker="Tsum Tsum Stats" title="Every round," accent="charted.">
+    <FeltPage title="Tsum Tsum Stats" description="A website on your own computer with charts of your Tsum Tsum rounds and a catalog of your collection.">
+      <PageHead tone="periwinkle" kicker="Tsum Tsum Stats" title="Charts for your" accent="rounds">
         <p>
           Tsum Tsum Stats is a small program that turns the script's{' '}
           <Link to="/features/stats">round stats</Link> and <Link to="/features/tsumlist">Tsum List</Link> into a website
-          on your own computer. See which Tsum earns the most coins per second, how your days compare, and what it will cost
-          to max the rest of your collection. It comes with the <Link to="/starter">starter tool</Link>: run that and the Stats
-          site is already there. Nothing to install, and your data stays on your computer.
+          on your own computer. You can see which Tsum earns the most coins per second and what it will cost to max the rest of your collection. It comes with the <Link to="/starter">starter tool</Link>, so you don't need to install it separately. Your data stays on your computer.
         </p>
         <div style={{display: 'flex', gap: 16, flexWrap: 'wrap'}}>
           <Patch as="a" href={`${repo}/releases/latest`} tone="marigold" className="fbtn">Download the starter tool</Patch>
@@ -133,13 +118,11 @@ export default function StatsSite(): React.JSX.Element {
         <ul style={{lineHeight: 1.8, fontSize: 17, margin: 0, paddingLeft: 22}}>
           <li>A computer running Windows, macOS or Linux. The site runs there and opens in your browser.</li>
           <li>
-            The <Link to="/starter">starter tool</Link>. The first time it runs it asks to download Tsum Tsum Stats (about
-            25 MB), checked against a recorded checksum. It also fetches Google's <code>adb</code>, which it uses to copy
+            The <Link to="/starter">starter tool</Link>. The first time it runs it asks to download Tsum Tsum Stats (about 25 MB) and checks that the download is intact. It also fetches Google's <code>adb</code>, which it uses to copy
             files off your devices, unless your computer already has one.
           </li>
           <li>
-            The Tsum script with <b>Record round stats</b> on, on the General tab. It is on by default; without it the
-            script does not read the score screen, so there are no coins to chart.
+            The Tsum script with <b>Record round stats</b> on, on the General tab. It's on by default. If you turn it off, the script doesn't read the score screen and there won't be any coins to chart.
           </li>
           <li>
             For the Catalog, a <Link to="/features/tsumlist">Tsum List export</Link> from the Chores tab.
@@ -173,22 +156,20 @@ export default function StatsSite(): React.JSX.Element {
           <li>The first time, let it download Tsum Tsum Stats and <code>adb</code>. Later starts skip this.</li>
           <li>
             The starter page opens in your browser. Press <b>Stats site ↗</b> at the top, or go to{' '}
-            <code>http://127.0.0.1:8090</code>: both run from the same address.
+            <code>http://127.0.0.1:8090</code>.
           </li>
           <li>
-            Open <b>Help</b> and connect the GAP app: copy the address it shows, paste it into the app's{' '}
-            <b>Settings › Script events</b>, and tap <b>Apply</b>. Each round now appears as it finishes.
+            Open <b>Help</b> and copy the address it shows. In the GAP app, paste it into <b>Settings › Script events</b> and tap <b>Apply</b>. New rounds will show up as they finish.
           </li>
           <li>
-            Bring in older rounds: on the starter page, <b>Export logs &amp; stats › Import round stats into Stats</b> copies
+            To add older rounds, go to the starter page. <b>Export logs &amp; stats › Import round stats into Stats</b> copies
             them off the device you picked. <b>Help › Import from devices</b> on the Stats site does the same for several
-            devices, or drop <code>stats_*.csv</code> files on the page. A round already recorded live is updated, not counted
-            twice.
+            devices. You can also drop <code>stats_*.csv</code> files on the page. Rounds you already have won't be counted twice.
           </li>
-          <li>Run a Tsum List export, then import it the same way to fill in the Catalog.</li>
+          <li>To fill in the Catalog, run a Tsum List export and import it the same way.</li>
         </ol>
         <p style={{marginTop: 18, color: 'var(--ground-ink-soft)'}}>
-          Keep the starter's terminal window open while you use either page; <b>Stop</b> on the starter page stops both.
+          Keep the starter's terminal window open while you use either page. Pressing <b>Stop</b> on the starter page stops both.
           Questions? Ask in the{' '}
           <a href={discord}><DiscordMark />Discord</a>.
         </p>

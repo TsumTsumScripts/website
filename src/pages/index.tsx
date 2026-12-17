@@ -28,22 +28,22 @@ const steps: {title: string; body: React.ReactNode; tone: Tone}[] = [
   },
   {
     title: 'Install GAP and the script',
-    body: 'No GAP yet? Press Install the latest APK on the same page and tap Add when GAP offers the Tsum Tsum library. Then add Tsum Tsum from GAP\'s Library.',
+    body: 'If you don\'t have GAP yet, press Install the latest APK on the same page. Tap Add when GAP offers the Tsum Tsum library, then add Tsum Tsum from GAP\'s Library.',
     tone: 'rose',
   },
   {
-    title: 'Set it and start',
-    body: 'Pick a skill, a chain length and your chores, open Tsum Tsum, then tap Play on the floating bar.',
+    title: 'Choose your settings and press Play',
+    body: 'Pick a skill and turn on the chores you want. Then open Tsum Tsum and tap Play on the floating bar.',
     tone: 'periwinkle',
   },
 ];
 
 /** The Companion teaser's add-ons, one card each. */
 const companionAddons: {title: string; body: string; tone: Tone}[] = [
-  {title: 'Tsum Select', tone: 'rose', body: 'Change My Tsum from your phone, and the script puts on the right skill for each Tsum.'},
-  {title: 'Currency', tone: 'marigold', body: 'Your medals, coins, rubies and hearts, checked after every round.'},
-  {title: 'Get unstuck', tone: 'grape', body: 'On a screen the script doesn\'t know, show it what to tap from your phone.'},
-  {title: 'Maintenance', tone: 'jade', body: 'Stop, update GAP and scripts, and restart your devices in one go, then carry on playing.'},
+  {title: 'Tsum Select', tone: 'rose', body: 'Lets you change My Tsum from your phone and sets the skill to match.'},
+  {title: 'Currency', tone: 'marigold', body: 'Shows how many medals, coins, rubies and hearts you have.'},
+  {title: 'Get unstuck', tone: 'grape', body: 'Lets you show the script what to tap when it\'s stuck on a screen.'},
+  {title: 'Maintenance', tone: 'jade', body: 'Updates GAP and your scripts, then restarts your devices for you.'},
 ];
 
 const tilts = ['felt-tilt-a', 'felt-tilt-b', 'felt-tilt-c', 'felt-tilt-d', 'felt-tilt-e', 'felt-tilt-f'];
@@ -82,14 +82,14 @@ export default function Home(): React.JSX.Element {
             Runs on GAP · General Automation Platform
           </Patch>
           <h1 style={{fontSize: 'clamp(44px, 6.4vw, 72px)'}}>
-            Let the Tsums play{' '}
+            Auto-play for{' '}
             <Patch as="span" tone="rose" radius="22px 40px 26px 44px" inset={3} tilt={-2.5} lift={4} style={{display: 'inline-block', padding: '2px 18px 10px'}}>
-              themselves.
+              Tsum Tsum
+
             </Patch>
           </h1>
           <p style={{fontSize: 19, lineHeight: 1.6, maxWidth: '32em', color: 'var(--ground-ink-soft)'}}>
-            Draws long chains, fires skills on cue, pops bubbles with a plan, sends hearts, opens the mailbox and buys
-            boxes. Round after round, while you do something else.
+            This script plays Disney Tsum Tsum for you on an Android phone or emulator. It can also send hearts, collect your mail and buy boxes between rounds.
           </p>
           <div style={{display: 'flex', gap: 16, flexWrap: 'wrap'}}>
             <Patch as="a" href="#start" tone="marigold" className="fbtn">Get started</Patch>
@@ -103,7 +103,7 @@ export default function Home(): React.JSX.Element {
       </section>
 
       <section id="video" style={section}>
-        <Heading tone="grape" kicker="Trailer" title="The script in under 40 seconds" />
+        <Heading tone="grape" kicker="Trailer" title="A quick look at the script" />
         <Patch tone="grape" radius="48px" inset={9} style={{padding: 22}}>
           <Media id={landing.trailer.id} alt="The Tsum Tsum script trailer" hint={landing.trailer.brief} aspect="16 / 9" seconds={landing.trailer.seconds} poster />
         </Patch>
@@ -118,22 +118,20 @@ export default function Home(): React.JSX.Element {
         <FeltAccent kind="medal" width={84} top={-38} right={64} rotate={-10} />
         <div style={{display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start'}}>
           <span className="kicker kicker--surface">What it does</span>
-          <h2 style={{fontSize: 40}}>An auto-player that keeps score.</h2>
+          <h2 style={{fontSize: 40}}>How the script plays</h2>
         </div>
         <div style={{display: 'flex', flexDirection: 'column', gap: 14, fontSize: 17, lineHeight: 1.65}}>
           <p>
-            It runs inside the GAP app. It watches the board, plans and draws chains, fires your Tsum's skill when the
-            gauge fills, and repeats for as many rounds as you set.
+            The script runs inside the GAP app. It looks at the board, draws the chains it finds and uses your Tsum's skill when the gauge is full. You can set how many rounds it plays.
           </p>
           <p>
-            Between rounds it does the chores: sending hearts, collecting the mailbox, opening boxes and raising level
-            caps. Every round's score and coins are written to a file you can keep.
+            Between rounds it can do chores like sending hearts, buying boxes and raising level caps. It also saves the score and coins from every round to a file.
           </p>
         </div>
       </Patch>
 
       <section id="play" style={section}>
-        <Heading tone="rose" kicker="Watch it play" title="Hands off the screen" />
+        <Heading tone="rose" kicker="Watch it play" title="Clips of the script playing" />
         <div className="felt-grid" style={{gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))'}}>
           {landing.playClips.map((c, i) => (
             <Patch key={c.id} tone={cardTones[(i + 1) % cardTones.length]} radius="30px" inset={7} tilt={[-1.4, 1, -0.6, 1.2][i]} hover style={{padding: 14}}>
@@ -144,11 +142,9 @@ export default function Home(): React.JSX.Element {
       </section>
 
       <section id="start" style={section}>
-        <Heading tone="marigold" kicker="How to get started" title="Begin with the starter tool" />
+        <Heading tone="marigold" kicker="How to get started" title="Start with the starter tool" />
         <p style={{fontSize: 18, lineHeight: 1.6, maxWidth: '40em', marginTop: -12}}>
-          Everything starts on your computer. The starter tool is a small download that opens a page in your browser,
-          starts GAP's service on your phone or emulator, and installs the app if you don't have it yet. Four steps take
-          you from download to hands-off play.
+          You'll need a computer to set things up. The starter tool is a small download that opens a page in your browser. From there you can start GAP's service on your phone or emulator and install the app if you don't have it yet.
         </p>
         <BestSetup />
         <div style={{display: 'flex', gap: 16, flexWrap: 'wrap'}}>
@@ -169,7 +165,7 @@ export default function Home(): React.JSX.Element {
       </section>
 
       <section id="features" style={section}>
-        <Heading tone="rose" kicker="Features" title="What's in the sewing box" />
+        <Heading tone="rose" kicker="Features" title="What the script can do" />
         <div className="felt-grid" style={{gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))'}}>
           {cards.map((f, i) => (
             <Patch key={f.key} as={Link} to={`/features/${f.key}`} tone={cardTones[i]} radius="34px" inset={9} hover className={tilts[i]} style={{padding: '18px 18px 28px', display: 'flex', flexDirection: 'column', gap: 18, textDecoration: 'none'}}>
@@ -187,11 +183,9 @@ export default function Home(): React.JSX.Element {
       </section>
 
       <section id="companion" style={section}>
-        <Heading tone="jade" kicker="GAP Companion · New" title="Run every device from your phone" />
+        <Heading tone="jade" kicker="GAP Companion · New" title="Control your devices from your phone" />
         <p style={{fontSize: 18, lineHeight: 1.6, maxWidth: '40em', marginTop: -12}}>
-          GAP Companion is a phone app (Android and iPhone) and web dashboard for every device running the script: live
-          stats, settings, presets and workflows. It also comes with add-ons that give the script new things to do in
-          the game.
+          GAP Companion is a phone app (Android and iPhone) and web dashboard for the devices running the script. You can check their stats, change their settings and set up workflows for them. It also includes add-ons that give the script new things to do in the game.
         </p>
         <ul className="felt-grid" style={{listStyle: 'none', margin: 0, padding: 0, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 26}}>
           {companionAddons.map((a, i) => (
@@ -203,8 +197,8 @@ export default function Home(): React.JSX.Element {
           ))}
         </ul>
         <div style={{display: 'flex', gap: 16, flexWrap: 'wrap'}}>
-          <Patch as={Link} to="/companion" tone="jade" className="fbtn">Meet GAP Companion</Patch>
-          <Patch as={Link} to="/companion/tsum-select" tone="surface" className="fbtn">See Tsum Select</Patch>
+          <Patch as={Link} to="/companion" tone="jade" className="fbtn">About GAP Companion</Patch>
+          <Patch as={Link} to="/companion/tsum-select" tone="surface" className="fbtn">About Tsum Select</Patch>
         </div>
       </section>
 
@@ -217,14 +211,13 @@ export default function Home(): React.JSX.Element {
         style={{maxWidth: 880, padding: 'clamp(36px, 5vw, 64px)', display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'flex-start'}}>
         <FeltAccent kind="coin" width={96} top={-30} right={40} rotate={14} />
         <FeltAccent kind="medal" width={58} bottom={30} right={24} rotate={-12} />
-        <h2 style={{fontSize: 38}}>Questions? Come and chat.</h2>
+        <h2 style={{fontSize: 38}}>Ask questions on Discord</h2>
         <p style={{fontSize: 18, lineHeight: 1.6, maxWidth: '34em'}}>
-          Support, settings advice and new-feature talk all happen in the GAP Discord. Say hello, share a preset, or
-          send in a problem report.
+          The GAP Discord is the place to get help, ask which settings to use or report a problem. People also share their presets there.
         </p>
         <div style={{display: 'flex', gap: 16, flexWrap: 'wrap'}}>
           <Patch as="a" href={discord} tone="grape" className="fbtn"><DiscordMark />Join the Discord</Patch>
-          <Patch as={Link} to="/features" tone="jade" className="fbtn">Explore all features</Patch>
+          <Patch as={Link} to="/features" tone="jade" className="fbtn">See all features</Patch>
           <Patch as={Link} to="/whats-new" tone="surface" className="fbtn">What's new in 6.0</Patch>
         </div>
       </Patch>

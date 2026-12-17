@@ -1,17 +1,15 @@
 ---
 title: Workflows, step by step
 sidebar_label: Workflows, step by step
-description: "Build GAP Companion workflows for the Tsum Tsum script: every step, loops, per-loop and per-device values, assigning and starting, with four complete examples."
+description: "How to build and run GAP Companion workflows for the Tsum Tsum script, with four examples you can copy."
 toc_max_heading_level: 3
 ---
 
 # Workflows, step by step
 
-A **workflow** is a plan a device follows on its own: collect hearts, play 20 rounds, send hearts, switch Tsum, restart
-the game, and go round again. You build it once in GAP Companion, assign it to your devices, and start it. Each device
-keeps its own copy and runs it inside the script, so it keeps going while your phone is off or out of signal.
+A **workflow** is a list of steps that a device follows. For example, it could collect hearts, play 20 rounds, send hearts and then start over with a different Tsum. You build it in GAP Companion and assign it to your devices. Each device keeps its own copy, so the workflow keeps running when your phone is off or has no signal.
 
-This guide covers everything in the workflow editor, then builds four workflows you can copy.
+This guide explains the workflow editor and has four example workflows you can copy.
 
 <Shot id="shot-guide-wf-list" />
 
@@ -29,14 +27,10 @@ This guide covers everything in the workflow editor, then builds four workflows 
 
 ### What a workflow changes about a run
 
-While a workflow runs, **the device does what the steps say, in their order, and nothing else on a timer.** The script's
-own timed chores (sending hearts every so many minutes, collecting the mailbox, and so on) wait: put a Send hearts or
-Receive hearts step where you want it instead. Two things still work as usual: a chore you start with its **Now**
-button, and **Stop after this round**.
+While a workflow runs, **the device only does what the steps say.** The script's own timed chores, such as sending hearts and collecting mail, don't run. Add a Send hearts or Receive hearts step where you want them instead. You can still use a chore's **Now** button and **Stop after this round**.
 
 A workflow run also turns on **Auto launch** (the game is reopened if it closes) and turns off **Stop after games** (the
-steps decide how many rounds). A step's own settings, such as Send hearts' Max run time, apply to that step only; the
-run's settings come back after it.
+steps decide how many rounds). A step's own settings, such as Send hearts' Max run time, only apply to that step.
 
 ## Build a workflow
 
@@ -66,9 +60,7 @@ To **move** a step, drag it by its grip (the six dots on the left). On the web y
 
 ### Set each step
 
-Tap a step to open its settings. A setting marked **\*** is required: the workflow shows a warning until it's set.
-Optional settings start empty, which means "use the run's setting"; once you set one, **Use the run's setting** clears
-it again.
+Tap a step to open its settings. A setting marked **\*** is required: the workflow shows a warning until it's set. Optional settings start empty, which means the step uses the run's setting. If you set one and change your mind, **Use the run's setting** clears it.
 
 <ShotRow>
 <Shot id="shot-guide-wf-receive" />
@@ -86,26 +78,25 @@ saves too.
 
 | Step | What it does | Settings |
 |:--|:--|:--|
-| **Restart app** | Closes the game, opens it again, waits for it and goes through the start-up screens to your friend list. A fresh start for a game that has been open for hours. | None |
+| **Restart app** | Closes the game, opens it again and goes through the start-up screens to your friend list. This helps when the game has been open for hours. | None |
 | **Receive hearts** | Collects your heart mail once. | **Mode \***: **Claim all** (one tap, fast) or **One by one** (opens each message so every sender gets a heart back; slower). **Skip ruby** leaves ruby mail unopened. **Skip medals** leaves Mission Clear medals in the mailbox. |
 | **Send hearts** | Works down your friend list sending hearts, once. | **Send to 0 score** also sends to players with no score. **Max run time** (0 to 80 minutes) caps the pass; empty uses the run's setting. |
 | **Skill** | From the next round, plays with a preset or a skill. | **Use \***: one of your presets (it applies the preset's round settings) or a skill. Can change each loop. |
 | **Select Tsum** | Sets My Tsum before the next round. | **Tsum \***: picked from each device's own Tsum List. Can change each loop and differ per device. |
 | **Play rounds** | Plays rounds, then goes to the next step. | **Rounds \*** (1 to 999, default 10). Can change each loop. |
 | **Restart device** | Restarts the whole device. The workflow carries on at the next step after it. | **Minimum uptime**: skip the restart when the device has been up for less. Empty uses the device's setting. |
-| **Restart if slow** | Restarts the device only when the script ran slower than after the last restart; otherwise moves on. | **Measured over**: This loop, This run or Last 30 minutes. **Frame rate drop** and **Capture slower by** (%): how much slower counts as slow. Empty uses the device's settings. |
+| **Restart if slow** | Restarts the device only if the script is running slower than it was after the last restart. | **Measured over**: This loop, This run or Last 30 minutes. **Frame rate drop** and **Capture slower by** (%): how much slower counts as slow. Empty uses the device's settings. |
 | **Loop** | Goes back to step 1. | **Times**: 0 is forever (shown as **Loop forever**); 3 runs everything above it 3 times, then moves on (shown as **Loop 3 times**). |
 | **Stop** | Ends the workflow, and the run with it. | None |
 
-Running past the last step ends the workflow too, as if it ended with Stop.
+The workflow also ends after the last step if there's no Loop or Stop.
 
 ## Loops
 
 A **Loop** step sends the device back to step 1. Each time round is one **loop**, counted from 1.
 
 - **Loop forever** (Times 0) goes back every time. The workflow runs until you stop it.
-- **Loop 3 times** goes back until loop 3 has finished, then carries on with the step after it. Use it for "do this a
-  few times, then something else".
+- **Loop 3 times** goes back until loop 3 has finished, then continues with the step after it. Use it when you want to repeat something a few times before doing something else.
 - If a workflow has more than one Loop step, they share the one count.
 - Steps after a **Loop forever** or a **Stop** never run. The editor marks them **Never reached**.
 
@@ -122,7 +113,7 @@ rows:
 
 <Shot id="shot-guide-wf-skill" />
 
-Steps with lists of different lengths each cycle on their own. For example, Select Tsum with 2 rows (Cinderella,
+If two steps have a different number of rows, each one repeats separately. For example, Select Tsum with 2 rows (Cinderella,
 Piglet) and Play rounds with 3 rows (10, 20, 5):
 
 | Loop | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
@@ -156,8 +147,7 @@ pick its Tsums.
 
 ## Warnings
 
-The editor checks the workflow as you build it. A yellow bar at the top counts the warnings; tap it (on the web,
-**Show**) to see them all. A step with a problem is outlined and says why.
+The editor checks the workflow as you build it. A yellow bar at the top shows how many warnings there are. Tap it (on the web, **Show**) to see them all. Steps with a problem are outlined and tell you what's wrong.
 
 <Shot id="shot-guide-wf-warnings" />
 
@@ -181,11 +171,9 @@ its state and whether it has the latest copy: **Synced**, or **Pending** until t
 
 <Shot id="shot-guide-wf-assign" />
 
-Tick the devices and tap **Assign**. Each device has one workflow at a time; assigning another replaces it.
+Tick the devices and tap **Assign**. Each device can only have one workflow, so assigning another replaces it.
 
-**Assigning doesn't start anything.** To start straight away, tick **Start now on idle devices**: it starts the
-workflow on the ticked devices that are online with nothing running. A device that's already running carries on with
-what it's doing and starts the workflow the next time you start it from Companion.
+**Assigning doesn't start the workflow.** To start it right away, tick **Start now on idle devices**. This starts it on the ticked devices that are online and not running anything. Devices that are already running keep going, and use the workflow the next time you start them from Companion.
 
 ### Start
 
@@ -197,7 +185,7 @@ from the Devices list works the same way.
 <Shot id="shot-guide-wf-start" />
 </ShotRow>
 
-A workflow only starts from Companion. Starting the script on the device itself, as before, runs it the ordinary way.
+You can only start a workflow from Companion. If you start the script on the device itself, it does an ordinary run.
 
 ## While it runs
 
@@ -211,7 +199,7 @@ The device's page shows the workflow card: its name, **Synced**, and where it is
 On the device itself, a banner names each step as it starts, and the Quick Bar shows the loop and step in place of its
 Rounds row (for example L2 3/4).
 
-- **Change settings** from the Settings tab as usual; round settings apply from the next round. A Skill step changes
+- **Change settings** from the Settings tab as usual. Round settings apply from the next round. A Skill step changes
   them again when it comes round. **Stop after games** is the one you can't change: the workflow decides that ("A
   running workflow controls that setting").
 - **Pause** and **Resume** hold the workflow where it is.
@@ -219,22 +207,20 @@ Rounds row (for example L2 3/4).
 - **Next start begins at step 1.** A stopped workflow doesn't pick up where it left off (the one exception is a
   restart, below).
 - **Editing a running workflow** doesn't change the running copy. The device gets the new version for its next start.
-- **If a step fails** (the game showed something unexpected, say), it's tried again, and after 3 tries it's skipped
-  and the workflow carries on with the next step.
+- **If a step fails** (the game showed something unexpected, say), the device tries it up to 3 times. If it still fails, the workflow moves on to the next step.
 
 With notifications on (see [Connect](connect.md#5-turn-on-notifications)), **Runs** tells you when a workflow finishes
 and **Alerts** when one fails or ends early, with the reason.
 
 ## Restarts
 
-**Restart device** and **Restart if slow** reboot the whole device, then the workflow carries on with the step after
-the restart step. That works only when GAP can start again by itself after the reboot. Open the device in Companion
+**Restart device** and **Restart if slow** reboot the whole device. The workflow then continues with the next step. This only works if GAP can start again by itself after the reboot. Open the device in Companion
 and tap **⋮** › **Restart device** to see which way your device comes back:
 
 - **GAP starts again by itself after the restart.**
 - **The PC's watch mode starts GAP again.** Keep the starter page running on that PC (on MuMu Player 12 its
   restart help does this with no setup).
-- **It stays offline until you start GAP from a PC.** Restart steps aren't for this device: the editor warns
+- **It stays offline until you start GAP from a PC.** You shouldn't use restart steps on this device, and the editor warns
   "… can't start GAP again after a restart".
 
 [Restart a device](restarts.md) says what each kind of device needs.
@@ -253,12 +239,11 @@ with the speed just after the last restart. When it's fine, the device shows "Sp
 
 ## Four workflows to copy
 
-Each of these was built in GAP Companion for this guide, and the screenshots above and below are of them. Build one,
-check the warnings bar is clear, assign it, start it.
+The screenshots in this guide are of these four workflows. After you build one, make sure there are no warnings before you assign and start it.
 
 ### 1. Hearts and coins
 
-The everyday plan: collect hearts, play, send hearts, repeat.
+This one collects hearts, plays and sends hearts, and repeats until you stop it.
 
 | # | Step | Settings |
 |:--|:--|:--|
@@ -269,17 +254,15 @@ The everyday plan: collect hearts, play, send hearts, repeat.
 
 <Shot id="shot-guide-wf-hearts" />
 
-How it goes: one mailbox sweep, 20 rounds, at most 20 minutes of sending, back to the mailbox. Change the rounds to
-set how often your friends get hearts, and the Max run time to keep a long friend list from eating into play.
+The number of rounds decides how often your friends get hearts. If you have a long friend list, Max run time stops the script from spending too long on it.
 
-Want every sender to get a heart back? Use **One by one** in step 1. It's slower, so give step 2 fewer rounds.
+If you want every sender to get a heart back, use **One by one** in step 1. It's slower, so give step 2 fewer rounds.
 
 ### 2. Tsum swap
 
-Two Tsums taking turns, each with its own preset: say a coin Tsum on loop 1 and a Tsum you're levelling on loop 2.
+This one switches between two Tsums, each with its own preset. You could use it to play a coin Tsum on loop 1 and a Tsum you're levelling on loop 2.
 
-Before you build it: two presets on the Presets tab (here "Coin run" and "Fever push"), and every device's Tsum List
-exported.
+Before you build it, make two presets on the Presets tab (here "Coin run" and "Fever push") and export the Tsum List on every device.
 
 | # | Step | Settings |
 |:--|:--|:--|
@@ -294,12 +277,11 @@ exported.
 3. Open **Skill** and add two loops: Coin run and Fever push.
 4. Save, then **Assign** to all devices, with **Start now on idle devices** ticked.
 
-Every loop swaps Tsum and preset together, because both lists have two rows. For uneven time, give Play rounds two rows
-as well, such as 30 and 10.
+The Tsum and the preset change together because both lists have two rows. If you want to play one Tsum more than the other, give Play rounds two rows as well, such as 30 and 10.
 
 ### 3. Overnight farm
 
-Long unattended runs, with a fresh game every loop and a device restart only when it has slowed down.
+This one is for leaving a device running overnight. It restarts the game every loop, and restarts the device if it has slowed down.
 
 | # | Step | Settings |
 |:--|:--|:--|
@@ -308,15 +290,13 @@ Long unattended runs, with a fresh game every loop and a device restart only whe
 | 3 | Restart if slow | Measured over: This loop |
 | 4 | Loop | Times: 0 (forever) |
 
-Restart app at the top of each loop gives the game a fresh start every 30 rounds. Restart if slow checks each loop
-against the speed after the last restart, and reboots only when it has dropped. Check first that the
-device can come back by itself (see [Restarts](#restarts)).
+Restart app reopens the game every 30 rounds. Restart if slow compares each loop with the speed after the last restart and reboots the device if it has dropped. Before you use this one, check that the device can come back by itself (see [Restarts](#restarts)).
 
-Want hearts too? Add Receive hearts and Send hearts after step 1.
+If you want hearts too, add Receive hearts and Send hearts after step 1.
 
 ### 4. Short session
 
-A set amount of play that ends on its own: three blocks of 10 rounds, then one round of sending hearts, then stop.
+This one plays 30 rounds in three blocks of 10, sends hearts once and then stops.
 
 | # | Step | Settings |
 |:--|:--|:--|
@@ -327,8 +307,7 @@ A set amount of play that ends on its own: three blocks of 10 rounds, then one r
 
 <Shot id="shot-guide-wf-loop" />
 
-Steps 1 and 2 run three times (30 rounds), then the loop lets the workflow through to Send hearts, and Stop ends the
-run. With **Runs** notifications on, your phone tells you when it's finished.
+Steps 1 and 2 run three times before the workflow moves on to Send hearts. If **Runs** notifications are on, you'll get one when it's finished.
 
 ## If something goes wrong
 
@@ -344,7 +323,7 @@ The message appears when you start, on the device's workflow card, or in an aler
 | "This device's script can't run some steps (…). Update it." | Update the script on the device, or remove those steps. For Select Tsum, open the device, tap **⋮** › **Check for scripts and add-ons**. |
 | "A step's settings don't fit this device's script." | The device's script is older or newer than the others. Update it, then open the step and check its settings. |
 | "A running workflow controls that setting." | You tried to change Stop after games during a workflow. The steps decide how much is played. |
-| Nothing happens after Assign | Assigning doesn't start. Start from the device page, or assign again with **Start now on idle devices**. |
-| The workflow starts from step 1 after a stop | That's how it works: only a restart step picks up where it was. |
+| Nothing happens after Assign | Assigning doesn't start the workflow. Start it from the device page, or assign again with **Start now on idle devices**. |
+| The workflow starts from step 1 after a stop | This is normal. A workflow only continues where it was after a restart step. |
 
-Still stuck? Ask in the Discord, with the message and a screenshot of the workflow.
+If you're still stuck, ask in the Discord and include the message and a screenshot of the workflow.

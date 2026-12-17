@@ -7,10 +7,9 @@ description: Start GAP's service on an Android phone that isn't rooted, using Wi
 # Start the service from the phone, no computer
 
 GAP needs its helper **service** running to control the game. Normally the [starter tool](/starter) on a computer starts
-it. This guide starts it from the phone itself, on any phone that isn't rooted. *(A rooted phone starts the service by
-itself, so it needs none of this.)*
+it. This guide shows you how to start it from the phone itself. You don't need it if your phone is rooted, because GAP can start the service on its own.
 
-The first time takes about 10 minutes. After every phone restart, it takes one command.
+Setup takes about 10 minutes. After that, you only need to run one command each time the phone restarts.
 
 Menu names differ a little between phone brands. If a step doesn't match exactly, search for the name in bold with the
 search bar at the top of **Settings**.
@@ -31,8 +30,7 @@ Open **Settings › About phone** and find **Build number**. On some phones it's
 ## 2. Install Termux
 
 Install **Termux** from [F-Droid](https://f-droid.org/packages/com.termux/) or from its
-[GitHub page](https://github.com/termux/termux-app/releases). Don't use the Play Store version: it's out of date and
-won't work.
+[GitHub page](https://github.com/termux/termux-app/releases). Don't use the Play Store version, because it's out of date and won't work.
 
 ## 3. Set up Termux
 
@@ -70,7 +68,7 @@ Write down the code and the pairing port, switch to Termux quickly, and type the
 says it can't pair, tap **Pair device with pairing code** again for a new code and try once more.
 :::
 
-You only ever pair once.
+You only need to pair once.
 
 ## 5. Start the service
 
@@ -85,7 +83,7 @@ You only ever pair once.
    longer faded, and the Quick Bar button is back.
 
 If it can't find Wireless debugging by itself, it asks for the port. Type the number after the colon under
-**IP address & Port** on the Wireless debugging page. That port is not the pairing port, and it changes every time.
+**IP address & Port** on the Wireless debugging page. This isn't the same as the pairing port, and it changes every time.
 
 Once the service is running, you can turn Wireless debugging off again. The service keeps running.
 

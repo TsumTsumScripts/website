@@ -76,7 +76,7 @@ const companionVideos = {
   workflow: { id: 'vid-companion-workflow', kind: 'remotion', seconds: 32, brief: '9:16. Phone app (OBS, 540x960): Workflows, +, name it Tsum swap, add Select Tsum, Play rounds and Loop; Cinderella on loop 1 and Piglet on loop 2, copied to the other devices; Save; Assign to all three. Numbered step captions and tap rings.', note: 'build a workflow that changes Tsum between loops' },
 };
 
-/** Landing "What's in the sewing box" cards: feature keys, in order. */
+/** Landing "What the script can do" cards: feature keys, in order. */
 const landingFeatureKeys = ['autoplay', 'skills', 'bubbles', 'hearts', 'boxes', 'quickbar'];
 
 module.exports = {hero, playClips, trailer, starterShots, statsShots, companionShots, selectShots, companionVideos, landingFeatureKeys};
