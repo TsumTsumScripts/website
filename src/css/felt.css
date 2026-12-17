@@ -425,6 +425,14 @@ dialog.lightbox::backdrop { background: rgba(12, 11, 20, .94); }
   align-items: center; justify-content: center; font-weight: 800; background: var(--chip); color: #1c1b2b; }
 .felt .addon-kicker { background: #1c1b2b; color: #f4efe6; }
 
+/* Companion page: the overview near the top. */
+.co-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 30px 44px; }
+.felt .co-overview__note { margin: 4px 0 16px; font-size: 16px; }
+.co-overview ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.5; }
+.co-overview li { display: flex; gap: 12px; align-items: flex-start; }
+.co-overview a { font-weight: 700; margin-right: 4px; }
+.co-overview__dot { flex: none; width: 14px; height: 14px; margin-top: 6px; border-radius: 50%; background: var(--fill); }
+
 /* What's new page (src/pages/whats-new.tsx). */
 .felt .wn-grid { display: block; columns: 2 400px; column-gap: 30px; }
 .wn-grid > * { break-inside: avoid; margin-bottom: 30px; }

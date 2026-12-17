@@ -40,6 +40,7 @@ tsum-tsum-website/
 | Changelog page | `src/pages/changelog.tsx`; data `src/data/changelog.generated.json` from `scripts/sync-changelog.js`; line → feature `src/data/featureLinks.js` |
 | Starter tool page (per-OS guide, troubleshooting) | `src/pages/starter.tsx` |
 | Starting the service from the phone, no computer (Termux) | `guides/start-from-the-phone.md`; the `gap-start` command it installs is `static/gap-start.sh` |
+| GAP Companion page (`/companion`): overview, add-on cards, feature sections | `src/pages/companion.tsx`; what is listed and its newest-first order `src/data/companion.ts` (release dates) |
 | Tsum Tsum Stats page | `src/pages/stats-site.tsx` |
 | `Media` (id → real file or placeholder) | `src/components/felt/Media.tsx`; index `src/data/mediaFiles.generated.json` from `scripts/media-plan.js` |
 | `ImagePlaceholder` (docs, global MDX) | `src/components/ImagePlaceholder.tsx`, registered in `src/theme/MDXComponents.tsx` |

@@ -24,6 +24,11 @@ The script repo sits beside this one (`../tsum-tsum-script`, or `TSUM_SCRIPT_REP
 `TSUM_SCRIPT_DIR`). `sync` and `refs:check` read it, and the capture harness renders its built
 `app.gap.Tsum/dist/` pages. Rebuild the script before capturing so the pages are current.
 
+## Companion page
+
+`/companion` lists every Companion feature and add-on, newest first, from `src/data/companion.ts`.
+When one ships, add it with the `companion-page` skill; do not order sections by hand.
+
 ## Media
 
 - Every screenshot, clip and video is declared in `src/data/features.js` or `landing.js`.
