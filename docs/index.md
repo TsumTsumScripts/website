@@ -6,18 +6,18 @@ description: How the Tsum Tsum script for General Automation Platform is built, 
 
 # Contributor guide
 
-This site explains the **Tsum Tsum script** — an automation script that plays
-Disney Tsum Tsum on Android through the **General Automation Platform** host app —
-to someone who has never opened its source. It covers what the script is, how
-it is put together, how to make the changes people most often want to make, and
-how to ship a build or publish a script library of your own.
+This site explains the **Tsum Tsum script** to someone who has never opened its
+source. The script plays Disney Tsum Tsum on Android through the **General
+Automation Platform** host app. The guide covers what the script is and how it is
+put together, then how to make the most common changes, ship a build and publish
+a script library of your own.
 
 It is written from the repository's own documents (`CODEMAP.md`,
 `DEVELOPMENT.md`, `DRIVING_SCREENS.md`, `LOGGING.md`, `README.md` and the
 generated `PAGE_DISPATCH.md` and `EVENTS.md`). It covers what a contributor
-needs to work in the tree; the source's own header comments are the long form.
-Where a page shows code, it is pulled live from the repository on GitHub, so
-what you read is what is on `main`.
+needs to work in the tree, and the source's own header comments go into more
+detail. Where a page shows code, it is pulled live from `main` in the GitHub
+repository.
 
 ## Where to start
 
@@ -54,19 +54,19 @@ flowchart LR
 - **The host app** loads a script folder, runs its `index.js` on an embedded
   JavaScript engine, shows its `index.html` as a settings page, and provides the
   natives the script calls: screenshots, colour reads, taps, named device calls.
-  It also decides what a script may reach beyond that —
-  [Trust and access](./architecture/trust-and-access.md).
+    It also decides what a script may reach beyond that, which
+  [Trust and access](./architecture/trust-and-access.md) describes.
 - **This repository** is the Tsum Tsum script: TypeScript under
   `app.gap.Tsum/src/`, compiled into one bundle, plus the tooling that builds,
   checks and releases it.
-- **The catalogue** is where releases land. Its `catalogue.json` is a library
-  source: the starter offers to add it, the player confirms, and the app then
-  offers each entry for download. [Your own library source](./publishing/your-own-library-source.md)
+- **The catalogue** is where releases are published. Its `catalogue.json` is a
+  library source. The starter offers to add it, and once the player confirms, the
+  app offers each entry for download. [Your own library source](./publishing/your-own-library-source.md)
   shows how to publish one of your own.
 
 Comments in the source sometimes cite a command that `package.json` does not
-define. Those belong to the development toolkit, which is private. Nothing on
-this site needs it.
+define. Those belong to the development toolkit, which is private. You don't need it for
+anything on this site.
 
 :::note Images
 Screenshots have not been captured yet. Where one belongs you will see a dashed

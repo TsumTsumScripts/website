@@ -8,8 +8,8 @@ description: The host app, the script, and what the script does.
 ## The host app
 
 **General Automation Platform** is an Android app that runs automation scripts
-against games. It owns everything that touches the device: taking screenshots,
-reading pixel colours, tapping and dragging, launching apps. Anything that
+against games. It does everything that touches the device, such as taking screenshots,
+reading pixel colours, tapping and dragging, and launching apps. Anything that
 could send data off the device or act out of sight is off until the player
 allows it for that script ([Trust and access](../architecture/trust-and-access)).
 A script is a folder the app loads:
@@ -23,8 +23,8 @@ A script is a folder the app loads:
 | `gap-env.json`, `gap-backup.json` | Optional. The values a script asks the player for, and which page settings the app may back up. |
 | `gap-signature.json` | Release builds only. The signature that tells the app this is the published build, unedited. |
 
-The app installs scripts from **sources** — catalogues it downloads — or from a
-folder copied in by hand. It lists no third-party source by itself: the
+The app installs scripts from **sources**, which are catalogues it downloads, or
+from a folder copied in by hand. It lists no third-party source by itself. The
 starter offers to add the Tsum Tsum library, and the player confirms. Its floating bar has Play, Stop, a Log panel, a
 settings button and, for scripts that ship one, the Quick Bar.
 
@@ -34,9 +34,9 @@ settings button and, for scripts that ship one, the Quick Bar.
 
 ## The script
 
-This repository's one script plays **Disney Tsum Tsum**. Left running, it:
+This repository's one script plays **Disney Tsum Tsum**. While it runs, it:
 
-- plays rounds — reads the board, links chains of matching tsums, uses the
+- plays rounds: it reads the board, links chains of matching tsums, uses the
   tsum's skill, pops bubbles, sets bonus items, and records what each round
   scored;
 - receives items from the mailbox, one by one or with Claim All;
@@ -44,30 +44,27 @@ This repository's one script plays **Disney Tsum Tsum**. Left running, it:
 - raises level caps on tsums that have reached them;
 - buys boxes in the store, on a schedule and up to a limit.
 
-Everything it does is driven by **screen recognition**: a screen is
-"fingerprinted" by a handful of probe pixels, the script decides which screen it
-is looking at, and a table of subscriptions says what happens on each one. That
-one idea — recognise, then react — runs through the whole codebase and is
-worth holding onto as you read.
+Everything it does is driven by **screen recognition**. A screen is
+"fingerprinted" by a handful of probe pixels, which the script uses to decide
+which screen it is looking at. A table of subscriptions then says what happens on
+each one. The whole codebase works this way, so keep it in mind as you read.
 
-The script has no view of the game's memory or network. It sees pixels and it
-taps. Every timing, every coordinate and every colour threshold in the source
-was **measured** against the real game, which is why the docs keep saying
-"prefer a measurement to a tidy-up".
+The script has no view of the game's memory or network. It can only read pixels
+and tap. The timings, coordinates and colour thresholds in the source were all
+**measured** against the real game, so don't change one just to make the code
+tidier. Measure it again first.
 
 ## Where it came from
 
 The script was forked from a Robotmon script (`r2-studio/robotmon-scripts`,
-Apache-2.0) and rewritten since. **The break is complete**: there is no
-upstream to compare against, no compatibility layer, and no reason to keep a
-behaviour because the original had it. What survives is the reason a few
-constants look arbitrary — they were tuned against a working script rather
-than derived. `NOTICE` in the repository root records what was inherited.
+Apache-2.0) and rewritten since. There is no
+upstream to compare against any more and no compatibility layer, and you don't need
+to keep a behaviour because the original had it. A few constants still look
+arbitrary because they were tuned against a working script rather than derived. `NOTICE` in the repository root records what was inherited.
 
 ## What you need to know already
 
-TypeScript, and a willingness to read header comments. Each source file opens
-with one that says what the file owns and why it is shaped the way it is;
-those comments are the long form of everything on this site. You do not need
-Android experience: the host app is a black box with a documented API, and
-most changes never touch it.
+You need to know TypeScript. You should also expect to read header comments. Each
+source file opens with one that says what the file owns and why it is written the
+way it is, in more detail than this site does. You do not need Android experience,
+because the host app has a documented API and most changes never touch it.

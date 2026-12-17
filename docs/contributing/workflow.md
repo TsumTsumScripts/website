@@ -1,6 +1,6 @@
 ---
 title: Workflow
-description: How a change gets in, and what it has to carry with it.
+description: How to get a change merged, the checks to run, and the documents to update with it.
 ---
 
 # Workflow
@@ -16,8 +16,9 @@ description: How a change gets in, and what it has to carry with it.
 
 ## The checks
 
-Run from `app.gap.Tsum/`. The build runs the document and check steps as
-optional findings; before a pull request, run them as gates:
+Run these from `app.gap.Tsum/`. The build also runs the document and check steps,
+but as optional steps that only report what they find. Before a pull request, run them
+yourself and make sure they pass:
 
 | Command | Fails when |
 |:--|:--|
@@ -29,52 +30,54 @@ optional findings; before a pull request, run them as gates:
 | `npm run i18n:check` | A `data-i18n` names no key. (Missing translations are reported, not failed.) |
 | `npm run live:check` | A setting a preset carries has no `LiveSettings` answer, or the answer and the code disagree. |
 
-Then `npm run build` once, to see that the archive is produced.
+Then run `npm run build` once to see that the archive is produced.
 
 ## What a change carries
 
 **A `CHANGELOG.md` entry, under `## [<the version in package.json>]`.** There
-is no `[Unreleased]`; a version bump is what opens the next section. Inside
-it:
+is no `[Unreleased]` section, because the next section is opened by a version bump.
+Inside it:
 
-- `### Summary` is the user-facing note and ships as the release note — one
-  line per *feature*, not per change, and only what a player sees or
-  interacts with. A new skill is "Coronation Day Elsa skill added"; later work
-  on it folds into that same line ("… improved by making clears faster").
+- `### Summary` is the user-facing note and ships as the release note. Write one
+  line per *feature* (several changes to one feature share a line), and only include
+  what a player sees or interacts with. A new skill is "Coronation Day Elsa skill
+  added", and later work on it goes into that same line ("… improved by making
+  clears faster").
   Lay it out as `**Additions**` (bullets under an italic `*Area*` line each),
   then `**Fixes**`.
-- Everything else — implementation detail, refactors, tooling, docs — goes in
+- Everything else (implementation detail, refactors, tooling, docs) goes in
   `### Added`, `### Changed`, `### Fixed`, `### Removed` below it. Keep it
   succinct.
 
 **A `CODEMAP.md` or `SOURCEMAP.md` row** when the change adds a file, a tool, a
 document, a name family or a script (`SOURCEMAP.md`, beside the package, holds
-the per-file and skills tables; `CODEMAP.md` the index). A row is one clause, never a paragraph; the reasoning
-belongs in the file's own header comment. `map:check` enforces the rows.
+the per-file and skills tables, and `CODEMAP.md` is the index). Keep a row to one
+clause and put the reasoning in the file's own header comment. `map:check` enforces
+the rows.
 
 **Regenerated documents** where the change touches what they are generated
 from: `PAGE_DISPATCH.md` for anything in `pageHandlers.ts`, `data.ts`'s page
 tables or `pages.ts`; `EVENTS.md` for an emit. Never edit either by hand.
 
-**A `README.md` row** for a new setting — the settings table there is the
+**A `README.md` row** for a new setting, because the settings table there is the
 user documentation.
 
 **A measurement** for anything tuned: a threshold, a timing, a coordinate. The
 pull request should say what it was measured against (which device, which
-frame rate, which frames). "It looked right" is how the values that look
-arbitrary got that way.
+frame rate, which frames). "It looked right" is not enough, and it
+is how some of the existing values came to look arbitrary.
 
 ## What the tree does not accept
 
 - **Anything naming the private maintainers' repository or describing what it
   holds.** This tree is public, and so is this site.
 - **Anything copied from the host app's code.** Describe its behaviour in
-  prose; the natives are declared in `globals.d.ts` and that is the extent of
-  it.
+  prose. The only other thing the tree has from it is the native declarations in
+  `globals.d.ts`.
 - **Game art or screenshots.** They belong in the private frame corpus.
 - **A behaviour reintroduced because the original Robotmon script had it.**
-  The break is complete; there is no upstream.
-- **CRLF line endings.** `.gitattributes` pins LF; see
+    The script no longer follows it, and there is no upstream.
+- **CRLF line endings.** `.gitattributes` pins LF. See
   [Windows and line endings](windows-and-line-endings).
 
 ## Reviewing a change to a page or a skill
@@ -88,6 +91,6 @@ showed for them.
 ## Where to talk
 
 Bugs and wanted features are in
-[`BACKLOG.md`](../reference/generated/backlog) — read it before proposing
-something, and add to it rather than to an issue tracker if the change is not
-one you are about to make.
+[`BACKLOG.md`](../reference/generated/backlog). Read it before proposing
+something. If you have a change in mind that you are not about to make yourself, add
+it there rather than to an issue tracker.

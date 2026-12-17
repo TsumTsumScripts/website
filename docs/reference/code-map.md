@@ -5,12 +5,12 @@ description: Which file owns what, condensed from the repository's CODEMAP.md.
 
 # Code map
 
-A condensed copy of [`CODEMAP.md`](https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/CODEMAP.md)
+This is a condensed copy of [`CODEMAP.md`](https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/CODEMAP.md)
 and its detail half, [`app.gap.Tsum/SOURCEMAP.md`](https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/SOURCEMAP.md),
-which are the authority: both are checked against the tree by `npm run map:check`;
-SOURCEMAP.md also carries the "what a change has to touch" table, and CODEMAP.md the
-rules the [conventions page](../contributing/conventions) summarises. Paths are under
-`app.gap.Tsum/`. The long form of every row is the file's own header comment.
+which `npm run map:check` checks against the tree. If this page disagrees with them, go
+by them. SOURCEMAP.md also has the "what a change has to touch" table, and CODEMAP.md
+has the rules the [conventions page](../contributing/conventions) summarises. Paths are
+under `app.gap.Tsum/`. Each file's own header comment has more detail than its row here.
 
 ## Source — `src/`
 
@@ -19,29 +19,29 @@ In bundle order.
 | File | Owns |
 |:--|:--|
 | `shared.d.ts` | Types in all three compilations: `SettingKey`, `Settings`, `SkillType`, `BubbleStrategy`, `RecordKey`, `Locale`. |
-| `globals.d.ts` | The host API declarations, the shared value shapes, and `interface Tsum` — every prototype method's signature. |
+| `globals.d.ts` | The host API declarations, the shared value shapes, and `interface Tsum`, which has every prototype method's signature. |
 | `settings.d.ts` | The settings page schema (`SettingSpec`, `GroupSpec`, `TabSpec`, `RowKey`), `Preset`, `PageMessage`. Both page compilations. |
 | `strings.d.ts` | `UiText`, and `UiStrings` mapped over it. Both page compilations. |
-| `i18n.ts` | The page-side i18n runtime; resolves at render time. |
+| `i18n.ts` | The page-side i18n runtime, which resolves at render time. |
 | `uiEn.ts`, `uiZhTw.ts`, `uiJa.ts` | One language each, keyed by `UiText`. English must be complete. |
 | `taskController.ts` | `TsumTaskController`, the cooperative scheduler. Five consecutive throws from one job restart the app. |
 | `runPlan.ts` | The run's task table, in the game and settings compilations, so the Run order card lists exactly what runs. |
 | `settingDefaults.ts` | Every setting's default, in the game and settings compilations. |
 | `state.ts` | The two script-wide globals: `ts`, `gTaskController`. |
 | `utils.ts` | `isSameColor`, `absColor`, `channelDiff`. |
-| `data.ts` | Every coordinate and tuning constant, no logic: the page fingerprints, the navigation plans, one table per screen a chore walks. Shared tables only. |
-| `logEvents.ts` | `Log` — the log event vocabulary, one `const enum` per component. |
-| `scriptEvents.ts` | `Emit` — the emitted event vocabulary. |
+| `data.ts` | Every coordinate and tuning constant, with no logic: the page fingerprints, the navigation plans, one table per screen a chore walks. Shared tables only. |
+| `logEvents.ts` | `Log`, the log event vocabulary, with one `const enum` per component. |
+| `scriptEvents.ts` | `Emit`, the emitted event vocabulary. |
 | `logs.ts`, `logsEn.ts`, `logsZhTw.ts`, `logsJa.ts` | The log sentence registry and one table per language. |
 | `logging.ts` | The structured logger: the JSONL record, the correlation ids, the flood guard, the ring of recent records a report carries. |
 | `trace.ts` | The trace stream a dev tool attaches to: `Trace.Kind`, `traceOn`, `traceSend`, and the frame helpers. |
-| `pathfinding.ts` | Board reading and chain planning, no tapping: circle detection (tsums, bubbles, large tsums), clustering, `calculatePaths`, the chroma colour model. |
+| `pathfinding.ts` | Board reading and chain planning, without any tapping: circle detection (tsums, bubbles, large tsums), clustering, `calculatePaths`, the chroma colour model. |
 | `pages.ts` | `PageRouter` and `gPages`: score, `observe`, `react`, `detect`, `peek`, `navigate`, the page sets, and `perform`. |
 | `tsum.ts` | The `Tsum` object: the fields, the geometry, the capture and touch wrappers, the coordinate conversions. Reopened by most files below. |
 | `waits.ts` | `sleep`, `sleepUntil`, `settleScreen`, `settleBoard`, `mayContinue`. |
-| `appLifecycle.ts` | Is the game in front, getting it there, and the waits either side of a restart. |
-| `board.ts` | `scanBoardQuick`, `link`, and what the Bubble Strategy setting comes to. |
-| `play.ts` | One round, start to finish: proving game over, the dead-scan block, the Max Round Duration cap. |
+| `appLifecycle.ts` | Checking if the game is in front, getting it there, and the waits either side of a restart. |
+| `board.ts` | `scanBoardQuick`, `link`, and how the Bubble Strategy setting is applied. |
+| `play.ts` | One round from start to finish, including proving game over, the dead-scan block, the Max Round Duration cap. |
 | `mail.ts` | The mailbox chore. |
 | `hearts.ts` | The send-hearts sweep and the sent/received tally. |
 | `levelCap.ts` | The level-cap sweep. `awaitPage` is shared with `boxes.ts`. |
@@ -50,27 +50,27 @@ In bundle order.
 | `tsumList.ts` | The Tsum List export: walk the collection by Date acquired and write `stats/tsum_list_<stamp>.csv`. |
 | `addons.ts` | The add-on hook API: what a script add-on may register, such as handlers for unknown screens and checks before a run starts. |
 | `tsumNames.dat`, `tsumsCollection.dat` | Generated, not part of the bundle: the collection screen's name and portrait libraries, deployed beside it. |
-| `fever.ts` | Fever time: one look with no memory, plus `gFever`, the debounced state and its start/end broadcast. |
+| `fever.ts` | Fever time: a single stateless read of the screen, plus `gFever`, the debounced state and its start/end broadcast. |
 | `lorcana.ts` | The Lorcana transformation: the medallion reader, the state with hysteresis, the ink-stone bubbles. |
-| `skills/` | One file per skill plus `skillCore.ts` — the table below. |
+| `skills/` | One file per skill plus `skillCore.ts`. See the table below. |
 | `clickAssist.ts` | Manual-play mode: draw a chain where the user taps. |
 | `dialogs.ts` | Android system dialogs, and the `checkStall` watchdog. |
 | `corpus.ts` | Capture of unrecognised screens, rate-limited. |
 | `report.ts` | The issue-report folder a player sends in, and `ReportTriggers`. |
-| `walkthrough.ts` | The walkthrough recorder: watches rather than plays; feeds `docs/transitions.json`. |
-| `roundStats.ts` | The per-round CSV, template digit reading, the row id minted at the whistle. |
-| `chainCounter.ts` | The game's own count of a chain, read off the number it draws beside the head; logged as `registered` beside `chain`. |
+| `walkthrough.ts` | The walkthrough recorder, which watches instead of playing and feeds `docs/transitions.json`. |
+| `roundStats.ts` | The per-round CSV, template digit reading, the row id created when the round starts. |
+| `chainCounter.ts` | The game's own count of a chain, read off the number it draws beside the head. Logged as `registered` beside `chain`. |
 | `roundShare.ts` | Share round stats: POSTs a CSV's unsent rows to the `ROUND_STATS_URL` env var, at most once a minute, with a cursor and backoff. |
 | `tsums.dat` | Generated, not part of the bundle: the tsum library, deployed beside it. |
 | `forecast.ts` | What the script is about to do, without doing it. Read forward only. |
-| `pageHandlers.ts` | Every reaction to a page, one subscription each; reading it top to bottom is the dispatch order. |
-| `gapWorkflow.ts` | The workflow runner: generic, references nothing else here. |
+| `pageHandlers.ts` | Every reaction to a page, one subscription each. Their order in the file, top to bottom, is the dispatch order. |
+| `gapWorkflow.ts` | The workflow runner. It is generic and references nothing else here. |
 | `index.ts` | The entry point: `start()` / `stop()` / `requestStop()`, the run lifecycle, the globals the settings page evaluates by name. Kept thin. |
 | `workflow.ts` | Tsum's workflow half: the node catalog, each node's implementation, the Tsum List check, and the run mode `startWorkflow` arms. |
 | `quickbar.ts` | The engine half of the Quick Bar, and `LiveSettings`. |
 | `settings.ts` | The settings page: the `tabs` schema, rendering, persistence, share codes, the Run order card, presets. |
 | `index.html`, `index.css` | The settings page shell, one `<template>` per piece of structure. |
-| `releaseStatus.ts` | `ReleaseStatus` and the channel floor: what this build may offer. |
+| `releaseStatus.ts` | `ReleaseStatus` and the channel floor, which decide what this build may offer. |
 | `skillOptions.ts`, `bubbleOptions.ts`, `stopAfterOptions.ts` | The Skill, Bubble Strategy and Stop-after-action dropdown lists, written once for both pages. |
 | `presets.ts` | Named configurations, and the store both pages read them from. |
 | `qrCode.ts` | A QR encoder for the share code. Settings compilation only. |
@@ -82,7 +82,7 @@ In bundle order.
 
 | File | `SkillType` | What makes it unlike the others |
 |:--|:--|:--|
-| `skillCore.ts` | — | The registry and everything shared: gauge read, fever hold-off, activation taps, `useSkill`, auto-tap, and the declarations a skill makes about the play loop. |
+| `skillCore.ts` | (none) | The registry and everything shared: gauge read, fever hold-off, activation taps, `useSkill`, auto-tap, and the declarations a skill makes about the play loop. |
 | `burst.ts` | `Burst`, `BurstBubbles`, `CoronationElsa` | A bare tap activates, so the play loop may fire these blind between chains. Coronation Day Elsa plays as a burst since 6.0. |
 | `pairTsum.ts` | `PairTsum` | Two-button activation. |
 | `aliceCheshire.ts` | `AliceCheshire` | Pair Tsum, plus tapping the Cheshire faces while his window (read off the background) is open. |
@@ -124,12 +124,12 @@ In bundle order.
 
 ## Where a name lives
 
-A prefix usually settles it; `map:check` enforces every row.
+The prefix usually tells you which file a name is in, and `map:check` enforces every row.
 
 | Name | Defined in |
 |:--|:--|
-| `Tsum#*` — any `ts.foo()` method | the file that owns the behaviour; every signature also in `globals.d.ts` |
-| `Tsum#task*` — the scheduled jobs | `play.ts`, `mail.ts`, `hearts.ts`, `levelCap.ts`, `boxes.ts`, `appLifecycle.ts`, `clickAssist.ts`, `walkthrough.ts` |
+| `Tsum#*` (any `ts.foo()` method) | the file that owns the behaviour, and every signature is also in `globals.d.ts` |
+| `Tsum#task*` (the scheduled jobs) | `play.ts`, `mail.ts`, `hearts.ts`, `levelCap.ts`, `boxes.ts`, `appLifecycle.ts`, `clickAssist.ts`, `walkthrough.ts` |
 | `TaskName`, `JobPriority`, `TaskSpec`, `runTaskTable` | `runPlan.ts` |
 | `Config`, `Button`, `Page`, `PageName`, `PageProfiles`, `NavPlans`, `PageAnchor`, `PageRoutes` | `data.ts` |
 | `PageRouter#*`, `PageKind`, `PageRole`, `PageCategory*`, `gPages` | `pages.ts` |
@@ -158,6 +158,6 @@ A prefix usually settles it; `map:check` enforces every row.
 | `qr*`, `QR_*` | `qrCode.ts` |
 | `UiText`, `UiStrings`, `i18n*` | `strings.d.ts`, `i18n.ts` |
 
-Two that are not where they sound like they are: page subscriptions live in
-`pageHandlers.ts`, never in `pages.ts`; and a skill's tuning tables live in
-its own file under a "Tuning data" heading, not in `data.ts`.
+Two things are not where their names suggest. Page subscriptions are in
+`pageHandlers.ts`, never in `pages.ts`. A skill's tuning tables are in its own file
+under a "Tuning data" heading, not in `data.ts`.

@@ -7,7 +7,7 @@ description: Host a catalogue of scripts that anyone can add to the app by URL.
 
 The app installs scripts from **sources**: URLs that return a JSON catalogue.
 The Tsum Tsum library is built by the public `tsum-tsum-catalogue`
-repository and served from GitHub Pages; you can publish one the same way, and
+repository and served from GitHub Pages. You can publish one the same way, and
 anyone can add it under the app's **Sources** tab.
 
 ```mermaid
@@ -25,19 +25,19 @@ flowchart LR
 
 ## 1. What a script archive must contain
 
-A plain zip with the script's files at its root (or inside exactly one wrapper
+The archive is a plain zip with the script's files at its root (or inside exactly one wrapper
 folder, which the installer strips):
 
 | File | Required | What |
 |:--|:--|:--|
-| `index.js` | one of these two | The script. A classic script, not a module: `start(settings)` and `stop()` must be global functions. |
-| `index.html` | one of these two | The settings page. Must define `onEvent(type)` and `onLog(message)`; builds the settings object and evaluates `start(...)` through the host bridge. |
-| `quickbar.html` | no | A Quick Bar page. A script without one simply has no Quick Bar button. |
+| `index.js` | one of these two | The script. It is a classic script and can't be a module, because `start(settings)` and `stop()` must be global functions. |
+| `index.html` | one of these two | The settings page. Must define `onEvent(type)` and `onLog(message)`. Builds the settings object and evaluates `start(...)` through the host bridge. |
+| `quickbar.html` | no | A Quick Bar page. A script without one has no Quick Bar button. |
 | `images/` | no | Templates for the host's image matching. |
-| anything else | no | Data files the script reads from its own folder — this script ships `tsums.dat`. |
+| anything else | no | Data files the script reads from its own folder. For example, this script ships `tsums.dat`. |
 
 The install fails if neither `index.js` nor `index.html` is at the root after
-extraction. There is no manifest inside the archive: the script's game, name
+extraction. There is no manifest inside the archive. The script's game, name
 and version come from the catalogue entry, and the app records them beside
 the install.
 
@@ -48,8 +48,8 @@ For this repository, `npm run build` produces such an archive
 
 Every entry carries the SHA-256 of its zip as 64 hex characters. The app
 computes the digest while downloading and **discards a file whose digest does
-not match before writing anything**, so the hash is what makes a source safe
-to trust with an install.
+not match before writing anything**. This check is what makes it safe to install
+from a source.
 
 ```bash
 sha256sum TsumTsum-Beta-5.0a2.zip        # Linux / Git Bash
@@ -57,7 +57,7 @@ Get-FileHash TsumTsum-Beta-5.0a2.zip     # PowerShell
 ```
 
 This repository's build writes it beside the archive as
-`<archive>.zip.sha256`; the release tool re-hashes the bytes it copies.
+`<archive>.zip.sha256`, and the release tool re-hashes the bytes it copies.
 
 ## 3. The catalogue format
 
@@ -88,26 +88,26 @@ A source URL returns one JSON object:
 
 | Field | Required | Meaning |
 |:--|:--|:--|
-| `Name` | yes | The source's display name, and the first segment of every install folder, so never change it once published. **`Official GAP` is reserved** for the app's own source; a user source claiming it is shown struck through, marked unsafe and refused. |
+| `Name` | yes | The source's display name, and the first segment of every install folder, so never change it once published. **`Official GAP` is reserved** for the app's own source. A user source claiming it is shown struck through, marked unsafe and refused. |
 | `Updated` | no | When the index was built. Informational. |
 | `Scripts[]` | yes | One entry per script. May be empty. |
 | `Scripts[].Game` | yes | The game. Becomes a segment of the install folder: `scripts/<Source>/<Game>/<Name>/`. |
-| `Scripts[].Name` | yes | The script's display name; the last segment of the install folder, spaces dashed. |
-| `Scripts[].Version` | yes | Free-form; compared by equality. |
+| `Scripts[].Name` | yes | The script's display name, and the last segment of the install folder with spaces dashed. |
+| `Scripts[].Version` | yes | Free-form. Compared by equality. |
 | `Scripts[].Date` | no | `YYYY-MM-DD HH:MM:SS`, UTC by convention. |
 | `Scripts[].Hash` | yes | SHA-256 of the zip, 64 hex characters. |
 | `Scripts[].File` | yes | An absolute `http(s)` URL to the zip. |
 | `Scripts[].Message` | no | The release note, rendered as Markdown behind the card's notes button. A short numbered list reads best on a phone. |
-| `Scripts[].Versions[]` | no | Builds still installable, newest first; the first row is the same build the entry's own fields describe. Each row needs `Version`, `Hash` and `File`. The app offers them in a menu on the card so a player can roll back. Omit it and the entry reads as a one-version history. |
+| `Scripts[].Versions[]` | no | Builds still installable, newest first. The first row is the same build the entry's own fields describe. Each row needs `Version`, `Hash` and `File`. The app offers them in a menu on the card so a player can roll back. If you omit it, the entry is treated as having one version. |
 
 An entry missing a required field is skipped and the rest of the catalogue
-still loads. Keep the index small — the app caps a catalogue at about 2 MB —
-which is why a history row carries no `Message`.
+still loads. Keep the index small, because the app caps a catalogue at about 2 MB.
+This is why a history row carries no `Message`.
 
 ## 4. Host it on GitHub Pages
 
-The Tsum Tsum catalogue is the worked example, and copying its layout gets you
-its build script and workflow for free.
+This section uses the Tsum Tsum catalogue as its example. If you copy its layout,
+you can use its build script and workflow as well.
 
 ### The layout
 
@@ -123,7 +123,7 @@ my-scripts/
     └── CHANGELOG.md                       optional, for people
 ```
 
-Per-script `metadata.json` files are the entries above with one difference:
+Per-script `metadata.json` files are the entries above with one difference.
 `File` (and each `Versions[].File`) is a **filename relative to that folder**,
 and the build script rewrites it into the raw download URL for that file,
 derived from the repository's own `origin` remote and current branch:
@@ -134,11 +134,11 @@ https://github.com/TsumTsumScripts/tsum-tsum-catalogue/blob/main/LineTsumTsum/Pr
 
 ### The build script
 
-Reads every `metadata.json` under the repository, rewrites each `File` to
+The script reads every `metadata.json` under the repository, rewrites each `File` to
 `https://github.com/<owner>/<repo>/raw/<branch>/<path>`, and writes
 `catalogue.json`. It needs `jq`. **Change the `Name`** near the end to your
-own — it becomes your players' install folder, and `Official GAP` is the one
-name the app refuses:
+own, because it becomes your players' install folder. The only name the app refuses
+is `Official GAP`.
 
 ```bash reference title="tsum-tsum-catalogue/build-catalogue.sh"
 https://github.com/TsumTsumScripts/tsum-tsum-catalogue/blob/main/build-catalogue.sh
@@ -163,9 +163,9 @@ go green, and the index is at
 
 <ImagePlaceholder id="github-pages-settings" alt="A repository's Settings → Pages screen with Source set to GitHub Actions" />
 
-Any other static host works the same way — the app does a plain HTTP GET and
+Any other static host works the same way, because the app does a plain HTTP GET and
 follows redirects. Raw GitHub URLs (`raw.githubusercontent.com`, or
-`github.com/<owner>/<repo>/raw/<branch>/...`) serve the zips; Pages is only
+`github.com/<owner>/<repo>/raw/<branch>/...`) serve the zips. Pages is only
 needed for the index because the app caches what it fetched and re-checks it
 on each launch.
 
@@ -173,29 +173,29 @@ on each launch.
 
 Open the **Sources** tab, add the URL, and the Library lists what the source
 publishes with a download disc beside anything not yet installed. The app
-re-checks every source once per launch and on the refresh button; a script
-whose published hash differs from the installed one gets an **UPDATE** badge.
+re-checks every source once per launch and when you press the refresh button. A
+script whose published hash differs from the installed one gets an **UPDATE** badge.
 
 <ImagePlaceholder id="app-source-added" alt="The Sources tab after adding a custom source, showing its name, URL and script count, and the Library listing its script" />
 
-Anything added here is unverified: a source can publish any archive under any
+Anything added here is unverified. A source can publish any archive under any
 name, which is why the hash check exists and why the app's own dialog says to
 add only sources you trust. A website or tool can hand the app a
-`gap://add-source?url=…` link to offer your source; the app still asks the
+`gap://add-source?url=…` link to offer your source, and the app still asks the
 player before adding it. A script installed from your source gets no special
-access either: every switch on its access screen starts off
+access either, so every switch on its access screen starts off
 ([Trust and access](../architecture/trust-and-access)).
 
 ## 6. Publishing an update
 
 1. Build the new zip and hash it.
 2. In `metadata.json`, set the top-level fields to the new build and prepend a
-   row to `Versions` (keep the previous rows you still want installable; drop
-   the archives you remove).
+   row to `Versions`. Keep the previous rows you still want installable, and drop
+   the rows for archives you remove.
 3. Add a section to the folder's `CHANGELOG.md` if you keep one.
 4. Commit the zip and the metadata, push, and let the workflow publish.
 
 This repository's `npm run release:<channel>` does exactly these steps for
-the Tsum Tsum catalogue — [Release to the catalogue](release-to-catalogue) —
-and `tools/release/release.js` is a reasonable starting point for a release
+the Tsum Tsum catalogue (see [Release to the catalogue](release-to-catalogue)).
+`tools/release/release.js` is a reasonable starting point for a release
 script of your own.

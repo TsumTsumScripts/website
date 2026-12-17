@@ -1,16 +1,16 @@
 ---
 title: Add a skill
-description: A new file under src/skills/, a dropdown entry, and the four places between.
+description: How to add a skill, from its file under src/skills/ to its entry in the skill dropdown.
 ---
 
 # Add a skill
 
-A **skill** is what the script does when a tsum's skill gauge fills: tap the
-button, then run a choreography — wait for the board to settle, sweep the
-bubbles the skill left, aim taps, draw drags. Every playable skill is one file
-under `src/skills/` that registers a handler; `skillCore.ts` owns what is the
-same for all of them (the gauge read, the fever hold-off, the activation
-taps, the `useSkill` dispatch).
+A **skill** is what the script does when a tsum's skill gauge fills. It taps the
+button and then runs a choreography, which can mean waiting for the board to
+settle, sweeping the bubbles the skill left, aiming taps or drawing drags. Every
+playable skill is one file under `src/skills/` that registers a handler.
+`skillCore.ts` owns what is the same for all of them (the gauge read, the fever
+hold-off, the activation taps, the `useSkill` dispatch).
 
 ## What a change has to touch
 
@@ -22,15 +22,15 @@ taps, the `useSkill` dispatch).
 | 4 | `src/strings.d.ts` + `src/uiEn.ts` | A `UiText` key for the dropdown label, and its English text. |
 | 5 | `src/skillOptions.ts` | A `SkillOption` entry: group, share character, status. |
 | 6 | `app.gap.Tsum/SOURCEMAP.md` | A row in the skills table. |
-| 7 | `CHANGELOG.md` | A `### Summary` line under the current version — a new skill is something a player sees. |
+| 7 | `CHANGELOG.md` | A `### Summary` line under the current version, because players see a new skill. |
 
-Then `npm run typecheck`, `npm run i18n:check`, `npm run map:check`.
+Then run `npm run typecheck`, `npm run i18n:check` and `npm run map:check`.
 
 ## 1. The `SkillType` member
 
 `SkillType` is a `const enum` in `shared.d.ts`, compiled into all three
 programs, so the dropdown and the play loop name the skill by one member. The
-member name is the dropdown label in PascalCase; the value is the id that
+member name is the dropdown label in PascalCase, and the value is the id that
 crosses the `start({...})` bridge.
 
 ```ts reference title="app.gap.Tsum/src/shared.d.ts"
@@ -39,8 +39,8 @@ https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/s
 
 ## 2. The handler
 
-The smallest complete skill in the tree is Snow White: a bubble sweep once
-her animation is over, then a second one from halfway down for the bubbles
+The smallest complete skill in the tree is Snow White. It sweeps the bubbles once
+her animation is over, then sweeps again from halfway down for the bubbles
 that drifted.
 
 ```ts reference title="app.gap.Tsum/src/skills/snowWhite.ts"
@@ -56,47 +56,47 @@ https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/s
 ```
 
 Every field except `types` is optional. The interface is documented field by
-field in `skillCore.ts`; the short version:
+field in `skillCore.ts`, and this is the short version:
 
 | Field | Declare it when |
 |:--|:--|
 | `afterActivate(ts, board?, activatedAt?)` | Always, unless a bare tap and a settle is the whole skill. This is the choreography, run straight after the activation tap. Return `false` to report "did not fire". |
-| `beforeActivate(ts)` | Something has to land *before* the skill fires — a settle wait, a pre-tap. |
+| `beforeActivate(ts)` | Something has to happen *before* the skill fires, such as a settle wait or a pre-tap. |
 | `bareTapActivates` | A tap on the button is the whole activation and a tap on a filling gauge is a no-op. Lets the play loop fire the skill blind between chains instead of paying for a gauge check. |
 | `usesSecondButton` | The skill has two halves on two buttons (Pair Tsum). |
-| `sweepsBubbles` | The choreography ends on `clearAllBubbles`, because the skill turns tsums *into* bubbles and there is no chain to save them for. This is the one declaration that overrides the Bubble Strategy setting — see below. |
-| `claimsBubbles(ts)` | The bubbles are the skill's to chain, so the play loop must pop none. A function, because it can be true for part of a round (Lorcana Aurora after her transformation). |
+| `sweepsBubbles` | The choreography ends on `clearAllBubbles`, because the skill turns tsums *into* bubbles and there is no chain to save them for. This is the one declaration that overrides the Bubble Strategy setting (see below). |
+| `claimsBubbles(ts)` | The skill chains the bubbles itself, so the play loop must pop none. A function, because it can be true for part of a round (Lorcana Aurora after her transformation). |
 | `popBubblesAfterChain(ts, chainLength)` | With a claim standing, how many bubbles to spend on a chain that just landed anyway. |
-| `chainLimits` | The skill wants different chain caps from the player's settings — a value, or a function of `ts` for a skill whose board changes shape mid-round. Applied where the limits are read, never written into the settings. |
+| `chainLimits` | The skill wants different chain caps from the player's settings. Either a value, or a function of `ts` for a skill whose board changes shape mid-round. Applied where the limits are read, never written into the settings. |
 | `orderPaths(ts, paths, board)` | The skill chooses which chains to link and in what order (Formal Beast keeps his two gauges level). Runs between the scan and the first drag, so it must stay cheap. |
-| `extraClusterSlots` | The skill's board scans need extra colour slots — a skill that freezes tsums spends slots on its own ice. |
+| `extraClusterSlots` | The skill's board scans need extra colour slots. A skill that freezes tsums, for example, spends slots on its own ice. |
 | `overloadProbe` | Experimental: the choreography is anchored to the activation instant, so it can be fired mid-chain by the auto-tap. |
 
 ```ts reference title="app.gap.Tsum/src/skills/skillCore.ts"
 https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/skills/skillCore.ts#L30-L206
 ```
 
-A skill with no `afterActivate` falls back to `skillRandomizeAndWait`: tap the
-Fan and `settleBoard` for up to the *Skill Waiting time*. That wait is a
-budget, not a duration — it returns as soon as the tsums stop falling.
+A skill with no `afterActivate` falls back to `skillRandomizeAndWait`, which taps
+the Fan and calls `settleBoard` for up to the *Skill Waiting time*. That time is a
+maximum, and the wait returns as soon as the tsums stop falling.
 
-What a choreography can call on `ts`: `tap`, `tapDown` / `moveTo` / `tapUp`
+A choreography can call these on `ts`: `tap`, `tapDown` / `moveTo` / `tapUp`
 for a drag, `sleep`, `sleepUntil`, `settleBoard`, `screenshot` + `getColor`
 for a probe, `clearAllBubbles`, `setMyTsumPriority`, and everything else in
 `interface Tsum`. Keep a skill's tuning tables in its own file under a
-"Tuning data" heading — `data.ts` holds only what more than one file reads.
+"Tuning data" heading, because `data.ts` holds only what more than one file reads.
 
 :::warning Bubble taps go through the Bubble Strategy, or say why not
 Bubbles are worth more popped inside a chain than alone, so the play loop
-hoards them. A skill that pops bubbles must either declare `sweepsBubbles`
-(it made them, it clears them) or `claimsBubbles` (they are its chain). A new
-tap on a bubble that reads neither silently undoes the player's setting.
+saves them. A skill that pops bubbles must declare either `sweepsBubbles`
+(it made the bubbles and clears them) or `claimsBubbles` (it chains them itself).
+A new tap on a bubble that reads neither silently undoes the player's setting.
 :::
 
-Every skill file is a **leaf**: nothing outside `src/skills/` references its
-symbols; it is reached only through the registry at runtime. An unregistered
-id still plays, as a plain burst, so a forgotten `tsconfig.json` line is
-silent — which is why step 3 matters.
+Every skill file is a **leaf**. Nothing outside `src/skills/` references its
+symbols, and it is reached only through the registry at runtime. An unregistered
+id still plays, as a plain burst, so you get no error if you forget the
+`tsconfig.json` line in step 3.
 
 ## 3. The `tsconfig.json` line
 
@@ -110,7 +110,7 @@ https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/tscon
 ## 4. The label
 
 The dropdown never shows a raw id. Add a `UiText` member in `strings.d.ts` and
-its English in `uiEn.ts`; the build fails until the English exists, and other
+its English in `uiEn.ts`. The build fails until the English exists, and other
 languages fall back to it until translated ([UI text and languages](ui-text-and-languages)).
 
 ```ts reference title="app.gap.Tsum/src/uiEn.ts"
@@ -130,23 +130,22 @@ https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/s
 - **`group`** is what the activation leaves behind: `SkillGroupBurst` (fires
   and clears), `SkillGroupBubble` (turns tsums into bubbles the choreography
   sweeps), `SkillGroupUnique` (changes how the play loop plays while it is up).
-- **`share`** is the character the skill is written as in a share code. Any
-  free letter; unique; **fixed once shipped**, because changing it rewrites
-  what every code in circulation means.
+- **`share`** is the character the skill is written as in a share code. It can be
+  any free letter but must be unique. It is **fixed once shipped**, because
+  changing it changes what every code in circulation means.
 - **`status`** is how finished it is. A new skill is almost always
   `ReleaseStatus.Alpha`, which lists it on Alpha builds only and badges it
-  orange; promoting it later is a one-word edit.
+  orange. Promoting it later is a one-word edit.
 - **`enables`** lists settings the skill cannot play without, switched on when
   it is picked (Lorcana Aurora enables the Lorcana card).
 
 ## 6 and 7. Bookkeeping
 
 Add a row to the skills table in `app.gap.Tsum/SOURCEMAP.md` (the detail half of
-`CODEMAP.md`) — one clause saying what makes
-this skill unlike the others; `map:check` fails on a skill file the table does
-not list. Add a Summary bullet in `CHANGELOG.md` under the version in
-`package.json`: `<Name> skill added`. Later work on the skill folds into that
-same line.
+`CODEMAP.md`), with one clause saying what makes this skill unlike the others.
+`map:check` fails on a skill file the table does not list. Add a Summary bullet
+in `CHANGELOG.md` under the version in `package.json`: `<Name> skill added`.
+Later work on the skill folds into that same line.
 
 ## Testing it
 
@@ -160,4 +159,4 @@ same line.
   events in the log. `Skill Level` is only read by skills whose choreography
   changes with it.
 
-<ImagePlaceholder id="skill-button-gauge" alt="The skill button with its gauge filling, then full — what checkSkillReadiness reads" />
+<ImagePlaceholder id="skill-button-gauge" alt="The skill button with its gauge filling, then full, which is what checkSkillReadiness reads" />

@@ -8,22 +8,22 @@ description: Clone, install, type-check, build, and push to a device.
 ## Prerequisites
 
 - **Node.js 20.15 or newer** (the package's `engines` field). The build and every
-  check run in Node on your PC; nothing needs to be installed on the device.
+  check run in Node on your PC, so they need nothing installed on the device.
 - **git**, with `core.autocrlf` off on Windows. The repository pins LF line
-  endings through `.gitattributes` and `.editorconfig` — see
-  [Windows and line endings](../contributing/windows-and-line-endings).
-- **adb** on your PATH if you want to push to a device or emulator. Optional
-  until you do.
+  endings through `.gitattributes` and `.editorconfig` (see
+  [Windows and line endings](../contributing/windows-and-line-endings)).
+- **adb** on your PATH, if you want to push to a device or emulator.
 - The **General Automation Platform** app on an Android device or emulator, with
-  the game installed, to see a change work for real.
+  the game installed, to see a change working in the game.
 
-You do **not** need anything beyond the above. A command the source comments
-mention but `package.json` does not define belongs to the development toolkit,
-which is private, and nothing here runs it.
+You do **not** need anything else. If the source comments mention a command that
+`package.json` does not define, it belongs to the development toolkit, which is
+private. Nothing here runs it.
 
 ## Clone and install
 
-The repository has one package, `app.gap.Tsum/`. Everything runs from there.
+The repository has one package, `app.gap.Tsum/`, and you run every command from
+there.
 
 ```bash
 git clone https://github.com/TsumTsumScripts/tsum-tsum-script.git
@@ -37,10 +37,10 @@ npm install
 npm run typecheck
 ```
 
-Runs all four TypeScript compilations — the game bundle, the settings page,
-the Quick Bar page (why there are three is [The bundle](../architecture/the-bundle))
-and `src/gapWorkflow.ts` on its own. `npm run typecheck:game`, `typecheck:settings`,
-`typecheck:quickbar` and `typecheck:workflow` run one each. The game bundle is `strict: true` and clean; keep it that way.
+This runs all four TypeScript compilations: the game bundle, the settings page,
+the Quick Bar page ([The bundle](../architecture/the-bundle) explains why there are
+three) and `src/gapWorkflow.ts` on its own. `npm run typecheck:game`, `typecheck:settings`,
+`typecheck:quickbar` and `typecheck:workflow` run one each. The game bundle is `strict: true` and has no errors, so please keep it that way.
 
 ## Build
 
@@ -54,20 +54,21 @@ The build is a dependency graph of steps that run concurrently
 | Output | What |
 |:--|:--|
 | `build/index.js` | The concatenated game bundle, readable, with comments stripped. The offline tools load this one. |
-| `dist/index.js` | The same bundle with whitespace removed — what ships. Nothing is renamed or rewritten. |
+| `dist/index.js` | The same bundle with whitespace removed. This is the one that ships. Nothing is renamed or rewritten. |
 | `dist/index.html` | The settings page with its CSS and script inlined, so it needs no network. |
 | `dist/quickbar.html` | The Quick Bar page, inlined the same way. |
 | `dist/tsums.dat`, `tsumsCollection.dat`, `tsumNames.dat` | The tsum libraries, copied without their headers. |
 | `dist/gap-env.json`, `gap-backup.json` | What the app reads beside the script: env vars and backed-up page keys. |
-| `dist/LICENSE`, `dist/NOTICE` | Travel with the archive. |
+| `dist/LICENSE`, `dist/NOTICE` | Included in the archive. |
 | `dist/gap-signature.json` | Only when a maintainer builds with the signing key. Your builds are unsigned, which is fine for development ([Trust and access](../architecture/trust-and-access#why-a-release-is-signed)). |
 | `TsumTsum-Alpha-5.0a2.zip` + `.sha256` | The release archive, named from `config.json` (channel) and `package.json` (version), and its digest. |
 
-The build also regenerates `PAGE_DISPATCH.md` and `EVENTS.md`, runs the
-dispatch traces and the code-map check (all *optional*: they report and never
-block), and runs `live:check`, which is required.
+The build also regenerates `PAGE_DISPATCH.md` and `EVENTS.md`, and runs the
+dispatch traces and the code-map check. These steps are all *optional*, meaning
+they report problems but never block the build. It also runs `live:check`, which
+is required.
 
-Pick a channel with `npm run build -- --channel Beta`; the wrappers
+Pick a channel with `npm run build -- --channel Beta`. The wrappers
 `build.sh -c Beta` and `build.ps1 -Channel Beta` do the same. The channel
 decides which unfinished skills and settings the build offers.
 
@@ -79,7 +80,7 @@ https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/packa
 
 ## Put it on a device
 
-Three ways, from quickest to most official:
+There are three ways to do this:
 
 1. **`npm run buildAndAdb`** builds, then pushes to its own `scripts/DEV`
    folder ("Tsum Tsum DEV" in the app), leaving the installed script alone.
@@ -91,17 +92,17 @@ Three ways, from quickest to most official:
    the release the app already has rather than beside it. This is the debug
    loop.
 3. **`npm run release:<channel>`** publishes to the catalogue, which is what a
-   user installs from — [Release to the catalogue](../publishing/release-to-catalogue).
+   user installs from. See [Release to the catalogue](../publishing/release-to-catalogue).
 
 Then press Play in the app. A development copy starts with every access
-switch off, like any script; turn on environment variables and network access
-on its Library card only if you are working on Share round stats. The Log panel shows the script's output; the
-[Debug tab](../reference/settings#debug) of the settings page
-turns on more.
+switch off, like any script. You only need to turn on environment variables and
+network access on its Library card if you are working on Share round stats. The Log panel shows the script's output, and you can turn on more of it in the
+[Debug tab](../reference/settings#debug) of the settings page.
 
 ## Check your work
 
-Before opening a pull request, run the checks the build runs, as gates:
+Before opening a pull request, run the build's checks yourself and make sure they
+all pass:
 
 ```bash
 npm run typecheck

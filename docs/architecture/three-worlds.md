@@ -1,6 +1,6 @@
 ---
 title: Three worlds
-description: The settings page, the Quick Bar and the script are separate JavaScript runtimes.
+description: The settings page, the Quick Bar and the script are separate JavaScript runtimes that share no memory.
 ---
 
 # Three worlds
@@ -33,12 +33,12 @@ flowchart LR
   see the screen or tap it.
 
 The only channel between them is `JavaScriptInterface.runScript(<source
-string>)` — a page hands the engine a string to evaluate. That is why `start()`
-receives its whole configuration as one JSON-serialised argument rather than
-reading it from anywhere, and why the pages and the engine can only share
-things that exist at compile time: `const enum`s from `shared.d.ts` are inlined
-into each compilation, so `SettingKey`, `SkillType` and friends are one list
-across all three without any runtime object being duplicated.
+string>)`, which a page uses to hand the engine a string to evaluate. That is why
+`start()` receives its whole configuration as one JSON-serialised argument rather
+than reading it from anywhere. It also means the pages and the engine can only
+share things that exist at compile time. `const enum`s from `shared.d.ts` are
+inlined into each compilation, so `SettingKey`, `SkillType` and the others are one
+list across all three without any runtime object being duplicated.
 
 ## Play, Stop, and the settings panel
 
@@ -50,20 +50,20 @@ across all three without any runtime object being duplicated.
   loop notices.
 - **Opening the settings panel pauses the run** rather than stopping it. The
   host parks `sleep()` and every touch injector, so the script cannot tap the
-  panel drawn over the game; closing the panel resumes exactly where it was.
+  panel drawn over the game. Closing the panel resumes exactly where it was.
   If a round is running, the pause also presses the game's own Pause button
   (`onPause()` in `quickbar.ts`) so the round's clock stops too.
 
-## The pages run in an overlay, which costs two browser habits
+## Browser features that do not work in the overlay
 
 The host shows the pages in a WebView inside an Android overlay window owned by
-a Service. There is no Activity behind it and no URL of its own, and both take
-something away:
+a Service. The window has no Activity behind it and no URL of its own, and each of
+those breaks something a web page normally relies on:
 
 - **No native popup can open.** A `<select>` renders and then does nothing at
-  all when tapped — no error, nothing in the log. So `settings.ts` builds its
-  dropdowns out of a button and a list (`buildSelect`). The same goes for
-  `alert`, `confirm` and any other native picker: do not add one.
+  all when tapped, and no error is logged. So `settings.ts` builds its dropdowns
+  out of a button and a list (`buildSelect`). `alert`, `confirm` and any other
+  native picker have the same problem, so do not add one.
 - **`location.reload()` navigates away**, because the document's base URL is
   the script directory. Anything that wants the page redrawn calls
   `renderPage()` instead, which is safe at any time because every row keeps its
@@ -72,8 +72,8 @@ something away:
 Two more things follow from `file://`: the page is not a secure context, so
 there is no `navigator.clipboard` (the host provides
 `JavaScriptInterface.setClipboard` / `getClipboard`, feature-detected), and
-nothing may be fetched — the GAP tokens, fonts and page CSS are inlined at
-build time, never loaded from a CDN.
+nothing may be fetched. The GAP tokens, fonts and page CSS are inlined at build
+time and never loaded from a CDN.
 
 <ImagePlaceholder id="settings-tabs-general" alt="The settings page open on the General tab, with the Run order card at the top and the light/dark toggle in the app bar" />
 
@@ -81,22 +81,22 @@ build time, never loaded from a CDN.
 
 ## Two threads
 
-`start()` does not return while the script runs: it hands control to the task
-loop. So **every `stop()` runs on a second thread while `start()` is still on
+`start()` does not return while the script runs, because it hands control to the
+task loop. So **every `stop()` runs on a second thread while `start()` is still on
 the stack.** The host dispatches each `runScript` on its own pool thread, and
 the engine hands the interpreter lock over at every `sleep()`, so the two
 interleave at every sleep boundary.
 
-The rule that keeps them from fighting over the world: **a run dismantles its
+To keep the two threads from interfering with each other, **a run dismantles its
 own world.** `stop()` only sets `ts.isRunning = false`, drains the scheduler
-and waits (up to 20 s) for the run to report it has finished; the run tears
+and waits (up to 20 s) for the run to report it has finished. The run tears
 down in `start()`'s `finally`, through `endRun()`. The previous design cleared
-`ts` from inside `stop()`, which pulled the world out from under a task that was
-still using it — see [Run lifecycle](run-lifecycle).
+`ts` from inside `stop()` while a task was still using it. See
+[Run lifecycle](run-lifecycle) for the details.
 
 ## How the three stay in step
 
 While a run is on, a setting is written down in three places: the settings
 form, the world the script is playing under, and the Quick Bar's strip. They
-are kept as one through the running world, which both pages can read:
-[Settings model](settings-model) is the whole story.
+are kept in step through the running world, which both pages can read.
+[Settings model](settings-model) explains how.

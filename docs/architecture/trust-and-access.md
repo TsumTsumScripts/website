@@ -11,15 +11,15 @@ than an ordinary app. The person running it is usually playing a game on their
 own phone, often with an account they care about, and has no practical way to read a
 compacted bundle before pressing Play.
 
-So the host's rule is simple: **anything that can move data off the device, or
-do something the player cannot see, is off until the player turns it on for
-that one script.** Signing is the other half: it tells the host which script it
-is actually running, so a copy someone has edited cannot borrow the trust the
-original was given.
+For that reason, **anything that can move data off the device, or do something the
+player cannot see, is off until the player turns it on for that one script.**
+Releases are also signed, which tells the host which script it is actually
+running. A copy someone has edited therefore does not get the trust the original
+was given.
 
-This page is the *why*, so a change does not quietly work against it. The host
-is a black box here; its own documentation is the authority on how each gate
-is enforced.
+This page explains the reasons for these rules, so that a change does not
+accidentally work against them. It does not cover the host's internals, and the
+host's own documentation is the authority on how each gate is enforced.
 
 ## What a script gets without asking
 
@@ -27,29 +27,28 @@ Everything needed to play: captures, colour reads, image matching, taps and
 swipes, reading and writing its own files, and a set of **named
 device calls** (launch or stop an app, check what is in the foreground, read the
 UI tree, read touch events, device facts). The host composes each of those
-commands itself, so a script says *what* it wants and never hands the shell a
+commands itself, so a script only says *what* it wants and never hands the shell a
 string.
 
-That last point is why the named calls exist. They cover what scripts used the
-shell for, so the shell itself can be locked away without costing an honest
-script anything. This script uses environment variables and the network for
+The named calls cover what scripts used the shell for, so the shell itself can be
+locked without taking anything away from an honest script. This script uses environment variables and the network for
 one opt-in setting, and never the shell.
 
 ## What the player has to allow
 
 Each installed script has an access screen, reached from its card in the
-app's Library. It holds three switches, **all off by default**, each confirmed
-with a warning when turned on, and each belonging to that script alone:
+app's Library. It holds three switches, which are **all off by default**. Turning
+one on shows a warning to confirm, and it applies to that script alone:
 
 | Switch | What it unlocks | Why it is gated |
 |:--|:--|:--|
-| **Use environment variables** | Values the player typed in for this script, read with `getEnv` | They are the player's own settings for things like a server address; a script should only see them once the player has decided to use them. |
+| **Use environment variables** | Values the player typed in for this script, read with `getEnv` | They are the player's own settings for things like a server address, and a script should only see them once the player has decided to use them. |
 | **Allow network requests** | Requests to addresses the player supplied | It is the one route data can take off the device. |
 | **Allow shell commands** | `execute()` | A shell can reach the network on its own (`curl` is just a command), so leaving it open would make the network switch meaningless. |
 
-Copying values to another script copies the values, never the switches: one
-script being trusted says nothing about the next. Turning a switch off takes
-effect on the next request, mid-run included.
+Copying values to another script never copies the switches, because trusting one
+script does not mean the player trusts another. Turning a switch off takes effect
+on the next request, even in the middle of a run.
 
 <ImagePlaceholder id="app-script-access" alt="A script's access screen in the app: the three switches with their warnings, and the form for its environment values" />
 
@@ -61,16 +60,16 @@ resolves to whatever the player entered for that key. That takes both the
 environment and the network switch. A literal address is refused, and loading
 code from the network is refused outright.
 
-The reasons, from the player's side:
+This protects the player in three ways:
 
 - **The player decides where their data goes.** The destination is a value they
-  typed, not one buried in the bundle.
+  typed and is never hidden in the bundle.
 - **An update cannot add a destination.** A new release that wanted to send
   somewhere new would need a new key, which the player would see and have to
   fill in.
 - **A request is visible.** Every one is queued, rate-limited and size-capped,
   and reported to the script as it goes (queued, sent, then done, failed or
-  refused), so nothing can quietly stream data out in the background.
+  refused), so a script cannot send data in the background unnoticed.
 
 This script's only use is **Share round stats**, an Alpha setting that is off by
 default. It declares one key:
@@ -79,8 +78,8 @@ default. It declares one key:
 https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/gap-env.json
 ```
 
-Environment values are settings, not a vault. Never ask a player to put a
-password or a token in one.
+Environment values are ordinary settings and are not meant to hold secrets. Never
+ask a player to put a password or a token in one.
 
 ### The pages are off the network too
 
@@ -88,31 +87,31 @@ The settings page and the Quick Bar are web pages, and a web page could
 otherwise `fetch` around every gate above. The host blocks every non-local load
 from a script's pages. That costs nothing here, because both pages are built as
 self-contained files with their styles, fonts and code inlined
-([Three worlds](three-worlds)). Keep it that way: no CDN, no remote font, no
-remote image.
+([Three worlds](three-worlds)). Keep them that way, and do not load fonts, images
+or anything else from a CDN or another remote address.
 
 ## Why a release is signed
 
 A release build carries a signature over every file it ships, tied to this
-script's id. The host checks it when the script loads. It answers two
-questions a hash in a catalogue cannot:
+script's id. The host checks it when the script loads. It proves two things that a
+hash in a catalogue cannot:
 
-- **Is this the build that was published?** Editing any shipped file, or adding
-  one the signature does not cover, breaks it.
-- **Whose is it?** Only the maintainers hold the signing key, so a signature
-  says the build came from this project and not from someone who renamed a copy.
+- **The build is the one that was published.** Editing any shipped file, or adding
+  one the signature does not cover, breaks the signature.
+- **The build came from this project.** Only the maintainers hold the signing key,
+  so someone who renamed a copy could not have signed it.
 
 What a valid signature changes:
 
 - **On a device linked for remote management, an unsigned or edited script
-  gets no network**, whatever the switches say. The player is not watching that
-  device, so it holds a stricter line.
+  gets no network**, whatever the switches say. The rule is stricter there because
+  the player is not watching that device.
 - **A signed script does not need the shell switch.** The signature already says
   whose code it is, so its access screen shows that row as on and fixed.
 
-Everywhere else, the player's switches are the only gate. That is what keeps
-local development working: your own build is unsigned, and on a device that is
-not linked it behaves exactly as a release would once you allow what it needs.
+Everywhere else, the player's switches are the only gate. This keeps local
+development working. Your own build is unsigned, and on a device that is not
+linked it behaves exactly as a release would once you allow what it needs.
 
 The key never enters this repository, and signing is a maintainer step at
 release time. A contributor never needs it, and a pull request should never try
@@ -126,15 +125,15 @@ to work around its absence.
 - **The app lists no third-party source by itself.** The starter can *offer* the
   Tsum Tsum catalogue through a link, and the app still asks the player to
   confirm it, with a warning that a source is unverified.
-- **The name `Official GAP` is reserved** for the app's own source; a source
-  claiming it is refused.
+- **The name `Official GAP` is reserved** for the app's own source, and any other
+  source claiming it is refused.
 - **Settings backup** saves only the page keys a script lists in
   `gap-backup.json`, so one script's backup never carries another's settings.
 
 ## What this means for a change
 
-- **Reach for a named call, not `execute()`.** If a named call is missing, the
-  fix is a new one in the host, not a shell command here. This script has no
+- **Use a named call instead of `execute()`.** If a named call is missing, the fix
+  is to add one to the host rather than a shell command here. This script has no
   `execute()` left, and does not need the shell switch.
 - **New network use needs a new `gap-env.json` key**, an opt-in setting that
   is off by default, and a line in the setting's description saying network
@@ -142,7 +141,7 @@ to work around its absence.
   is off or the request is refused.
 - **Never ship a hard-coded address**, a remote asset in a page, or a fallback
   that tries another route when the gate says no.
-- **Do not collect more than the feature needs.** Share round stats sends the
-  rows of the round stats file and nothing else: no friend names, no account
-  details, nothing from outside the game.
-- **A refusal is an answer, not an error to retry.** Log it once and move on.
+- **Do not collect more than the feature needs.** Share round stats sends only the
+  rows of the round stats file. It does not send friend names, account details or
+  anything from outside the game.
+- **Do not retry a refused request.** Log the refusal once and carry on.
