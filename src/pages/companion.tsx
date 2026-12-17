@@ -397,7 +397,8 @@ function Overview() {
   return (
     <section id="overview" aria-label="What Companion does">
       <Patch tone="surface" radius="34px" inset={8} style={{padding: 'clamp(24px, 3.4vw, 38px)', ['--thread' as string]: '#6c6890'}}>
-        <h2 style={{fontSize: 34, marginBottom: 22}}>What you get, newest first</h2>
+        <h2 style={{fontSize: 34, marginBottom: 6}}>What Companion can do</h2>
+        <p style={{fontSize: 17, marginBottom: 22}}>The newest features are at the top of each list.</p>
         <div className="co-overview">
           {groups.map((g) => (
             <div key={g.title}>
