@@ -11,7 +11,7 @@ import DiscordMark from '@site/src/components/felt/DiscordMark';
 // (/changelog) has the version-by-version list.
 
 /** Review ids (1, 1.1, 1.2 ...) beside each section and item. Turn off before publishing. */
-const SHOW_IDS = true;
+const SHOW_IDS = false;
 
 type Item = {text: React.ReactNode; tag?: 'Add-on' | 'Companion'};
 type Group = {title: string; tone: Tone; intro?: React.ReactNode; items: Item[]};
