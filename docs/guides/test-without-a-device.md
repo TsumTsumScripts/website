@@ -101,8 +101,8 @@ threshold should be raised.
 On the device, you have these tools:
 
 - the log, with *Debug logs* on
-- the annotated screenshots and page-history frames *Debug game* saves under
-  `stats/`
+- the annotated screenshots *Debug game* saves in `tmp/`, and the page-history
+  frames in `history/`
 - *Collect unknown screens*, for a screen nothing fingerprinted
 - the issue report, which holds the screen, the screens before it, the settings
   and the last few hundred records, debug ones included

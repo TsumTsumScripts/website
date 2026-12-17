@@ -38,6 +38,7 @@ If you close the panel instead, the run carries on where it left off.
 
 | Setting | What it does |
 |:--|:--|
+| Auto Play Game | Play rounds when nothing else is due. Mail and hearts have priority, so if those chores run very often there may be little time left for rounds. |
 | Chains per board scan | How many chains are linked before the board is looked at again. With fewer, the tsums are less likely to have moved. With more, the script spends less time scanning. |
 | Maximum Chain Number | Caps how many tsums one chain links (3–15, or 0 for no limit; default 5). Stepping down from 3 goes to 0, and up from 0 back to 3. A low cap plays more, shorter chains, which suits tsums that score off chain count and gets more out of a high-FPS setup. It also makes each scan faster. |
 | +Score, +Coin, +Exp, +Time, +Bubble, 5>4, +Combo | Play with that bonus item on. Bought on the pre-round screen, so each spends coins every round. |
@@ -103,7 +104,6 @@ If you close the panel instead, the run carries on where it left off.
 | Language | The language of the settings page and the log's sentences. |
 | Auto Launch Tsum App | Start the game as soon as the script starts, and open it again if it crashes or sticks during a run. Long screens with uneven black bars are found by themselves. |
 | Game Region | Which game to open and play when both the International and Japanese ones are installed. **Automatic** uses the one already open, else the one installed. Takes effect on the next start. |
-| Auto Play Game | Play rounds when nothing else is due. Mail and hearts have priority, so if those chores run very often there may be little time left for rounds. |
 | Delay between rounds (min) | Rest after a round before the next (0–120, default 0). Only auto-play waits, and the chores keep to their schedules. The **Now** button ends a rest already running without changing the setting. |
 | Max round duration (min) | How long one round may last before the script gives up on it (0–1440, default 0 = no limit). Timed from the board coming up. |
 | When a round runs long | What happens at that limit. `Stop playing, let the clock run out` (default) stops playing and lets the round finish on its own, so the score screen, the stats and the next round follow as normal. `Stop the script` stops immediately, and the round is not recorded. The game's Pause is never pressed, because it would also stop the clock that has to run out. |

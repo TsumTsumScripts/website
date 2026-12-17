@@ -60,7 +60,7 @@ In bundle order.
 | `walkthrough.ts` | The walkthrough recorder, which watches instead of playing and feeds `docs/transitions.json`. |
 | `roundStats.ts` | The per-round CSV, template digit reading, the row id created when the round starts. |
 | `chainCounter.ts` | The game's own count of a chain, read off the number it draws beside the head. Logged as `registered` beside `chain`. |
-| `roundShare.ts` | Share round stats: POSTs a CSV's unsent rows to the `ROUND_STATS_URL` env var, at most once a minute, with a cursor and backoff. |
+| `roundShare.ts` | Share round stats: POSTs a CSV's unsent rows to the `ROUND_STATS_URL` env var, at most every 15 minutes, with a cursor and backoff. |
 | `tsums.dat` | Generated, not part of the bundle: the tsum library, deployed beside it. |
 | `forecast.ts` | What the script is about to do, without doing it. Read forward only. |
 | `pageHandlers.ts` | Every reaction to a page, one subscription each. Their order in the file, top to bottom, is the dispatch order. |

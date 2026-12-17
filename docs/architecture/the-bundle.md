@@ -29,9 +29,10 @@ This has two consequences:
   calls in every skill file, `var gPages = new PageRouter()`) must be listed
   after what it depends on. Function declarations hoist across the whole bundle,
   so calls made *at runtime* are order-independent.
-- **Name collisions are silent.** If two files declare the same symbol there is no
-  error, and the later one wins. `index.ts` is concatenated near the end and is
-  deliberately kept thin for that reason.
+- **Names have to be unique across every file.** Declaring the same function, class
+  or `const` in two files is a compile error. Two things are not caught: a `var`
+  declared twice with the same type, and a `Tsum.prototype` method assigned in two
+  files. In both cases the later file wins.
 
 The file list carries a comment per slot saying why it is where it is:
 

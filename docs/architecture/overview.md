@@ -45,10 +45,10 @@ methods and into `gPages` itself. This works because of the load order:
 which is concatenated near the end, registers into it. Anything that must run
 when a page changes belongs in `pageHandlers.ts`, never in `pages.ts`.
 
-**`board.ts` / `play.ts` → `skills/` is more than `useSkill`.** `link()` asks
-`skillBareTapActivates` whether to tap the skill after each chain without
-checking the gauge, and the play loop calls `fanWouldBeWasted` and `maybeAutoTapSkill`. All of those live in
-`skills/skillCore.ts`, which is why that one file is part of the main bundle
+**`board.ts` / `play.ts` → `skills/` is more than `useSkill`.** After each
+chain, `link()` calls `maybeAutoTapSkill`, which asks `skillBareTapActivates`
+whether a single tap is all the skill needs. The play loop also calls
+`fanWouldBeWasted`. All of those live in `skills/skillCore.ts`, which is why that one file is part of the main bundle
 while every other skill file is a leaf nothing references.
 
 **`settings.ts` ↔ `index.ts` agree on setting names through `SettingKey`.** Both

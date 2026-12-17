@@ -67,7 +67,9 @@ https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/r
 ```
 
 When more than one job is due, they run in order of `JobPriority` (lowest first).
-Every job's priority is distinct, so the table alone decides the order. One-shot
+Two jobs in the same run cannot share a priority, so the table alone decides the
+order. A few jobs that never run together do share a number, such as playing rounds
+and the walkthrough recorder. One-shot
 sweeps queued by a **Now** button go first. The app restart is next, so the
 chores after it run on a fresh app. Then come the coin-spending sweeps, the
 mailbox and the hearts. The round is last, because it is the job that never

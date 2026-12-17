@@ -30,9 +30,11 @@ UI tree, read touch events, device facts). The host composes each of those
 commands itself, so a script only says *what* it wants and never hands the shell a
 string.
 
-The named calls cover what scripts used the shell for, so the shell itself can be
-locked without taking anything away from an honest script. This script uses environment variables and the network for
-one opt-in setting, and never the shell.
+The named calls cover most of what scripts used the shell for, so the shell itself
+is locked unless the player allows it. This script uses environment variables and
+the network for one opt-in setting. It also runs a few read-only shell commands to
+learn things no named call reports yet, such as which window is in front when the
+named call cannot tell.
 
 ## What the player has to allow
 
@@ -42,8 +44,8 @@ one on shows a warning to confirm, and it applies to that script alone:
 
 | Switch | What it unlocks | Why it is gated |
 |:--|:--|:--|
-| **Use environment variables** | Values the player typed in for this script, read with `getEnv` | They are the player's own settings for things like a server address, and a script should only see them once the player has decided to use them. |
-| **Allow network requests** | Requests to addresses the player supplied | It is the one route data can take off the device. |
+| **Use environment variables** | The values set for this script, read with `getEnv`. A script can suggest a default and the player can change it | They are the player's own settings for things like a server address, and a script should only see them once the player has decided to use them. |
+| **Allow network requests** | Requests to the addresses in those values | It is the one route data can take off the device. |
 | **Allow shell commands** | `execute()` | A shell can reach the network on its own (`curl` is just a command), so leaving it open would make the network switch meaningless. |
 
 Copying values to another script never copies the switches, because trusting one
@@ -56,23 +58,24 @@ on the next request, even in the middle of a run.
 
 A script cannot name a URL. It declares the values it would like in
 `gap-env.json` beside the bundle, and sends to `env:KEY`, which the host
-resolves to whatever the player entered for that key. That takes both the
+resolves to the value set for that key, which is the script's default until the
+player changes it. That takes both the
 environment and the network switch. A literal address is refused, and loading
 code from the network is refused outright.
 
 This protects the player in three ways:
 
 - **The player decides where their data goes.** The destination is a value they
-  typed and is never hidden in the bundle.
+  can see and change, and nothing is sent until they turn the switches on.
 - **An update cannot add a destination.** A new release that wanted to send
-  somewhere new would need a new key, which the player would see and have to
-  fill in.
+  somewhere new would need a new key, which the player would see on the
+  access screen.
 - **A request is visible.** Every one is queued, rate-limited and size-capped,
   and reported to the script as it goes (queued, sent, then done, failed or
   refused), so a script cannot send data in the background unnoticed.
 
-This script's only use is **Share round stats**, an Alpha setting that is off by
-default. It declares one key:
+This script's only use is **Share round stats**, a setting that is off by default. It declares one key, and the default is the global
+Tsum Tsum Stats site:
 
 ```json reference title="app.gap.Tsum/gap-env.json"
 https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/gap-env.json
@@ -133,8 +136,9 @@ to work around its absence.
 ## What this means for a change
 
 - **Use a named call instead of `execute()`.** If a named call is missing, the fix
-  is to add one to the host rather than a shell command here. This script has no
-  `execute()` left, and does not need the shell switch.
+  is to add one to the host rather than a shell command here. The few `execute()`
+  calls left in this script only read facts about the device or the game. An
+  unsigned build may be refused the shell, so don't make anything depend on it.
 - **New network use needs a new `gap-env.json` key**, an opt-in setting that
   is off by default, and a line in the setting's description saying network
   access has to be allowed. The script must carry on normally when the switch

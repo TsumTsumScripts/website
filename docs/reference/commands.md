@@ -12,7 +12,7 @@ Run these from `app.gap.Tsum/`.
 | `npm run typecheck` | All four compilations: the game bundle, the settings page, the Quick Bar page, and `src/gapWorkflow.ts` alone. `typecheck:game`, `typecheck:settings`, `typecheck:quickbar`, `typecheck:workflow` for one. |
 | `npm run build` | Compile both halves, regenerate `PAGE_DISPATCH.md` and `EVENTS.md`, run the traces and checks, inline the pages into `dist/`, write the channel's archive and its `.sha256`. `-- --channel Beta` picks the channel; `npm run build:ps` is the PowerShell wrapper. |
 | `npm run buildAndAdb` | Build, then push every `dist/` file to the DEV folder (`scripts/DEV`) on each connected emulator; `buildAndAdb:beta` builds the Beta channel. |
-| `npm run adb` | Push an existing `dist/` over the installed script's folder (`scripts/Official GAP/Tsum Tsum/`). `buildAndAdb` is the one that targets `scripts/DEV`. |
+| `npm run adb` | Push an existing `dist/` over the installed script's folder (`scripts/Tsum Tsum Scripts/Tsum Tsum/Tsum-Tsum/`). `buildAndAdb` is the one that targets `scripts/DEV`. |
 | `npm run pages:docs` | Regenerate `PAGE_DISPATCH.md`. `pages:docs:check` fails if it is stale. |
 | `npm run events:docs` | Regenerate `EVENTS.md` from the `emitEvent` call sites. `events:docs:check` fails if it is stale. It also reports an emit outside `Emit`, or one event with two payload shapes. |
 | `npm run dispatch:eval` | Compare the dispatch queue and the scheduler with their golden traces. Exits 1 on a changed row or a broken invariant. `-- -v`, `-- --only X`, `-- --dispatch` / `--scheduler`, `-- --strict`. |
@@ -37,5 +37,6 @@ unless you can measure it again.
 
 ## The site's own commands
 
-The documentation site under `website/` has its own scripts (`start`,
-`build`, `sync`, `refs:check`), described in `website/README.md`.
+This documentation site is in its own repository, `tsum-tsum-website`. Its scripts
+(`start`, `build`, `sync`, `refs:check`) are described in that repository's
+`README.md`.

@@ -86,12 +86,12 @@ forget it the setting renders but does nothing.
 
 ## 5. Share codes and presets
 
-A row on the **Gameplay** or **Skills** tab needs one of two things. If it
+A row on the **Skills**, **Round** or **Gameplay** tab needs one of two things. If it
 controls *how a round is played*, give it a slot on the end of `SHARE_SLOTS`,
 which is what puts it into share codes and presets. If it shapes the *run*
-instead, mark it `neverShared: true`, as Auto Play Game, the between-rounds
-delay, Track round statistics, Share round stats, and the Max Round Duration
-and Stop after games pairs do. A row on any other tab needs neither.
+instead, mark it `neverShared: true`, as Auto Play Game does. A row on any other
+tab needs neither, though some on General, such as the delay between rounds, are
+marked `neverShared` anyway.
 
 ```ts reference title="app.gap.Tsum/src/settings.ts"
 https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/settings.ts#L1277-L1336

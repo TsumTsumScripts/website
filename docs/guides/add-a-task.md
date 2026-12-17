@@ -15,7 +15,7 @@ card always matches what runs.
 
 | # | File | What |
 |:--|:--|:--|
-| 1 | `src/runPlan.ts` | A `TaskName` member, a distinct `JobPriority`, and a row in `runTaskTable`. |
+| 1 | `src/runPlan.ts` | A `TaskName` member, a `JobPriority` no other job in the same run uses, and a row in `runTaskTable`. |
 | 2 | `src/<chore>.ts` | The method: `Tsum.prototype.taskX = function() {...}`. |
 | 3 | `src/globals.d.ts` | Its signature in `interface Tsum`, under the file's `// --- <file>.ts ---` header. |
 | 4 | `src/index.ts` | A `case` in `taskBody` binding the name to the method. |
@@ -41,7 +41,7 @@ settings, so a job that has a switch registers only when the switch is on:
 https://github.com/TsumTsumScripts/tsum-tsum-script/blob/main/app.gap.Tsum/src/runPlan.ts#L88-L133
 ```
 
-Every priority has to be distinct. When several jobs are due at once the loop
+Two jobs in the same run cannot share a priority. When several jobs are due at once the loop
 takes the lowest number, then the name, and the scheduler throws on two jobs at
 one priority. Put the new job where it belongs in the order the comment above
 `JobPriority` describes: sweeps asked for with a Now button first, then the app

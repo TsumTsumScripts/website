@@ -16,9 +16,10 @@ description: How to get a change merged, the checks to run, and the documents to
 
 ## The checks
 
-Run these from `app.gap.Tsum/`. The build also runs the document and check steps,
-but as optional steps that only report what they find. Before a pull request, run them
-yourself and make sure they pass:
+Run these from `app.gap.Tsum/`. A build fails on a compile error or a
+failed `live:check`. It also runs the document, trace and code-map checks, but those
+only report what they find. It doesn't run `i18n:check` or `workflow:check`. Before a
+pull request, run everything here yourself and make sure it passes:
 
 | Command | Fails when |
 |:--|:--|
@@ -29,6 +30,7 @@ yourself and make sure they pass:
 | `npm run map:check` | `CODEMAP.md` names a path that does not exist, misses a source file, tool directory or document, or a name family escaped its file. |
 | `npm run i18n:check` | A `data-i18n` names no key. (Missing translations are reported, not failed.) |
 | `npm run live:check` | A setting a preset carries has no `LiveSettings` answer, or the answer and the code disagree. |
+| `npm run workflow:check` | The workflow runner, or Tsum's run mode, does not behave as expected in the built bundle. |
 
 Then run `npm run build` once to see that the archive is produced.
 

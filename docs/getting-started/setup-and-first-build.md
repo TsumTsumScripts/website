@@ -112,6 +112,7 @@ npm run dispatch:eval       # nothing moved in the dispatch/scheduler traces
 npm run map:check           # CODEMAP.md matches the tree
 npm run i18n:check          # every language has what it needs
 npm run live:check          # every setting says when it reaches a running script
+npm run workflow:check      # the workflow runner behaves in the built bundle
 ```
 
 [Contributing → Workflow](../contributing/workflow) says what each catches and

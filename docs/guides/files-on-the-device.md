@@ -71,10 +71,10 @@ shared folder in MuMu's settings, look under that path instead. The files are
 live, so you can open a CSV or tail the log while the script plays. MuMu's own
 toolbar screenshot lands beside it in `MuMuSharedFolder\Screenshots`.
 
-**Every instance mounts the same folder.** Each writes its own log, which is what
-the device id in the name is for. The stats files, `hearts.json`, `history/` and
-the reports are one set for all of them, so two instances at once will interleave
-their stats.
+**Every instance mounts the same folder.** Each one still writes its own log and has
+its own folder under `devices/`, so their stats, `hearts.json`, `history/` and
+reports stay separate. The id at the end of the folder name tells you which
+instance it belongs to.
 
 ## Other emulators
 

@@ -14,7 +14,7 @@ some of these, and the rest have to be caught in review.
 
 1. **No imports, no modules.** Every `src/*.ts` is concatenated into one
    bundle sharing one global scope. Order in `tsconfig.json` matters for
-   load-time work, and duplicate names silently overwrite each other. See
+   load-time work, and names have to be unique across all the files. See
    [The bundle](../architecture/the-bundle).
 2. **Adding a `Tsum` method means adding its signature to `interface Tsum`**
    in `globals.d.ts`, under the header for the implementing file. Prototype

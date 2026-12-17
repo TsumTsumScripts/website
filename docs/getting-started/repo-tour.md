@@ -23,7 +23,7 @@ tsum-tsum-script/
     ├── build/ · dist/     build output, git-ignored
     ├── config.json        release identity: the game, one entry per channel
     ├── package.json       the version lives here and nowhere else
-    ├── tsconfig*.json     three compilations (game, settings page, Quick Bar page)
+    ├── tsconfig*.json     game, settings page and Quick Bar page, plus type-check-only ones
     └── build.sh · build.ps1 · debug_deploy.ps1
 ```
 
@@ -71,6 +71,7 @@ runs on the device.
 | `tools/eventDocs/` | Renders `EVENTS.md` from the `emitEvent` call sites | `npm run events:docs` |
 | `tools/dispatchEval/` | Golden traces for the dispatch queue and the scheduler. If a change for page A also moves page B's trace, it fails here | `npm run dispatch:eval` |
 | `tools/liveSettings/` | When each setting reaches a run in progress, checked by driving the bundle | `npm run live:check` |
+| `tools/workflowCheck/` | Drives the workflow runner and Tsum's run mode in the built bundle | `npm run workflow:check` |
 | `tools/codemap/` | Checks `CODEMAP.md` against the tree | `npm run map:check` |
 | `tools/i18n/` | What each language is missing | `npm run i18n:check` |
 | `tools/inline/`, `tools/minify/` | Fold the pages into single files; strip whitespace from what ships | by the build |
