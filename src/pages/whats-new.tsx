@@ -103,6 +103,8 @@ const script: Group[] = [
       {text: <>If another app interrupts a round, the script presses Continue on the pause menu and keeps playing.</>},
       {text: <>When the game shows an error and drops back to its title screen, the script closes the error and starts again.</>},
       {text: <>The script now detects tall phones and screens with a camera cutout, so the Special Screen Ratio setting is gone.</>},
+      {text: <>Bingo cards are played through after a round and their rewards are closed. The daily Login Bonus is closed too.</>},
+      {text: <>If restarting the game doesn't get a stuck run going again, you'll get a notification on your phone.</>, tag: 'Companion'},
       {text: <>Pressing Play twice no longer starts two copies of the script.</>},
     ],
   },
@@ -218,9 +220,9 @@ const companion: Group[] = [
     title: 'Account',
     tone: 'surface',
     items: [
-      {text: <>Sign in with Google, Apple, Discord or your email.</>},
+      {text: <>Sign in with Google, Discord or your email.</>},
       {text: <>Link your Discord to get the subscriber role and its channels.</>},
-      {text: <>Companion is available as an Android app, an iPhone app through TestFlight and a web dashboard. Notifications work in the browser too.</>},
+      {text: <>Companion is available as an Android app and a web dashboard. The iPhone app is pending App Store review. Notifications work in the browser too.</>},
     ],
   },
 ];
@@ -265,7 +267,7 @@ const stats: Group[] = [
     title: 'Global stats and presets',
     tone: 'jade',
     items: [
-      {text: <>The global site at <a href="https://tsumstats.page">tsumstats.page</a> combines everyone's shared rounds and refreshes every hour. Only players who press Contribute are included, and device names are never sent.</>},
+      {text: <>The global site at <a href="https://tsumstats.page">tsumstats.page</a> combines everyone's shared rounds and refreshes every hour. It only includes rounds that players chose to share, and device names are never sent.</>},
       {text: <>You can see each Tsum's stats and how many players use it. Tsums with fewer than 3 players are marked.</>},
       {text: <>The preset gallery has presets that players have shared. You can search it by Tsum or skill, then copy a share code or open the preset in GAP Companion.</>},
       {text: <>The Presets page on your own site converts between share codes and GAP Companion links. You can also share a preset to the gallery from there.</>},
@@ -283,7 +285,7 @@ const parts: {id: string; tone: Tone; kicker: string; title: string; groups: Gro
   {id: 'starter', tone: 'rose', kicker: 'Starter tool', title: 'The starter tool', groups: starter,
     children: <p>The <Link to="/starter">starter tool</Link> starts GAP's service from your computer after every device restart.</p>},
   {id: 'companion', tone: 'jade', kicker: 'GAP Companion', title: 'Introducing GAP Companion', groups: companion,
-    children: <p>GAP Companion 1.0 is coming out with 6.0. It's a phone app and web dashboard for the devices running the script. Items marked Add-on are included with it. You can read more on the <Link to="/companion">Companion page</Link>.</p>},
+    children: <p>GAP Companion 1.0 is out alongside 6.0. It's a phone app and web dashboard for the devices running the script. Items marked Add-on are included with it. You can read more on the <Link to="/companion">Companion page</Link>.</p>},
 ];
 
 /** A review id, shown only while SHOW_IDS is on. */

@@ -2,7 +2,7 @@ import React from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Patch from './Patch';
 
-/** Where to get GAP Companion: the Android APK, the iPhone app (once its TestFlight link is set) and the web dashboard. */
+/** Where to get GAP Companion: the Android APK, the iPhone app (a "pending App Store review" note until its link is set) and the web dashboard. */
 export function useCompanionLinks(): {web: string; apk: string; testflight: string} {
   const f = useDocusaurusContext().siteConfig.customFields!;
   return {
@@ -20,6 +20,7 @@ export default function CompanionGet({style}: {style?: React.CSSProperties}): Re
       <Patch as="a" href={links.apk} tone="jade" className="fbtn">Get the Android app</Patch>
       {links.testflight && <Patch as="a" href={links.testflight} tone="periwinkle" className="fbtn">Get the iPhone app</Patch>}
       <Patch as="a" href={links.web} tone="surface" className="fbtn">Open the web dashboard</Patch>
+      {!links.testflight && <span className="kicker kicker--surface" style={{alignSelf: 'center'}}>iPhone app: pending App Store review</span>}
     </div>
   );
 }

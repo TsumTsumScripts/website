@@ -433,7 +433,7 @@ export default function Companion(): React.JSX.Element {
           GAP Companion is a phone app and web dashboard for every device running the Tsum Tsum script. You can check what each device is doing, see how many coins it's earning and change its settings from wherever you are.
         </p>
         <p style={{marginTop: 12}}>
-          Get it for Android, for iPhone through TestFlight, or use it in any browser. The script and GAP stay free;
+          Get it for Android or use it in any browser. The iPhone app is pending App Store review. The script and GAP stay free;
           Companion is <b>$10 a month</b> for up to 3 linked devices, add-ons included, after a 7-day free trial (no
           card needed).
         </p>
@@ -496,8 +496,8 @@ export default function Companion(): React.JSX.Element {
             Set up GAP and the script as usual with the <Link to="/starter">starter tool</Link>. You need both, because Companion controls the script and doesn't play the game itself.
           </li>
           <li>
-            Install the Android app, the iPhone app through TestFlight, or open the web dashboard. Sign in with Google,
-            Apple, Discord or your email. Every version shows the same devices.
+            Install the Android app or open the web dashboard. Sign in with Google, Discord or your email. Both show the
+            same devices.
           </li>
           <li>
             On each device, open GAP's <b>Settings › GAP Companion › Link to GAP Companion</b>. It shows a QR code and a
@@ -514,7 +514,7 @@ export default function Companion(): React.JSX.Element {
           <Link to="/guides/companion/connect">Connect GAP to GAP Companion</Link>.
         </p>
         <p style={{marginTop: 18, color: 'var(--ground-ink-soft)'}}>
-          GAP Companion is an Android app, an iPhone app (through TestFlight) and a web dashboard. It's $10 a month
+          GAP Companion is an Android app and a web dashboard. The iPhone app is pending App Store review. It's $10 a month
           for up to 3 linked devices, after a 7-day free trial. Questions? Ask on the <a href={discord}><DiscordMark />Discord</a>.
         </p>
         <CompanionGet style={{marginTop: 20}} />

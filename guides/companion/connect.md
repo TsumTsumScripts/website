@@ -12,11 +12,12 @@ Linking a device to GAP Companion takes about two minutes. GAP shows a code, and
 
 - **A device already running the script.** A phone, tablet or emulator with GAP and the Tsum Tsum script set up the
   usual way, with the [starter tool](/starter). Companion connects to GAP and can't play by itself.
-- **A GAP Companion account.** Sign in at [companion.gapapp.app](https://companion.gapapp.app/) with Google, Apple,
+- **A GAP Companion account.** Sign in at [companion.gapapp.app](https://companion.gapapp.app/) with Google,
   Discord or your email. New accounts get a 7-day free trial and you don't need a card. After that it's $10 a month
   for up to 3 linked devices.
-- **The app or the browser.** Use the [Android app](https://app-assets.gapapp.app/companion/beta/gap-companion.apk), the
-  iPhone app (through Apple's TestFlight) or the web dashboard. They all show the same devices.
+- **The app or the browser.** Use the [Android app](https://app-assets.gapapp.app/companion/beta/gap-companion.apk) or
+  the web dashboard. Both show the same devices. The iPhone app is pending App Store
+  review.
 
 ## 1. Show the link code on the device
 

@@ -185,7 +185,7 @@ export default function Home(): React.JSX.Element {
       <section id="companion" style={section}>
         <Heading tone="jade" kicker="GAP Companion · New" title="Control your devices from your phone" />
         <p style={{fontSize: 18, lineHeight: 1.6, maxWidth: '40em', marginTop: -12}}>
-          GAP Companion is a phone app (Android and iPhone) and web dashboard for the devices running the script. You can check their stats, change their settings and set up workflows for them. It also includes add-ons that give the script new things to do in the game.
+          GAP Companion is an Android app and web dashboard for the devices running the script. You can check their stats, change their settings and set up workflows for them. It also includes add-ons that give the script new things to do in the game. The iPhone app is pending App Store review.
         </p>
         <ul className="felt-grid" style={{listStyle: 'none', margin: 0, padding: 0, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 26}}>
           {companionAddons.map((a, i) => (
