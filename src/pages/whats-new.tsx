@@ -131,7 +131,6 @@ const starter: Group[] = [
     tone: 'jade',
     items: [
       {text: <>The starter updates itself and Tsum Tsum Stats while it's running, so you don't need to download it again.</>},
-      {text: <>On Windows it can open by itself when you sign in. Turn on <b>Start with Windows</b> on its page.</>},
       {text: <>On Windows it keeps a log in <code>starter-log.txt</code>. If there's an error, the window stays open so you can read it.</>},
     ],
   },

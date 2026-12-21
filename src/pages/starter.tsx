@@ -337,16 +337,10 @@ export default function Starter(): React.JSX.Element {
             phone can start the service from inside the app, so you don't need to do this.
           </p>
           {os === 'windows' && (
-            <>
-            <p className="st-note">
-              To have it start by itself whenever you sign in to Windows, open <b>Start with Windows</b> on the page and
-              press <b>Start at sign-in</b>. It then starts minimized and doesn't open the browser. You can still go to <code>{pageUrl}</code> yourself. Press <b>Turn off</b> on the same card to undo this. If you move the folder, turn it on again from the new location.
-            </p>
             <p className="st-note">
               For a desktop shortcut, right-click Start-Windows and choose <b>Show more options › Send to › Desktop (create
               shortcut)</b>.
             </p>
-            </>
           )}
           <p className="st-note">
             The tool checks for updates every few hours. Updating it keeps your adb, app downloads and selected device. You can see this in the page's <b>Updates</b> section.
