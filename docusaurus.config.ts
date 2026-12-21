@@ -13,7 +13,7 @@ const discordUrl = 'https://discord.gg/KH3MZWxaMU';
 // Leave companionTestFlightUrl empty until the public TestFlight link exists: the iPhone
 // button stays hidden and the pages point at the dashboard in Safari meanwhile.
 const companionUrl = 'https://companion.gapapp.app/';
-const companionApkUrl = 'https://app-assets.gapapp.app/companion/beta/gap-companion.apk';
+const companionApkUrl = 'https://app-assets.gapapp.app/companion/production/gap-companion.apk';
 const companionTestFlightUrl = '';
 
 const config: Config = {
