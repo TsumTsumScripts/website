@@ -4,78 +4,53 @@ Copied from the script repo's app.gap.Tsum/CHANGELOG.md by
 `node scripts/sync-changelog.js --releases`, for releases the public script repo
 does not have yet; edit them there, not here.
 
-## [5.4]
+## [6.0]
 
 ### Summary
 
 **Additions**
-*Stats*
-- Share round stats is available to everyone: it adds your rounds to the global Tsum Tsum Stats site without the starter.
 
-## [5.3]
+*Skills*
+- Five new skills: Sorcerer Mickey+, KH2 Cloud, Alice & Cheshire, Magic Wand Change and Colorful Mickey (Set).
+- Auto Set Skill Level takes the skill level from your Tsum List for the tsum you have selected.
+- Rapunzel+ and Cinderella clear more, and Villains Set uses its skill as soon as the gauge is full.
+- Coronation Day Elsa now plays as Burst, which earns about 2.6x the coins of her old skill.
+- Marie, Miss Bunny, Rabbit, Moana and Horn Hat Mickey are now played by Burst+Bubbles. Saved settings switch over by themselves.
 
-### Summary
+*Gameplay*
+- Faster play, with shorter taps, quicker large Tsum detection and less waiting between chains and rounds.
+- Maximum Chain Number can be set to 0 for no limit.
+- Max round duration goes up to 24 hours.
 
-**Additions**
-*Settings*
-- Buy Open Capsule and Export Tsum List are out of beta.
+*Quick Bar and presets*
+- New Time out button that stops playing and lets the current round run out.
+- New Screenshot button that saves the game screen without GAP's bar (needs GAP 4.17).
+- Last round can be tapped while the script is running.
+- Presets can be renamed, and No preset brings back your own settings.
 
-## [5.2]
+*GAP Companion*
+- Take over pauses the script so you can direct the game from your phone, and it can ask you for help on a screen it does not know.
+- Your phone is notified when a run stops, a chore finishes or the script is stuck.
+- Presets sync between your devices and your phone.
+- Chore Now buttons work while the script is stopped, and workflows can restart the device.
+- Tsum pickers show each tsum's level and skill level from your last Tsum List export.
+- Supports GAP Companion add-ons, including one for monthly events.
 
-### Summary
+*Boxes and stats*
+- Buy open box can buy 10 at a time until the box is sold out.
+- Buy 5▸4 Tickets buys as many 5▸4 Ticket ×1 as you set from the Item Store with Medals.
+- When your tsum is not recognised, Which tsum? on the Quick Bar lets you pick it so its rounds are recorded.
+
+*Platform*
+- Requires General Automation Platform 4.0 or newer.
 
 **Fixes**
-- Page history no longer saves screenshots unless "Debug game" is on.
-
-## [5.1]
-
-### Summary
-
-**Additions**
-*Skills*
-- Disney Villains (Set) skill is out of beta.
-
-## [5.0]
-
-### Summary
-
-**Additions**
-*Skills*
-- Large tsums are recognised and chained.
-- Nightmare Before Christmas (Set) improved: Oogie Boogie's dice are rerolled only under 7, and shrinking tsums are tracked better.
-*Bubbles*
-- Bottom-row bubbles are popped faster, and Mid Chain strategies no longer let them pile up.
-- New Save One and Save One Mid Chain strategies.
-*Run control*
-- Game Region setting: choose whether the International or Japanese Tsum Tsum is launched when both are installed.
-- Quick Bar "Last round" button, and an Auto Play toggle replacing Report.
-- Auto Play Game moved to the Round tab; app restart frequency is in minutes, under Device (a saved value in hours is converted).
-*Quick Bar and settings*
-- New Accessible style, now the default: larger text and buttons, high contrast and a light Quick Bar. The felt look from the website is the other style, with cream and midnight themes.
-- The Aa button opens Appearance: style, theme (Dark, Light or Device) and size (XS to L).
-- A Code button copies the settings code, and Copy with settings list is now on by default.
-- Pasting a preset export into the Code box saves its presets (a single line also applies it).
-- Tap the Quick Bar readout to copy the run's figures.
-- Copy debug info button: copies your device details and every setting, to paste when asking for help.
-*Starter tool*
-- The starter tool is now a page in your browser: start the service, install the app, restart adb, and export logs and stats as one zip, with Tsum Tsum Stats built in.
-- It asks GAP to add the Tsum Tsum library to its Sources, keeps itself and Tsum Tsum Stats up to date, and has a Stop button.
-- On Windows it logs each run to starter-log.txt and stays open on an error.
-*Platform and data*
-- Requires General Automation Platform 3.3 or newer.
-- Each device keeps its own folder, so emulators sharing storage stop overwriting each other's files.
-- Receiving hearts one by one always skips the ad mail; Skip first person is gone.
-- Unlock Level jumps straight to the collection's first page.
-
-**Fixes**
-- Chains no longer break in a round's last seconds.
-- Cinderella's skill now works with GAP.
-- Resuming after a pause presses Continue instead of sometimes Try Again.
-- Auto Unlock MyTsum Level raises a capped single-tsum party.
-- Sending hearts is about 15% faster, no longer stalls after every heart on the Japanese game, and waits out a slow connection instead of skipping the rest of the ranking.
-- Receiving hearts one by one no longer spins on the ad row, and no longer crashes the game on low-memory emulators such as MuMu Player.
-- Bonus items no longer get scrambled when an event (JP) gives a free item that cannot be turned off.
-- Box Buying no longer stalls on the JP build when a maxed-out Pick-Up Capsule pays out a Premium Ticket.
-- Auto launch no longer waits 30 seconds for a game that is already open on MuMu (Android 15).
-- Quick Bar dropdown labels (Preset, Bubble, Then) are no longer cut off at the top.
-- The starter finds GAP again after its rename to General Automation Platform, and on Windows choosing a device no longer fails with "Write-NextStep is not recognized".
+- The game is reopened after a crash mid-round, and restarted when it is stuck on its startup screen.
+- Bingo cards, the daily Login Bonus and the coloring event's tip no longer leave the script stuck.
+- Sending hearts no longer stops partway down the friend list.
+- Receiving mail one by one no longer crashes the game after 87 gifts or gets stuck on a new-tsum card.
+- Bonus items no longer all flip on and off before a round.
+- A round interrupted by another app picks up where it left off.
+- Chernabog's and Dapper Hat Mickey's skills no longer make the script think the round is over.
+- Auto Unlock MyTsum Level now works for a capped MyTsum on JP.
+- Tall phones and phones with a camera cutout are lined up automatically, so the Special Screen Ratio setting is gone.
