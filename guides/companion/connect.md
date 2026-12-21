@@ -14,7 +14,7 @@ Linking a device to GAP Companion takes about two minutes. GAP shows a code, and
   usual way, with the [starter tool](/starter). Companion connects to GAP and can't play by itself.
 - **A GAP Companion account.** Sign in at [companion.gapapp.app](https://companion.gapapp.app/) with Google,
   Discord or your email. New accounts get a 7-day free trial and you don't need a card. After that it's $10 a month
-  or $100 a year for up to 3 linked devices.
+  or $100 a year for up to 4 linked devices, and you can add more for $2 a month each.
 - **The app or the browser.** Use the [Android app](https://app-assets.gapapp.app/companion/beta/gap-companion.apk) or
   the web dashboard. Both show the same devices. The iPhone app is pending App Store
   review.
