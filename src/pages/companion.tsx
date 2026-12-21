@@ -434,7 +434,7 @@ export default function Companion(): React.JSX.Element {
         </p>
         <p style={{marginTop: 12}}>
           Get it for Android or use it in any browser. The iPhone app is pending App Store review. The script and GAP stay free;
-          Companion is <b>$10 a month</b> for up to 3 linked devices, add-ons included, after a 7-day free trial (no
+          Companion is <b>$10 a month</b> or <b>$100 a year</b> for up to 3 linked devices, add-ons included, after a 7-day free trial (no
           card needed).
         </p>
         <CompanionGet style={{marginTop: 8}} />
@@ -515,7 +515,7 @@ export default function Companion(): React.JSX.Element {
         </p>
         <p style={{marginTop: 18, color: 'var(--ground-ink-soft)'}}>
           GAP Companion is an Android app and a web dashboard. The iPhone app is pending App Store review. It's $10 a month
-          for up to 3 linked devices, after a 7-day free trial. Questions? Ask on the <a href={discord}><DiscordMark />Discord</a>.
+          or $100 a year for up to 3 linked devices, after a 7-day free trial. Questions? Ask on the <a href={discord}><DiscordMark />Discord</a>.
         </p>
         <CompanionGet style={{marginTop: 20}} />
       </Patch>
