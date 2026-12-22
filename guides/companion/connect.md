@@ -15,10 +15,10 @@ Linking a device to GAP Companion takes about two minutes. GAP shows a code, and
 - **A GAP Companion account.** Sign in at [companion.gapapp.app](https://companion.gapapp.app/) with Google,
   Discord or your email. New accounts get a 7-day free trial and you don't need a card. After that it's $10 a month
   or $100 a year for up to 4 linked devices. You can add more for $2 a month each, or $24 a year each on the yearly
-  plan. To subscribe, open **Account** on the web dashboard or in the Android app.
-- **The app or the browser.** Use the [Android app](https://app-assets.gapapp.app/companion/production/gap-companion.apk) or
-  the web dashboard. Both show the same devices. The iPhone app is pending App Store
-  review.
+  plan. To subscribe, open **Account** on the web dashboard or in the Android app. The iPhone app doesn't sell
+  subscriptions, but it uses the one on your account.
+- **The app or the browser.** Use the [Android app](https://app-assets.gapapp.app/companion/production/gap-companion.apk),
+  the [iPhone app](https://apps.apple.com/us/app/gap-companion/id6843869155) or the web dashboard. They all show the same devices.
 
 ## 1. Show the link code on the device
 
@@ -103,8 +103,8 @@ Companion can tell you when a device goes offline, a run stops, a chore finishes
 | Alerts | A workflow failed, or a script needs you. |
 | Other | Anything else a script tells you. |
 
-Tap **Send a test notification** to check they arrive. On Android, the app asks for permission after you link your
-first device. If you said no, the group shows **Allow**, which opens the app's notification settings.
+Tap **Send a test notification** to check they arrive. In the Android and iPhone apps, the app asks for permission after you
+link your first device. If you said no, the group shows **Allow**, which opens the app's notification settings.
 
 On the web dashboard, notifications are per browser: tap **Turn on** in the same place and allow them when the browser
 asks. On an iPhone or iPad, add the dashboard to your Home Screen first.

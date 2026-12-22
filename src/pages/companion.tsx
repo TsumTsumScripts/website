@@ -433,7 +433,7 @@ export default function Companion(): React.JSX.Element {
           GAP Companion is a phone app and web dashboard for every device running the Tsum Tsum script. You can check what each device is doing, see how many coins it's earning and change its settings from wherever you are.
         </p>
         <p style={{marginTop: 12}}>
-          Get it for Android or use it in any browser. The iPhone app is pending App Store review. The script and GAP stay free.
+          Get it for Android or iPhone, or use it in any browser. The script and GAP stay free.
           Companion is <b>$10 a month</b> or <b>$100 a year</b> for up to 4 linked devices, add-ons included, after a 7-day free trial (no
           card needed). You can add more devices for $2 a month each, or $24 a year each on the yearly plan.
         </p>
@@ -514,7 +514,7 @@ export default function Companion(): React.JSX.Element {
           <Link to="/guides/companion/connect">Connect GAP to GAP Companion</Link>.
         </p>
         <p style={{marginTop: 18, color: 'var(--ground-ink-soft)'}}>
-          GAP Companion is an Android app and a web dashboard. The iPhone app is pending App Store review. It's $10 a month
+          GAP Companion is an Android app, an iPhone app and a web dashboard. It's $10 a month
           or $100 a year for up to 4 linked devices, after a 7-day free trial. More devices are $2 a month each, or $24 a year each on the yearly plan. If you have questions, ask on the <a href={discord}><DiscordMark />Discord</a>.
         </p>
         <CompanionGet style={{marginTop: 20}} />

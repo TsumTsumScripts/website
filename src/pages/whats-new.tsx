@@ -223,7 +223,7 @@ const companion: Group[] = [
     items: [
       {text: <>Sign in with Google, Discord or your email.</>},
       {text: <>Link your Discord to get the subscriber role and its channels.</>},
-      {text: <>Companion is available as an Android app and a web dashboard. The iPhone app is pending App Store review. Notifications work in the browser too.</>},
+      {text: <>Companion is available as an Android app, an iPhone app and a web dashboard. Notifications work in the browser too.</>},
     ],
   },
 ];

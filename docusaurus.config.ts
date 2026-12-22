@@ -9,12 +9,10 @@ const repoUrl = 'https://github.com/TsumTsumScripts/tsum-tsum-script';
 // The GAP community server: support and discussion for the script live there.
 // One place to change if the invite is ever reissued.
 const discordUrl = 'https://discord.gg/KH3MZWxaMU';
-// GAP Companion: the web dashboard, the Android app (an APK) and the iPhone app (TestFlight).
-// Leave companionTestFlightUrl empty until the public TestFlight link exists: the iPhone
-// button stays hidden and the pages point at the dashboard in Safari meanwhile.
+// GAP Companion: the web dashboard, the Android app (an APK) and the iPhone app (App Store).
 const companionUrl = 'https://companion.gapapp.app/';
 const companionApkUrl = 'https://app-assets.gapapp.app/companion/production/gap-companion.apk';
-const companionTestFlightUrl = '';
+const companionAppStoreUrl = 'https://apps.apple.com/us/app/gap-companion/id6843869155';
 
 const config: Config = {
   title: 'Tsum Tsum Script',
@@ -48,7 +46,7 @@ const config: Config = {
     locales: ['en'],
   },
 
-  customFields: {discordUrl, repoUrl, companionUrl, companionApkUrl, companionTestFlightUrl},
+  customFields: {discordUrl, repoUrl, companionUrl, companionApkUrl, companionAppStoreUrl},
 
   stylesheets: [
     'https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700;800&display=swap',
