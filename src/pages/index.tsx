@@ -7,6 +7,7 @@ import FeltAccent from '@site/src/components/felt/FeltAccent';
 import DiscordMark from '@site/src/components/felt/DiscordMark';
 import Media from '@site/src/components/felt/Media';
 import BestSetup from '@site/src/components/felt/BestSetup';
+import {HolidayCard} from '@site/src/components/felt/HolidayOffer';
 import {features} from '@site/src/data/features';
 import landing from '@site/src/data/landing';
 
@@ -200,6 +201,7 @@ export default function Home(): React.JSX.Element {
           <Patch as={Link} to="/companion" tone="jade" className="fbtn">About GAP Companion</Patch>
           <Patch as={Link} to="/companion/tsum-select" tone="surface" className="fbtn">About Tsum Select</Patch>
         </div>
+        <HolidayCard />
       </section>
 
       <Patch

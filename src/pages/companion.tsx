@@ -7,6 +7,7 @@ import PageHead from '@site/src/components/felt/PageHead';
 import Patch, {Kicker, type Tone} from '@site/src/components/felt/Patch';
 import DiscordMark from '@site/src/components/felt/DiscordMark';
 import CompanionGet from '@site/src/components/felt/CompanionGet';
+import {HolidayCard, HolidayNote} from '@site/src/components/felt/HolidayOffer';
 import Media from '@site/src/components/felt/Media';
 import landing from '@site/src/data/landing';
 import {addons, appFeatures, type AddonId, type AppId} from '@site/src/data/companion';
@@ -443,6 +444,8 @@ export default function Companion(): React.JSX.Element {
         </p>
       </PageHead>
 
+      <HolidayCard />
+
       <Overview />
 
       <section id="addons" style={{display: 'flex', flexDirection: 'column', gap: 36}}>
@@ -517,6 +520,7 @@ export default function Companion(): React.JSX.Element {
           GAP Companion is an Android app, an iPhone app and a web dashboard. It's $10 a month
           or $100 a year for up to 4 linked devices, after a 7-day free trial. More devices are $2 a month each, or $24 a year each on the yearly plan. If you have questions, ask on the <a href={discord}><DiscordMark />Discord</a>.
         </p>
+        <HolidayNote />
         <CompanionGet style={{marginTop: 20}} />
       </Patch>
     </FeltPage>

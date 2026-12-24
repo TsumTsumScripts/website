@@ -6,6 +6,7 @@ import {useLocation} from '@docusaurus/router';
 import Patch, {type Tone} from './Patch';
 import FeltAccent from './FeltAccent';
 import DiscordMark from './DiscordMark';
+import {HolidayStrip} from './HolidayOffer';
 import '@site/src/css/felt.css';
 
 type Item = {label: string; to?: string; href?: string; tone: Tone; match?: string; icon?: React.ReactNode};
@@ -56,6 +57,7 @@ export default function FeltHeader(): React.JSX.Element {
         <body className="felt-body" />
       </Head>
       <div className="felt felt-head">
+        <HolidayStrip />
         <header ref={headerRef} className={`felt-wrap felt-header${open ? ' felt-header--open' : ''}`}>
           <Link to="/" className="felt-brand" aria-label="Tsum Tsum Script, home">
             <span className="felt-brand__coin">
